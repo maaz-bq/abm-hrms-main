@@ -1,0 +1,11 @@
+# The officially supported versions of the following packages are their
+# python3-* equivalent distributed in Ubuntu 24.04 and Debian 12
+pdfminer.six
+boto3
+botocore
+google-auth
+pyzk
+# Pin to Odoo 18 / Python 3.10 (odoo-18/requirements.txt). Newer cryptography
+# breaks pyOpenSSL (AttributeError: module 'lib' has no attribute 'GEN_EMAIL').
+cryptography==3.4.8
+pyopenssl==21.0.0

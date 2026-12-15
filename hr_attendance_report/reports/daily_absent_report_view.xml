@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_daily_absent_doc">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <style>
+                            .daily-absent-table td, .daily-absent-table th {
+                                font-size: 12px;
+                                padding: 4px !important;
+                                border: 1px solid #444 !important;
+                            }
+                            .section-title {
+                                background-color: #1f3a5a;
+                                color: #fff;
+                                padding: 6px 10px;
+                                font-weight: bold;
+                                margin-top: 8px;
+                                margin-bottom: 4px;
+                                overflow: hidden;
+                            }
+                            .section-title-left {
+                                float: left;
+                            }
+                            .section-title-right {
+                                float: right;
+                            }
+                            .date-section {
+                                margin-bottom: 8px;
+                            }
+                            .daily-absent-table {
+                                border-collapse: collapse !important;
+                                page-break-inside: auto;
+                            }
+                            .daily-absent-table thead {
+                                display: table-header-group;
+                            }
+                            .daily-absent-table tr {
+                                page-break-inside: avoid;
+                                page-break-after: auto;
+                            }
+                            .daily-absent-table td,
+                            .daily-absent-table th {
+                                word-break: break-word;
+                                vertical-align: top;
+                            }
+                            .daily-absent-table {
+                                table-layout: fixed;
+                            }
+                            .col-sl {
+                                width: 40px;
+                                max-width: 40px;
+                                text-align: center;
+                            }
+                            .col-common {
+                                width: calc((100% - 40px) / 9);
+                            }
+                        </style>
+
+                        <h3 class="text-center" style="margin-bottom:12px;">Daily Absent Report</h3>
+                        <p class="text-center" style="margin:0 0 12px 0;">
+                            <strong>Date Range:</strong> <span t-esc="start_date"/> to <span t-esc="end_date"/>
+                        </p>
+                        <t t-set="total_absent" t-value="sum(len(section.get('absent_rows', [])) for section in date_sections)"/>
+                        <p class="text-center" style="margin:0 0 12px 0;">
+                            <strong>Total Absent Employees:</strong> <span t-esc="total_absent"/>
+                        </p>
+
+                        <t t-foreach="date_sections" t-as="section">
+                            <div class="date-section">
+                            <div class="section-title">
+                                <span class="section-title-left">Date: <span t-esc="section['date']"/></span>
+                                <span class="section-title-right">Total: <t t-esc="len(section.get('absent_rows', []))"/></span>
+                            </div>
+
+                            <h5 style="margin:8px 0 4px 0;">Absent</h5>
+                            <table class="table table-sm daily-absent-table" style="width:100%; margin-bottom:10px;">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sl">SL</th>
+                                        <th class="col-common">ID</th>
+                                        <th class="col-common">Name</th>
+                                        <th class="col-common">Designation</th>
+                                        <th class="col-common">Department</th>
+                                        <th class="col-common">Date of Joining</th>
+                                        <th class="col-common">Work Location</th>
+                                        <th class="col-common">Company Name</th>
+                                        <th class="col-common">Status</th>
+                                        <th class="col-common">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="section['absent_rows']">
+                                        <t t-set="sl_abs" t-value="0"/>
+                                        <t t-foreach="section['absent_rows']" t-as="row">
+                                            <t t-set="sl_abs" t-value="sl_abs + 1"/>
+                                            <tr>
+                                                <td class="col-sl"><span t-esc="sl_abs"/></td>
+                                                <td class="col-common"><span t-esc="row['id']"/></td>
+                                                <td class="col-common"><span t-esc="row['name']"/></td>
+                                                <td class="col-common"><span t-esc="row['designation']"/></td>
+                                                <td class="col-common"><span t-esc="row['department']"/></td>
+                                                <td class="col-common"><span t-esc="row['date_of_joining']"/></td>
+                                                <td class="col-common"><span t-esc="row['work_location']"/></td>
+                                                <td class="col-common"><span t-esc="row['company_name']"/></td>
+                                                <td class="col-common"><span t-esc="row['status']"/></td>
+                                                <td class="col-common"><span t-esc="row['remarks']"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-if="not section['absent_rows']">
+                                        <tr>
+                                            <td colspan="10" class="text-center">No absent employees.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            </div>
+
+                            <t t-if="not section_last">
+                                <p style="page-break-before:always;" />
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_daily_absent_doc" model="ir.actions.report">
+            <field name="name">Daily Absent Report</field>
+            <field name="model">hr.attendance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_attendance_report.report_daily_absent_doc</field>
+            <field name="report_file">hr_attendance_report.report_daily_absent_doc</field>
+            <field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

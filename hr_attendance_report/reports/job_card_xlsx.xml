@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_job_card_xlsx" model="ir.actions.report">
+            <field name="name">Job Card XLSX</field>
+            <field name="model">job.card.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_attendance_report.job_card_xlsx</field>
+        </record>
+    </data>
+</odoo>

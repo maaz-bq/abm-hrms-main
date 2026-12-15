@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_checkin_radius" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.checkin.radius</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <block title="Check-in Location" name="bquick_checkin_location_setting">
+                    <setting string="Check-in Radius" company_dependent="1" help="Allowed distance, in meters, from an employee's allowed work location when Limit Check-in Location is on.">
+                        <field name="attendance_checkin_radius" class="oe_inline"/>
+                        <span> meters</span>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

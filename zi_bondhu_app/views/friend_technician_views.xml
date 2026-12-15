@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_friend_technician_list" model="ir.ui.view">
+        <field name="name">res.users.list.friend.technician</field>
+        <field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <list string="Friend users" decoration-muted="not is_approved">
+                <field name="name" />
+                <field name="login" />
+                <field name="is_technician" />
+                <field name="is_plumber" />
+                <field name="friend_phone" optional="show" />
+                <field name="friend_bkash_number" optional="show" />
+                <field name="friend_bkash_account_type" optional="show" />
+                <field name="friend_nid_number" optional="show" />
+                <field name="division_id" optional="show" />
+                <field name="district_id" optional="show" />
+                <field name="upazila_id" optional="show" />
+                <field name="postcode_id" optional="show" />
+                <field name="is_approved" />
+                <field name="company_id" optional="hide" />
+                <field name="active" column_invisible="True" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_friend_users_search" model="ir.ui.view">
+        <field name="name">res.users.search.friend</field>
+        <field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <search string="Friend Users">
+                <field
+                    name="name"
+                    string="Friend"
+                    filter_domain="['|', '|', '|', '|', ('name', 'ilike', self), ('login', 'ilike', self), ('friend_phone', 'ilike', self), ('friend_bkash_number', 'ilike', self), ('friend_nid_number', 'ilike', self)]"
+                />
+                <field name="login" />
+                <field name="friend_phone" />
+                <field name="friend_bkash_number" />
+                <field name="friend_nid_number" />
+                <field name="is_technician" />
+                <field name="is_plumber" />
+                <field name="division_id" />
+                <field name="district_id" />
+                <field name="upazila_id" />
+                <field name="postcode_id" />
+                <field name="is_approved" />
+                <field name="friend_bkash_account_type" />
+                <separator />
+                <filter
+                    string="Approved"
+                    name="filter_approved"
+                    domain="[('is_approved', '=', True)]"
+                />
+                <filter
+                    string="To Approve"
+                    name="filter_to_approve"
+                    domain="[('is_approved', '=', False)]"
+                />
+                <filter
+                    string="Technician"
+                    name="filter_technician"
+                    domain="[('is_technician', '=', True)]"
+                />
+                <filter
+                    string="Plumber"
+                    name="filter_plumber"
+                    domain="[('is_plumber', '=', True)]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        string="Technician"
+                        name="group_is_technician"
+                        context="{'group_by': 'is_technician'}"
+                    />
+                    <filter
+                        string="Plumber"
+                        name="group_is_plumber"
+                        context="{'group_by': 'is_plumber'}"
+                    />
+                    <filter
+                        string="Division"
+                        name="group_division_id"
+                        context="{'group_by': 'division_id'}"
+                    />
+                    <filter
+                        string="District"
+                        name="group_district_id"
+                        context="{'group_by': 'district_id'}"
+                    />
+                    <filter
+                        string="Upazila / Thana"
+                        name="group_upazila_id"
+                        context="{'group_by': 'upazila_id'}"
+                    />
+                    <filter
+                        string="Post Code"
+                        name="group_postcode_id"
+                        context="{'group_by': 'postcode_id'}"
+                    />
+                    <filter
+                        string="Approved"
+                        name="group_is_approved"
+                        context="{'group_by': 'is_approved'}"
+                    />
+                    <filter
+                        string="bKash Number"
+                        name="group_friend_bkash_number"
+                        context="{'group_by': 'friend_bkash_number'}"
+                    />
+                    <filter
+                        string="NID"
+                        name="group_friend_nid_number"
+                        context="{'group_by': 'friend_nid_number'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_friend_technician_form" model="ir.ui.view">
+        <field name="name">res.users.form.friend.technician</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button
+                    name="action_print_friend_portal_registration_pdf"
+                    type="object"
+                    string="Registration PDF"
+                    class="btn-secondary"
+                    invisible="not is_technician and not is_plumber"
+                    groups="base.group_erp_manager"
+                />
+                <button
+                    name="action_friend_approve"
+                    type="object"
+                    string="Approve"
+                    class="btn-primary"
+                    invisible="is_approved"
+                    groups="base.group_erp_manager"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_friend_approved" model="ir.actions.act_window">
+        <field name="name">Approved Friends</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="domain"
+        >['|', ('is_technician', '=', True), ('is_plumber', '=', True), ('is_approved', '=', True)]</field>
+        <field name="search_view_id" ref="view_friend_users_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No approved ZI Bondhu users yet.
+            </p>
+            <p>
+                Approved technicians and plumbers can sign in to the mobile app
+                and receive helpdesk assignments.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_friend_to_approve" model="ir.actions.act_window">
+        <field name="name">To Approve</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="domain"
+        >['|', ('is_technician', '=', True), ('is_plumber', '=', True), ('is_approved', '=', False)]</field>
+        <field name="search_view_id" ref="view_friend_users_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No ZI Bondhu registrations waiting for approval.
+            </p>
+            <p>
+                Technicians and plumbers register via the mobile app. Review NID
+                details and location, then click <b>Approve</b>.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_friend_all" model="ir.actions.act_window">
+        <field name="name">All Friends</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="domain"
+        >['|', ('is_technician', '=', True), ('is_plumber', '=', True)]</field>
+        <field name="search_view_id" ref="view_friend_users_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No ZI Bondhu users yet.
+            </p>
+            <p>
+                All technicians and plumbers registered through the Friend mobile
+                app, approved and pending.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_friend_approved_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_friend_technician_list" />
+        <field name="act_window_id" ref="action_friend_approved" />
+    </record>
+
+    <record id="action_friend_approved_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_friend_technician_form" />
+        <field name="act_window_id" ref="action_friend_approved" />
+    </record>
+
+    <record id="action_friend_to_approve_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_friend_technician_list" />
+        <field name="act_window_id" ref="action_friend_to_approve" />
+    </record>
+
+    <record id="action_friend_to_approve_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_friend_technician_form" />
+        <field name="act_window_id" ref="action_friend_to_approve" />
+    </record>
+
+    <record id="action_friend_all_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_friend_technician_list" />
+        <field name="act_window_id" ref="action_friend_all" />
+    </record>
+
+    <record id="action_friend_all_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_friend_technician_form" />
+        <field name="act_window_id" ref="action_friend_all" />
+    </record>
+
+    <menuitem
+        id="menu_friend_app_root"
+        name="ZI Bondhu"
+        action="action_friend_approved"
+        sequence="48"
+        groups="base.group_erp_manager"
+    />
+    <menuitem
+        id="menu_friend_users"
+        name="Friend Users"
+        parent="menu_friend_app_root"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_friend_approved"
+        name="Approved Friends"
+        parent="menu_friend_users"
+        action="action_friend_approved"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_friend_to_approve"
+        name="To Approve"
+        parent="menu_friend_users"
+        action="action_friend_to_approve"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_friend_all"
+        name="All Friends"
+        parent="menu_friend_users"
+        action="action_friend_all"
+        sequence="30"
+    />
+
+    <record id="action_bondhu_register_portal" model="ir.actions.act_url">
+        <field name="name">Bondhu Registration Portal</field>
+        <field name="url">/bondhu/register</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_bondhu_register_portal"
+        name="Registration Portal"
+        parent="menu_friend_app_root"
+        action="action_bondhu_register_portal"
+        sequence="5"
+    />
+</odoo>

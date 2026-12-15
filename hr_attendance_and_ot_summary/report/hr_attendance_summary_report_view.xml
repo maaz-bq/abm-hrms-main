@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+		<template id="report_att_summary">
+			<t t-call="web.internal_layout">
+				<t t-call="web.html_container">
+					<div class="page">
+						<h3 class="text-center" style="margin-bottom:20px">Attendance Summary Report</h3>
+
+						<div class="row">
+							<div class="col-6 text-left">
+								<ul class="list-inline mb-5">
+									<li>
+										<label>Title : </label>
+										<span t-esc="doc_name"/>
+									</li>
+									<li>
+										<label>State : </label>
+										<span t-esc="state" style="text-transform: capitalize;"/>
+									</li>
+								</ul>
+							</div>
+							<div class="col-6 text-end">
+								<ul class="list-inline mb-5">
+									<li>
+										<label>Period From : </label>
+										<span t-esc="period_from"/>
+									</li>
+									<li>
+										<label>Period To : </label>
+										<span t-esc="period_to"/>
+									</li>
+								</ul>
+							</div>
+						</div>
+
+						<div class="row">
+							<table class="table table-report-xs table-bordered table-striped" style="width: 100%; table-layout: fixed;">
+								<thead>
+									<tr class="odo-bg-gray" style="page-break-inside: avoid;">
+										<th style="width: 4%;">SN</th>
+										<th style="width: 15%;">Employee</th>
+										<th style="width: 15%;">Designation</th>
+										<th style="text-align: center;">P</th>
+										<th style="text-align: center;">W</th>
+										<th style="text-align: center;">PH</th>
+										<th style="text-align: center;">Leave Days</th>
+                                        <th style="text-align: center;">DT</th>
+										<th style="text-align: center;">Absent Days</th>
+										<th style="text-align: center;">Late Days</th>
+                                        <th style="text-align: center;">EOD</th>
+
+<!--										<th style="text-align: center;">STC</th>-->
+<!--										<th style="text-align: center;">Off Duty Hrs</th>-->
+<!--										<th style="text-align: center;">Schedule OT Hours</th>-->
+<!--										<th style="text-align: center;">OT Hours Calculation</th>-->
+									</tr>
+								</thead>
+								<tbody>
+									<t t-foreach="docs" t-as="k">
+										<t t-if="k['val']">
+											<tr class="table-secondary" style="page-break-inside: avoid;">
+												<td t-att-colspan="12">
+													<strong t-esc="k['name']"/>
+												</td>
+											</tr>
+											<t t-foreach="k['val']" t-as="o">
+												<tr style="page-break-inside: avoid;">
+													<td><span t-esc="o['sn']"/></td>
+													<td style="word-wrap: break-word;"><span t-esc="o['emp_name']"/></td>
+													<td style="word-wrap: break-word;"><span t-esc="o['designation']"/></td>
+													<td><span t-esc="o['present_days']"/></td>
+													<td><span t-esc="o['weekend_days_count']"/></td>
+													<td><span t-esc="o['holidays_days']"/></td>
+													<td><span t-esc="o['leave_days']"/></td>
+                                                    <td><span t-esc="o['long_tour_days_count']"/></td>
+													<td><span t-esc="o['absent_days_count']"/></td>
+													<td><span t-esc="o['late_days_count']"/></td>
+                                                    <td><span t-esc="o['early_out_days_count']"/></td>
+<!--													<td><span t-esc="o['cal_ot_hrs']"/></td>-->
+<!--													<td><span t-esc="o['late_hrs']"/></td>-->
+<!--													<td><span t-esc="o['schedule_ot_hrs']"/></td>-->
+<!--													<td><span t-esc="o['cal_ot_hrs']"/></td>-->
+												</tr>
+											</t>
+										</t>
+									</t>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</t>
+			</t>
+		</template>
+
+		<record id="paperformat_attendance_summmary_landscape" model="report.paperformat">
+            <field name="name">Attendance Summary Landscape Report</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">25</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">17</field>
+            <field name="dpi">90</field>
+        </record>
+
+		<record id="action_report_individual_paslips" model="ir.actions.report">
+			<field name="name">Attendance Summary</field>
+			<field name="model">hr.attendance.summary</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">hr_attendance_and_ot_summary.report_att_summary</field>
+			<field name="report_file">hr_attendance_and_ot_summary.report_att_summary</field>
+			<field name="paperformat_id" ref="paperformat_attendance_summmary_landscape"/>
+			<field name="binding_model_id" ref="hr_attendance_and_ot_summary.model_hr_attendance_summary"/>
+			<field name="binding_type">report</field>
+		</record>
+</odoo>

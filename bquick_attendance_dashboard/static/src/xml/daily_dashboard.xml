@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for the daily attendance dashboard -->
+<templates id="bquick_attendance_dashboard.DailyAttendanceDashboard" xml:space="preserve">
+
+    <t t-name="bquick_attendance_dashboard.DailyAttendanceDashboard">
+        <div style="height:100vh; max-height: 100vh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;">
+            <div class="mx-5" id="daily-dashboard">
+                <!-- Filters Section -->
+                <div class="row mb-5 mx-0 filter-header"> </div>
+                <div class="card mt-4 mb-3 bquick-attendance-dashboard-filters">
+                    <div class="row p-4 m-2 gx-0 gy-2">
+                        <div class="col-lg-5 pl-1 my-auto">
+                            <div id="daily-welcome-message">
+                                <h1 style="color: #2C2C2C; font-weight: bold; margin-bottom: 10px;">Welcome to your Daily Attendance Dashboard</h1>
+                                <h4 style="color: #666; font-weight: normal;">Please select a date to view the daily attendance summary</h4>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">  
+                            <div class="row gy-2">
+                                <div class="col-12 col-md-6 col-lg-6 m-0">
+                                    <label for="daily-date-input" class="form-label fw-bolder">Date:</label>
+                                    <input type="date" class="form-control bquick-attendance-dashboard-date-input" id="daily-date-input"
+                                           style="border-radius: 8px; border: 2px solid #e9ecef; padding: 12px; font-size: 16px;"
+                                           placeholder="Select Date"/>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-6 m-0 d-flex align-items-end">
+                                    <button type="button" class="btn btn-primary bquick-attendance-dashboard-submit-daily-data w-100"
+                                            t-on-click="submitDailyData"
+                                            style="background: linear-gradient(135deg, #32D74B 0%, #05603a 100%); border: none; border-radius: 8px; padding: 16px; font-weight: bold; min-height: 50px;">
+                                        <i class="fa fa-search mr-1"></i>SUBMIT
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Container -->
+                <div class="bquick-attendance-dashboard-loading-container text-center" t-if="showLoading">
+                    <div class="card" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px;">
+                        <div class="card-body p-5">
+                            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <h4 class="mt-3" style="color: #2C2C2C;">Loading Daily Summary...</h4>
+                            <p class="text-muted">Please wait while we fetch the attendance data</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Summary Container -->
+                <div class="daily-summary-container" t-if="hasSummary and !showLoading">
+                    <t t-set="summary" t-value="state.summary"/>
+                    <t t-set="displayDate" t-value="state.displayDate"/>
+                    <t t-call="bquick_attendance_dashboard.DailySummaryTemplate"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Daily Summary Template -->
+    <t t-name="bquick_attendance_dashboard.DailySummaryTemplate">
+        <div class="row">
+            <!-- Summary Cards -->
+            <div class="col-12 mb-4">
+                <div class="row" style="display: flex; justify-content: space-evenly; flex-wrap: wrap;">
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center bquick-attendance-dashboard-glassmorphism-card bquick-attendance-dashboard-total-employees-card" style="background: rgba(50, 215, 75, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(50, 215, 75, 0.3); box-shadow: 0 8px 32px rgba(50, 215, 75, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="bquick-attendance-dashboard-icon-container mb-3" style="background: rgba(50, 215, 75, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-users fa-2x" style="color: #32D74B;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.total_employees"/>
+                                <h5 class="mb-0" style="color: #05603a; font-weight: 600;">Total Employees</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center bquick-attendance-dashboard-glassmorphism-card full-leave-card" style="background: rgba(255, 193, 7, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255, 193, 7, 0.3); box-shadow: 0 8px 32px rgba(255, 193, 7, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="bquick-attendance-dashboard-icon-container mb-3" style="background: rgba(255, 193, 7, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-calendar-times-o fa-2x" style="color: #ff8c00;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_on_full_leave_count"/>
+                                <h5 class="mb-0" style="color: #ff8c00; font-weight: 600;">Full Day Leave</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center glassmorphism-card short-leave-card" style="background: rgba(23, 162, 184, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(23, 162, 184, 0.3); box-shadow: 0 8px 32px rgba(23, 162, 184, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="icon-container mb-3" style="background: rgba(23, 162, 184, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-clock-o fa-2x" style="color: #17a2b8;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_on_short_leave_count"/>
+                                <h5 class="mb-0" style="color: #17a2b8; font-weight: 600;">Short Leave</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center glassmorphism-card long-tour-card" style="background: rgba(108, 117, 125, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(108, 117, 125, 0.3); box-shadow: 0 8px 32px rgba(108, 117, 125, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="icon-container mb-3" style="background: rgba(108, 117, 125, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-plane fa-2x" style="color: #6c757d;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_on_long_tour_count"/>
+                                <h5 class="mb-0" style="color: #6c757d; font-weight: 600;">Long Tour</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center glassmorphism-card short-tour-card" style="background: rgba(220, 53, 69, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(220, 53, 69, 0.3); box-shadow: 0 8px 32px rgba(220, 53, 69, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="icon-container mb-3" style="background: rgba(220, 53, 69, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-map-marker fa-2x" style="color: #dc3545;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_on_short_tour_count"/>
+                                <h5 class="mb-0" style="color: #dc3545; font-weight: 600;">Short Tour</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center glassmorphism-card absent-card" style="background: rgba(173, 58, 58, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(173, 58, 58, 0.35); box-shadow: 0 8px 32px rgba(173, 58, 58, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="icon-container mb-3" style="background: rgba(173, 58, 58, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-user-times fa-2x" style="color: #ad3a3a;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_absent_count"/>
+                                <h5 class="mb-0" style="color: #ad3a3a; font-weight: 600;">Absent</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- TODO: Uncomment when ready to release duty not started feature -->
+                    <!--
+                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                        <div class="card text-center glassmorphism-card duty-not-started-card" style="background: rgba(111, 66, 193, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(111, 66, 193, 0.3); box-shadow: 0 8px 32px rgba(111, 66, 193, 0.2);">
+                            <div class="card-body p-4">
+                                <div class="icon-container mb-3" style="background: rgba(111, 66, 193, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fa fa-exclamation-triangle fa-2x" style="color: #6f42c1;"></i>
+                                </div>
+                                <h2 class="mb-1" style="color: #2C2C2C; font-weight: bold;" t-esc="summary.employees_duty_not_started_count"/>
+                                <h5 class="mb-0" style="color: #6f42c1; font-weight: 600;">Duty Not Started</h5>
+                            </div>
+                        </div>
+                    </div>
+                    -->
+                </div>
+            </div>
+
+            <!-- Date Display -->
+            <div class="col-12 mb-4">
+                <div class="card" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; background: linear-gradient(135deg, #fcfcfc 0%, #f8f9fa 100%);">
+                    <div class="card-body p-4 text-center">
+                        <h3 style="color: #2C2C2C; margin: 0;">
+                            <i class="fa fa-calendar mr-2" style="color: #32D74B;"></i>
+                            <span class="ms-2">Attendance Summary for</span> <span style="color: #05603a;" t-esc="displayDate"/>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Row 1: Full Day Leave, Short Leave, Absent -->
+            <div class="col-12 mb-4">
+                <div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
+                    <!-- Absent employees (OT summary rules) -->
+                    <div class="col-md-6 mb-3" t-if="summary.employees_absent.length > 0" style="display: flex;">
+                        <div class="card bquick-attendance-dashboard-employees-absent-table" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; width: 100%; height: 400px; display: flex; flex-direction: column; min-height: 400px;">
+                            <div class="card-header" style="background: linear-gradient(135deg, #ad3a3a 0%, #8b2e2e 100%); border-radius: 12px 12px 0 0; flex-shrink: 0;">
+                                <h4 class="text-white mb-0">
+                                    <i class="fa fa-user-times mr-2"></i>
+                                    <span class="ms-2">Absent Employees</span>
+                                </h4>
+                            </div>
+                            <div class="card-body p-0" style="flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0;">
+                                <div class="table-responsive" style="height: 100%; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-hover mb-0" style="width: 100%; min-width: 300px;">
+                                        <thead style="background-color: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                            <tr>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Identification ID</th>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Employee</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="summary.employees_absent" t-as="employee" t-key="employee.id"
+                                                style="border-bottom: 1px solid #e9ecef;">
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <span t-esc="employee.identification_id"/>
+                                                </td>
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <i class="fa fa-user mr-2" style="color: #ad3a3a;"></i>
+                                                    <span class="ms-2" t-esc="employee.name"/><t t-if="employee.job_position and employee.job_position != 'N/A'"> - <span t-esc="employee.job_position"/></t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Full Day Leave Table -->
+                    <div class="col-md-6 mb-3" t-if="summary.employees_on_full_leave.length > 0" style="display: flex;">
+                        <div class="card bquick-attendance-dashboard-employees-on-full-leave-table" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; width: 100%; height: 400px; display: flex; flex-direction: column; min-height: 400px;">
+                            <div class="card-header" style="background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%); border-radius: 12px 12px 0 0; flex-shrink: 0;">
+                                <h4 class="text-white mb-0">
+                                    <i class="fa fa-calendar-times-o mr-2"></i>
+                                    <span class="ms-2">Employees on Full Day Leave</span>
+                                </h4>
+                            </div>
+                            <div class="card-body p-0" style="flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0;">
+                                <div class="table-responsive" style="height: 100%; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-hover mb-0" style="width: 100%; min-width: 300px;">
+                                        <thead style="background-color: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                            <tr>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Identification ID</th>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Employee</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="summary.employees_on_full_leave" t-as="employee" t-key="employee.id"
+                                                style="border-bottom: 1px solid #e9ecef;">
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <span t-esc="employee.identification_id"/>
+                                                </td>
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <i class="fa fa-user mr-2" style="color: #32D74B;"></i>
+                                                    <span class="ms-2" t-esc="employee.name"/><t t-if="employee.job_position and employee.job_position != 'N/A'"> - <span t-esc="employee.job_position"/></t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Short Leave Table -->
+                    <div class="col-md-6 mb-3" t-if="summary.employees_on_short_leave.length > 0" style="display: flex;">
+                        <div class="card bquick-attendance-dashboard-employees-on-short-leave-table" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; width: 100%; height: 400px; display: flex; flex-direction: column; min-height: 400px;">
+                            <div class="card-header" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); border-radius: 12px 12px 0 0; flex-shrink: 0;">
+                                <h4 class="text-white mb-0">
+                                    <i class="fa fa-clock-o mr-2"></i>Employees on Short Leave
+                                </h4>
+                            </div>
+                            <div class="card-body p-0" style="flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0;">
+                                <div class="table-responsive" style="height: 100%; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-hover mb-0" style="width: 100%; min-width: 300px;">
+                                        <thead style="background-color: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                            <tr>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Identification ID</th>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Employee</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="summary.employees_on_short_leave" t-as="employee" t-key="employee.id"
+                                                style="border-bottom: 1px solid #e9ecef;">
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <span t-esc="employee.identification_id"/>
+                                                </td>
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <i class="fa fa-user mr-2" style="color: #32D74B;"></i>
+                                                    <span t-esc="employee.name"/><t t-if="employee.job_position and employee.job_position != 'N/A'"> - <span t-esc="employee.job_position"/></t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Row 2: Long Tour and Short Tour -->
+            <div class="col-12 mb-4">
+                <div class="row" style="display: flex; flex-wrap: wrap; align-items: stretch;">
+                    <!-- Long Tour Table -->
+                    <div class="col-md-6 mb-3" t-if="summary.employees_on_long_tour.length > 0" style="display: flex;">
+                        <div class="card bquick-attendance-dashboard-employees-on-long-tour-table" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; width: 100%; height: 400px; display: flex; flex-direction: column; min-height: 400px;">
+                            <div class="card-header" style="background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%); border-radius: 12px 12px 0 0; flex-shrink: 0;">
+                                <h4 class="text-white mb-0">
+                                    <i class="fa fa-plane mr-2"></i>Employees on Long Tour
+                                </h4>
+                            </div>
+                            <div class="card-body p-0" style="flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0;">
+                                <div class="table-responsive" style="height: 100%; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-hover mb-0" style="width: 100%; min-width: 300px;">
+                                        <thead style="background-color: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                            <tr>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Identification ID</th>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Employee</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="summary.employees_on_long_tour" t-as="employee" t-key="employee.id"
+                                                style="border-bottom: 1px solid #e9ecef;">
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <span t-esc="employee.identification_id"/>
+                                                </td>
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <i class="fa fa-user mr-2" style="color: #32D74B;"></i>
+                                                    <span t-esc="employee.name"/><t t-if="employee.job_position and employee.job_position != 'N/A'"> - <span t-esc="employee.job_position"/></t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Short Tour Table -->
+                    <div class="col-md-6 mb-3" t-if="summary.employees_on_short_tour.length > 0" style="display: flex;">
+                        <div class="card bquick-attendance-dashboard-employees-on-short-tour-table" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px; width: 100%; height: 400px; display: flex; flex-direction: column; min-height: 400px;">
+                            <div class="card-header" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); border-radius: 12px 12px 0 0; flex-shrink: 0;">
+                                <h4 class="text-white mb-0">
+                                    <i class="fa fa-map-marker mr-2"></i>Employees on Short Tour
+                                </h4>
+                            </div>
+                            <div class="card-body p-0" style="flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0;">
+                                <div class="table-responsive" style="height: 100%; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-hover mb-0" style="width: 100%; min-width: 300px;">
+                                        <thead style="background-color: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                            <tr>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Identification ID</th>
+                                                <th style="border: none; padding: 15px; font-weight: bold; color: #2C2C2C;">Employee</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="summary.employees_on_short_tour" t-as="employee" t-key="employee.id"
+                                                style="border-bottom: 1px solid #e9ecef;">
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <span t-esc="employee.identification_id"/>
+                                                </td>
+                                                <td style="border: none; padding: 15px; color: #2C2C2C;">
+                                                    <i class="fa fa-user mr-2" style="color: #32D74B;"></i>
+                                                    <span t-esc="employee.name"/><t t-if="employee.job_position and employee.job_position != 'N/A'"> - <span t-esc="employee.job_position"/></t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Leave/Tour/Absent Message -->
+            <!-- TODO: Add summary.employees_duty_not_started.length == 0 condition when ready to release duty not started feature -->
+            <div class="col-12" t-if="summary.employees_on_full_leave.length == 0 and summary.employees_on_short_leave.length == 0 and summary.employees_on_long_tour.length == 0 and summary.employees_on_short_tour.length == 0 and summary.employees_absent.length == 0">
+                <div class="card text-center" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 12px;">
+                    <div class="card-body p-5">
+                        <i class="fa fa-check-circle fa-4x text-success mb-3"></i>
+                        <h4 style="color: #2C2C2C;">Great News!</h4>
+                        <p class="text-muted mb-0">No employees are on leave, tour, or OT-summary absent for the selected date.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

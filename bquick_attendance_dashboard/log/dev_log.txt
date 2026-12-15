@@ -1,0 +1,23 @@
+25 July 2024 :DTH
+------------------- --------
+v 16.0.1.0
+
+    * Module Migrate.
+    * Create Dashboard.
+    
+
+======================================================================================
+
+14 June 2025  : RVO
+ ---------------------------
+ v 16.0.1.2
+ 
+    * Add counter 
+    * Add (Validate) state in table
+    * change employee filter based on department
+    * display data based on login user (login users department and employee)
+	* give color in calender
+	* Add send mail for attendance
+	* Add Excel report for attendence
+    
+----------------------------

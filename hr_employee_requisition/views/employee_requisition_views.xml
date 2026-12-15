@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+
+            <!-- Employee Requisition Tree View  -->
+
+        <record model="ir.ui.view" id="employee_requisition_view">
+            <field name="name">Employee Requisition</field>
+            <field name="model">hr.employee.requisition</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+               <list>
+                   <field name="name"/>
+<!--                   <field name="employee_id"/>-->
+                   <field name="department_id"/>
+                   <field name="job_id"/>
+                   <field name="state"/>
+               </list>
+            </field>
+        </record>
+
+        <!-- Employee Requisition Form View  -->
+
+        <record id="employee_requisition_form_view" model="ir.ui.view">
+            <field name="name">hr.employee.requisition.form</field>
+            <field name="model">hr.employee.requisition</field>
+            <field name="arch" type="xml">
+                <form string="Employee Requisition">
+                    <header>
+                        <button name="action_confirm" type="object" string="Confirm" class="oe_highlight" invisible="state != 'draft'"/>
+
+                        <button string="Reset to Draft" name="action_draft" type="object" invisible="state not in ('confirm')"/>
+
+                          <button name="action_valid" type="object" string="Validate" class="oe_highlight" invisible="state != 'confirm'" groups="hr_recruitment.group_hr_recruitment_manager"/>
+
+                          <button name="action_cancel" type="object" string="Cancel" invisible="state != 'confirm'"/>
+
+                          <field name="state" widget="statusbar" statusbar_visible="draft,confirm,valid"/>
+                      </header>
+                    <sheet>
+                        <div class="oe_title">
+							<h2><field name="name" readonly="True"/></h2>
+						</div>
+<!--						<separator string="Description" colspan="2"/>-->
+                        <group>
+                            <group>
+                                <field name="department_id" readonly="state not in ('draft')"/>
+                                <field name="job_id" readonly="state not in ('draft')"/>
+                                <field name="current_employee" readonly="True"/>
+                                <field name="job_location_id" readonly="True"/>
+                                <field name="work_location_id" readonly="state not in ('draft')" options="{'no_create': True}"/>
+                                <field name="requisition_justification" readonly="state not in ('draft')"/>
+                                <field name="job_description" readonly="state not in ('draft')"/>
+
+                            </group>
+                            <group>
+                                <field name="requisition_sub_date" readonly="state not in ('draft')"/>
+                                <field name="expect_joining_date" readonly="state not in ('draft')"/>
+                                <field name="budgeted" readonly="state not in ('draft')"/>
+                                <field name="main_function" readonly="state not in ('draft')"/>
+                                <field name="required_position" invisible="1"/>
+                                <field name="vacancies_no" readonly="state not in ('draft')"/>
+                                <field name="gender" readonly="state not in ('draft')"/>
+                                <field name="position_vacant_for" readonly="state not in ('draft')"/>
+                                <field name="replace_name_id" invisible="position_vacant_for != 'replace'"/>
+                                <field name="replace_no" invisible="position_vacant_for != 'replace'"/>
+                            </group>
+                            <separator string="Job Specifications" colspan="2"/>
+                            <group name="specification">
+                                <field name="additional_skills" readonly="state not in ('draft')"/>
+                                <field name="preferred_industry" readonly="state not in ('draft')"/>
+                                <field name="essential_education" readonly="state not in ('draft')"/>
+                                <field name="preferred_education" readonly="state not in ('draft')"/>
+                            </group>
+                            <group>
+                                <label for="year_of_experience"/>
+                                <div class="o_row" name="recruitment_target">
+                                    <field name="year_of_experience" class="o_hr_narrow_field" readonly="state not in ('draft')"/>
+                                    <span>year(s)</span>
+                                </div>
+                                <field name="salary_range" readonly="state not in ('draft')"/>
+                                <field name="language_proficency" readonly="state not in ('draft')"/>
+                                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Employee Requisition Action View  -->
+
+        <record model="ir.actions.act_window" id="action_employee_requisition">
+			<field name="name">Employee Requisition</field>
+			<field name="res_model">hr.employee.requisition</field>
+			<field name="view_mode">list,form</field>
+		</record>
+
+        <menuitem
+            name="Employee Requisition"
+            parent="hr_recruitment.menu_hr_recruitment_root"
+            id="menu_action_employee_requisition"
+            groups="hr_recruitment.group_hr_recruitment_user,hr_recruitment.group_hr_recruitment_manager"
+            action="action_employee_requisition" sequence="2"/>
+
+    </data>
+
+</odoo>

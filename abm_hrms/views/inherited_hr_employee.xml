@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+	
+		<record id="view_employee_form_inherit_custom" model="ir.ui.view">
+			<field name="name">hr.employee.form.inherit.custom</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form" />
+			<field name="arch" type="xml">
+				<xpath expr="//notebook" position="inside">
+					<page string="Other Info">
+						<group string="Contract and Work" col="2">
+							<field name="application_date" />
+							<field name="blood_group" />
+							<field name="contact_no" />
+							<field name="email_personal" />
+							<field name="guardian_name" />
+							<field name="religion" />
+						</group>
+						<group string="Contract and Work" col="2">
+							<field name="start_date_of_contract" />
+							<field name="end_date_of_contract" />
+							<field name="date_of_confirmation" />
+							<field name="forecasting_confirmation" />
+							<field name="remaining_confirmation_day" />
+							<field name="remaining_confirmation_day_forecast" />
+							<field name="job_description" />
+							<field name="is_engineer" />
+							<field name="managerial_type" />
+							<field name="disbursement_type" />
+						</group>
+						<group string="Identification and Address" col="2">
+							<field name="id_card_no" />
+							<field name="id_expiry_date" />
+							<field name="nid" />
+							<field name="fax_no" />
+							<field name="p_address_id" />
+							<field name="present_address" />
+							<field name="home_division_id" />
+							<field name="home_upazila_id" />
+							<field name="home_postcode_id" />
+						</group>
+						<group string="Biometric and Signature" col="2">
+							<field name="device_user_id" />
+							<field name="signature" widget="image" />
+						</group>
+						<group string="Bank Details (Personal)" col="2">
+							<field name="p_account_holder" />
+							<field name="p_account_type" />
+							<field name="p_bank_account_no" />
+							<field name="p_name_of_nominee" />
+						</group>
+						<group string="Bank Details (Salary)" col="2">
+							<field name="s_account_holder" />
+							<field name="s_account_type" />
+							<field name="s_bank_account_no" />
+							<field name="s_name_of_nominee" />
+							<field name="s_contact_email_of_nominee" />
+							<field name="s_occupation_of_nominee" />
+							<field name="s_office_address_of_nominee" />
+							<field name="s_nominee_image" widget="image" />
+						</group>
+						<group string="Family" col="2">
+							<field name="fam_father_mobile" />
+							<field name="fam_mother_mobile" />
+							<field name="fam_spouse" />
+							<field name="fam_spouse_designation" />
+							<field name="fam_spouse_mobile" />
+							<field name="fam_spouse_organization" />
+							<field name="fam_spouse_qualification" />
+							<field name="no_of_male_children" />
+							<field name="no_of_female_children" />
+							<field name="sibling_ids" />
+						</group>
+						<group string="Misc" col="2">
+							<field name="height" />
+							<field name="weight" />
+							<field name="housing_status" />
+							<field name="is_previous_applicant" />
+							<field name="previous_applied_post" />
+							<field name="previous_applied_year" />
+							<field name="reference" />
+							<field name="medical_info" />
+							<field name="separation_date" />
+							<field name="is_separated" />
+							<field name="education_last" />
+							<field name="education_ids" />
+							<field name="tax_id" />
+						</group>
+						<group string="Reporting" col="2">
+							<field name="reporting_body" />
+							<field name="parent_dept_id" />
+						</group>
+						<group string="Emergency Contacts" col="2">
+							<field name="em_contact_ids" />
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record>
+		
+		<!-- Inherit search view to add identification_id to filter domain -->
+		<record id="view_employee_search_inherit_custom" model="ir.ui.view">
+			<field name="name">hr.employee.search.inherit.custom</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_filter" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='name']" position="attributes">
+					<attribute name="filter_domain">['|', '|', ('work_email', 'ilike', self), ('name', 'ilike', self), ('identification_id', 'ilike', self)]</attribute>
+				</xpath>
+			</field>
+		</record>
+		
+	</data>
+</odoo>

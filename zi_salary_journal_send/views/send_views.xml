@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_run_form_zi_sj" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.zi.sj</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="zi_sj_package_count" invisible="1"/>
+                <button name="action_zi_salary_journal_prepare" type="object"
+                        string="Prepare Journal Packages"
+                        groups="hr_payroll_community.group_hr_payroll_community_manager"
+                        class="btn-primary"
+                        invisible="state != 'confirm' or zi_sj_package_count"/>
+            </xpath>
+            <xpath expr="//sheet/h1" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_zi_salary_journal_open_packages" type="object"
+                            class="oe_stat_button" icon="fa-book"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager,zi_salary_journal_send.group_zi_salary_journal_finance"
+                            invisible="not zi_sj_package_count">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="zi_sj_package_count"/>
+                            </span>
+                            <span class="o_stat_text">Journal Packages</span>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <delete model="ir.ui.view" id="view_hr_payslip_form_zi_sj"/>
+</odoo>

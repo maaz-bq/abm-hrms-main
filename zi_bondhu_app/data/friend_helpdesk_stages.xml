@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="helpdesk_ticket_stage_assigned" model="helpdesk.ticket.stage">
+        <field name="sequence">35</field>
+        <field name="name">Assigned</field>
+        <field name="unattended">False</field>
+        <field name="closed">False</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="helpdesk_ticket_stage_review" model="helpdesk.ticket.stage">
+        <field name="sequence">38</field>
+        <field name="name">Review</field>
+        <field name="unattended">False</field>
+        <field name="closed">False</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="helpdesk_ticket_stage_payment_requested" model="helpdesk.ticket.stage">
+        <field name="sequence">36</field>
+        <field name="name">Payment Requested</field>
+        <field name="unattended">False</field>
+        <field name="closed">False</field>
+        <field name="company_id" eval="False" />
+    </record>
+</odoo>

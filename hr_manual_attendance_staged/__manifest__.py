@@ -1,0 +1,25 @@
+{
+    'name': 'Manual Attendance — Staged Approval',
+    'version': '18.0.1.8.5',
+    'author': 'Binary Quest Limited',
+    'website': 'https://www.binaryquest.com',
+    'category': 'Human Resources',
+    'summary': 'HR / Audit / Head of HR staged approval for manual attendance requests.',
+    'depends': [
+        'hr_staged_approval',
+        'hr_manual_attendance',
+        'hr_holidays_multi_levels_approval',
+        'hr_attendance_settings',
+    ],
+    'data': [
+        'security/hr_manual_attendance_security.xml',
+        'security/ir.model.access.csv',
+        'views/hr_manual_attendance_views.xml',
+        'views/hr_manual_attendance_batches_tour_views.xml',
+        'views/hr_manual_attendance_menu.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': False,
+}

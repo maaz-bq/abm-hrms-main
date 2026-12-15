@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_missing_punch_doc">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <style>
+                            .missing-punch-table td, .missing-punch-table th {
+                                font-size: 12px;
+                                padding: 4px !important;
+                                border: 1px solid #444 !important;
+                                word-break: break-word;
+                                vertical-align: top;
+                            }
+                            .missing-punch-table {
+                                border-collapse: collapse !important;
+                                table-layout: fixed;
+                                page-break-inside: auto;
+                            }
+                            .missing-punch-table thead {
+                                display: table-header-group;
+                            }
+                            .missing-punch-table tbody {
+                                display: table-row-group;
+                            }
+                            .missing-punch-table tr {
+                                page-break-inside: avoid;
+                                page-break-after: auto;
+                            }
+                        </style>
+
+                        <h3 class="text-center" style="margin-bottom:12px;">Missing Check In/Out Report</h3>
+                        <p class="text-center" style="margin:0 0 12px 0;">
+                            <strong>Date Range:</strong> <span t-esc="start_date"/> to <span t-esc="end_date"/>
+                        </p>
+                        <p class="text-center" style="margin:0 0 12px 0;">
+                            <strong>Total Records:</strong> <span t-esc="len(rows)"/>
+                        </p>
+
+                        <table class="table table-sm missing-punch-table" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>SL No.</th>
+                                    <th>Date</th>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th>Department</th>
+                                    <th>Date of Joining</th>
+                                    <th>Work Location</th>
+                                    <th>Company Name</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="rows">
+                                    <t t-set="sl_no" t-value="0"/>
+                                    <t t-foreach="rows" t-as="row">
+                                        <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        <tr>
+                                            <td><span t-esc="sl_no"/></td>
+                                            <td><span t-esc="row.get('date')"/></td>
+                                            <td><span t-esc="row.get('id')"/></td>
+                                            <td><span t-esc="row.get('name')"/></td>
+                                            <td><span t-esc="row.get('designation')"/></td>
+                                            <td><span t-esc="row.get('department')"/></td>
+                                            <td><span t-esc="row.get('date_of_joining')"/></td>
+                                            <td><span t-esc="row.get('work_location')"/></td>
+                                            <td><span t-esc="row.get('company_name')"/></td>
+                                            <td><span t-esc="row.get('check_in')"/></td>
+                                            <td><span t-esc="row.get('check_out')"/></td>
+                                            <td><span t-esc="row.get('remarks')"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-if="not rows">
+                                    <tr>
+                                        <td colspan="12" class="text-center">No missing records.</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_missing_punch_doc" model="ir.actions.report">
+            <field name="name">Missing Check In/Out Report</field>
+            <field name="model">hr.attendance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_attendance_report.report_missing_punch_doc</field>
+            <field name="report_file">hr_attendance_report.report_missing_punch_doc</field>
+            <field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

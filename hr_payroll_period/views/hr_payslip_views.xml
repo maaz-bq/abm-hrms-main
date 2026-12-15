@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit hr.payslip form view to add period_id -->
+    <record id="hr_payslip_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.payslip.view.form.inherit.period</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add period_id field after employee_id -->
+            <field name="date_from" position="before">
+                <field name="period_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/>
+            </field>
+            
+            <!-- Make date_from and date_to readonly -->
+            <field name="date_from" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+            <field name="date_to" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

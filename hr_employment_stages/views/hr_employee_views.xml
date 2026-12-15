@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Employee Form View Extension -->
+        <record id="view_employee_form_employment_stages" model="ir.ui.view">
+            <field name="name">hr.employee.form.employment.stages</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Employment Stage" name="employment_stage">
+                        <group>
+                            <group string="Current Stage">
+                                <field name="employment_stage_id" widget="many2one" readonly="1"/>
+                                <field name="employment_stage_change_date" readonly="1"/>
+                                <field name="days_in_current_stage"/>
+                                <field name="next_stage_effective_date" readonly="1"/>
+                            </group>
+                            <group string="Stage Management">
+                                <field name="stage_change_pending" readonly="1"/>
+                                <field name="pending_stage_id" readonly="1"/>
+                                <field name="pending_effective_date" readonly="1"/>
+                                <field name="pending_change_reason" readonly="1"/>
+                                <button name="action_approve_stage_change" 
+                                        type="object" 
+                                        string="Approve Change" 
+                                        class="btn-primary"
+                                        invisible="not stage_change_pending"/>
+                                <button name="action_reject_stage_change" 
+                                        type="object" 
+                                        string="Reject Change" 
+                                        class="btn-secondary"
+                                        invisible="not stage_change_pending"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Actions">
+                                <button name="action_change_employment_stage" 
+                                        type="object" 
+                                        string="Change Stage" 
+                                        class="btn-primary"/>
+                                <button name="action_view_employment_history" 
+                                        type="object" 
+                                        string="View History" 
+                                        class="btn-secondary"/>
+                            </group>
+                            <group string="History">
+                                <field name="employment_history_count"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Employment History" name="employment_history">
+                                <field name="employment_history_stage_ids" readonly="1">
+                                    <list>
+                                        <field name="employment_stage_id" readonly="1"/>
+                                        <field name="effective_date"/>
+                                        <field name="end_date"/>
+                                        <field name="duration_days"/>
+                                        <field name="changed_by"/>
+                                        <field name="change_type"/>
+                                        <field name="change_reason"/>
+                                        <field name="is_current"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Employee Search View Extension -->
+        <record id="view_employee_search_employment_stages" model="ir.ui.view">
+            <field name="name">hr.employee.search.employment.stages</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='job_id']" position="after">
+                    <field name="employment_stage_id"/>
+                </xpath>
+                <xpath expr="//separator" position="after">
+                    <filter string="Pending Stage Changes" name="pending_stage_changes" domain="[('stage_change_pending', '=', True)]"/>
+                    <filter string="Starting Stage" name="starting_stage" domain="[('employment_stage_id.is_starting_stage', '=', True)]"/>
+                    <filter string="Probation Stage" name="probation_stage" domain="[('employment_stage_id.is_probation_stage', '=', True)]"/>
+                    <filter string="Permanent Stage" name="permanent_stage" domain="[('employment_stage_id.is_permanent_stage', '=', True)]"/>
+                    <filter string="Termination Stage" name="termination_stage" domain="[('employment_stage_id.is_termination_stage', '=', True)]"/>
+                    <filter string="No Employment Stage" name="no_employment_stage" domain="[('employment_stage_id', '=', False)]"/>
+                </xpath>
+                <!-- <xpath expr="//group[@name='group_by']" position="inside">
+                    <filter string="Employment Stage" name="group_by_stage" context="{'group_by': 'employment_stage_id'}"/>
+                </xpath> -->
+            </field>
+        </record>
+        
+        <!-- Employee Kanban View Extension -->
+        <record id="view_employee_kanban_employment_stages" model="ir.ui.view">
+            <field name="name">hr.employee.kanban.employment.stages</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='category_ids']" position="after">
+                    <field name="employment_stage_id"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Employee List View with Bulk Actions -->
+        <record id="view_employee_list_employment_stages_with_actions" model="ir.ui.view">
+            <field name="name">hr.employee.list.employment.stages.with.actions</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='job_id']" position="after">
+                    <field name="employment_stage_id" optional="show" readonly="1"/>
+                    <field name="days_in_current_stage" optional="hide"/>
+                    <field name="stage_change_pending" optional="hide"/>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button name="action_bulk_change_employment_stage" 
+                            type="object" 
+                            string="Set Employment Stage" 
+                            class="btn-primary"
+                            />
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Bulk Employment Stage Change Action -->
+        <record id="action_bulk_change_employment_stage" model="ir.actions.act_window">
+            <field name="name">Set Employment Stage</field>
+            <field name="res_model">hr.employment.stage.bulk.change.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+        
+    </data>
+</odoo> 

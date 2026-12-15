@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_appraisal_print_send_wizard_form" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.print.send.wizard.form</field>
+            <field name="model">hr.employee.appraisal.print.send.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Print &amp; Send">
+                    <group>
+                        <field name="appraisal_id" readonly="1" />
+                        <field name="mail_template_id"
+                            domain="[('model', '=', 'hr.employee.appraisal.line')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="line_report_id"
+                            domain="[('model', '=', 'hr.employee.appraisal.line'), ('report_type', '=', 'qweb-pdf')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                    </group>
+                    <group string="Email Preview" invisible="not preview_html">
+                        <field name="preview_html" nolabel="1" readonly="1" widget="html" />
+                    </group>
+                    <footer>
+                        <button name="action_send" string="Send" type="object" class="btn-primary"
+                            invisible="not mail_template_id" />
+                        <button name="action_print" string="Print" type="object" class="btn-primary"
+                            invisible="not has_bulk_report" />
+                        <button string="Cancel" class="btn-secondary" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hr_employee_appraisal_print_send_wizard" model="ir.actions.act_window">
+            <field name="name">Print &amp; Send</field>
+            <field name="res_model">hr.employee.appraisal.print.send.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_appraisal_id': active_id}</field>
+        </record>
+    </data>
+</odoo>

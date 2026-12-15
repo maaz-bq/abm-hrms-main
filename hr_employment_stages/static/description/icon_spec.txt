@@ -1,0 +1,55 @@
+HR Employment Stages Module Icon Specification
+===============================================
+
+Icon Design: Modern, professional icon representing employment stages and employee progression
+
+Dimensions: 128x128 pixels (standard Odoo module icon size)
+
+Color Scheme:
+- Primary Background: Blue gradient (#4A90E2 to #357ABD)
+- Stage 1 (Probation): Red (#FF6B6B)
+- Stage 2 (Permanent): Teal (#4ECDC4) 
+- Stage 3 (Notice): Blue (#45B7D1)
+- Stage 4 (Terminated): Green (#96CEB4)
+- Text/Details: Dark (#2C3E50, #34495E)
+- Employee: Light (#ECF0F1)
+
+Design Elements:
+1. Circular background with blue gradient
+2. Four colored circles representing employment stages:
+   - Top left: Red circle with "P" (Probation)
+   - Top center: Teal circle with "P" (Permanent)
+   - Top right: Blue circle with "N" (Notice)
+   - Bottom center: Green circle with "T" (Terminated)
+3. Connection lines with arrows showing progression flow
+4. Employee silhouette in the center
+5. Module title "HR Stages" at the bottom
+
+Layout:
+- Background circle: 60px radius, centered
+- Stage circles: 12px radius each
+- Employee silhouette: 8px radius head, curved body
+- Connection lines: 2px width with arrow heads
+- Text: Arial font, bold weight
+
+Progression Flow:
+Probation → Permanent → Notice → Terminated
+(Left to right, then down)
+
+Alternative Icon Ideas:
+1. Staircase with employee climbing up
+2. Timeline with milestone markers
+3. Flowchart with connected boxes
+4. Employee avatar with stage badges
+5. Career ladder with rungs
+
+File Formats:
+- Primary: icon.png (128x128 PNG)
+- Alternative: icon.svg (scalable vector)
+- Favicon: icon.ico (16x16, 32x32, 48x48)
+
+Usage:
+- Displayed in Odoo Apps menu
+- Shown in module list
+- Used in module manager
+- Appears in search results 

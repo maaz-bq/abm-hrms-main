@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Inherit standard hr_attendance tree view for error correction -->
+    <record id="hr_attendance_error_tree" model="ir.ui.view">
+        <field name="name">hr.attendance.error.tree.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <!-- Make the list editable for error correction -->
+            <list position="attributes">
+                <attribute name="string">Error Attendances</attribute>
+                <attribute name="editable">bottom</attribute>
+                <attribute name="create">false</attribute>
+                <attribute name="delete">false</attribute>
+            </list>
+            
+            <!-- Keep only essential fields visible, make others optional -->
+            <field name="employee_id" position="attributes">
+                <attribute name="readonly">True</attribute>
+                <attribute name="groups"></attribute>
+            </field>
+            
+            <!-- Make check_in visible to all users, editable based on user permissions -->
+            <field name="check_in" position="attributes">
+                <attribute name="groups"></attribute>
+            </field>
+            
+            <!-- Make check_out visible to all users, editable based on user permissions -->
+            <field name="check_out" position="attributes">
+                <attribute name="groups"></attribute>
+            </field>
+            
+            <field name="worked_hours" position="attributes">
+                <attribute name="readonly">True</attribute>
+                <attribute name="groups"></attribute>
+            </field>
+            
+            <!-- Make overtime fields optional -->
+            <field name="overtime_hours" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="validated_overtime_hours" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="overtime_status" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <!-- Make all geo-location and mode fields optional -->
+            <field name="in_mode" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="out_mode" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="in_latitude" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="in_longitude" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="out_latitude" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="out_longitude" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="in_city" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="out_city" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="in_country_name" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="out_country_name" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <!-- Make audit fields optional -->
+            <field name="create_uid" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="write_uid" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            
+            <field name="write_date" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

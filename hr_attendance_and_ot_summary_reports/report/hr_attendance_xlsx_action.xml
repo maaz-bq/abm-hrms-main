@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- XLSX Report Action for Print Menu -->
+        <record id="action_report_attendance_xlsx" model="ir.actions.report">
+            <field name="name">Attendance Details (xlsx)</field>
+            <field name="model">hr.attendance.summary</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_attendance_and_ot_summary_reports.attendance_xlsx</field>
+            <field name="report_file">hr_attendance_and_ot_summary_reports.hr_attendance_xlsx</field>
+            <field name="binding_model_id" ref="hr_attendance_and_ot_summary.model_hr_attendance_summary" />
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	<data>
+		<record id="payslip_report_wizard_view" model="ir.ui.view">
+			<field name="name">Payslip Report Wizard View</field>
+			<field name="model">payslip.report.wizard</field>
+			<field name="arch" type="xml">
+			<form>
+				<button string="Payslip Summary" name="process_payslip_summary_print" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<button string="Monthly Cash Salary" name="process_cash_salary_print" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<button string="Monthly Salary Sheet" name="process_enhanced_monthly_salary_sheet_print" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<button string="Monthly Salary Sheet (XLSX)" name="process_monthly_salary_sheet_xlsx" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<button string="Bank Payment (XLSX)" name="process_bank_payment_xlsx" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<button string="Monthly Provident Fund" name="process_pf_report" type="object" class="oe_highlight m-2" style="text-align: center;"/>
+				<!-- <group>
+					<button string="Top Sheet" name="process_top_sheet_print" type="object" class="oe_highlight"/>
+				</group> -->
+				<!-- <group>
+					<button string="Monthly Loan Deduction" name="process_monthly_loan_deduction_print" type="object" class="oe_highlight" style="text-align: center;"/>
+				</group> -->
+
+				<footer>
+                    <button special="cancel" string="Close" />
+				</footer>
+               </form>
+			</field>
+		</record>
+
+		<record id="action_salary_wizard" model="ir.actions.act_window">
+			<field name="name">Monthly Salary Reports</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">payslip.report.wizard</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+	</data>
+</odoo>

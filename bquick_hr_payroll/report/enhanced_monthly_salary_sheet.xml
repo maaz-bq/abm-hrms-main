@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="enhanced_monthly_salary_sheet">
+        <t t-call="web.html_container">
+            <t t-call="bquick_hr_payroll.custom_internal_layout_enhanced_monthly_salary_sheet">
+
+                <style>
+                    .table-report-xs th,
+                    .table-report-xs td {
+                        page-break-inside: avoid;
+                        border: 2px solid #000000;
+                        font-size: 14px !important;
+                        padding: 8px 6px !important;
+                        line-height: 1.4 !important;
+                    }
+                    .table-report-xs thead {
+                        display: table-header-group;
+                    }
+                    .table-report-xs tbody {
+                        display: table-row-group;
+                    }
+                    .page-break-avoid {
+                        page-break-inside: avoid;
+                    }
+                    
+                    /* Enhanced table styling for better readability */
+                    .table-report-xs th {
+                        font-weight: bold !important;
+                        background-color: #f8f9fa !important;
+                        text-align: center !important;
+                    }
+                    
+                    /* Compact attendance columns styling - ONLY for payroll reports (20px and 25px headers) */
+                    .enhanced_monthly_salary_sheet .table-report-xs th[style*="width: 45px"], 
+                    .enhanced_monthly_salary_sheet .table-report-xs th[style*="width: 25px"],
+                    .enhanced_monthly_salary_sheet .table-report-xs th[style*="width: 20px"] {
+                        padding: 4px 2px !important;
+                        font-size: 12px !important;
+                        text-align: center !important;
+                        min-width: auto !important;
+                    }
+                    
+                    /* Ensure table fits better on page - ONLY for payroll reports */
+                    .enhanced_monthly_salary_sheet .table-report-xs {
+                        table-layout: fixed !important;
+                        width: 100% !important;
+                    }
+                    
+                    /* Print-specific enhancements */
+                    @media print {
+                        .table-report-xs th,
+                        .table-report-xs td {
+                            border: 2px solid #000000 !important;
+                            font-size: 16px !important;
+                            padding: 10px 8px !important;
+                            line-height: 1.5 !important;
+                        }
+                        
+                        h3, h4, h5 {
+                            font-size: 18px !important;
+                            margin-bottom: 12px !important;
+                        }
+                        
+                        h3 {
+                            font-size: 22px !important;
+                        }
+                    }
+                </style>
+                <div class="page" style="page-break-inside:auto">
+                    <div>
+                        <t t-if="data['type'] == '1'">
+                            <h3 class="text-center">Employee Bonus Sheet</h3>
+                        </t>
+                        <t t-else="">
+                            <h3 class="text-center">Monthly Salary Sheet</h3>
+                        </t>
+                        <br/>
+                        <div style="text-align: center; margin-bottom: 20px; white-space: nowrap; overflow: hidden;">
+                            <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                <label><strong>Description:</strong></label>
+                                <span t-esc="data['name']"/>
+                            </span>
+                            <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                <label><strong>Period:</strong></label>
+                                <span t-esc="payslip_period"/>
+                            </span>
+                            <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                <label><strong>Days in Period:</strong></label>
+                                <span t-esc="period_days"/>
+                            </span>
+                            <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                <label><strong>State:</strong></label>
+                                <span style="text-transform: capitalize;"><span t-esc="data['state']"/></span>
+                            </span>
+                            <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                <label><strong>Type:</strong></label>
+                                <span t-esc="data.get('type_label', '')"/>
+                            </span>
+                            <t t-if="data['type'] == '1' and data.get('festival_date')">
+                                <span style="margin-right: 30px; display: inline-block; white-space: nowrap;">
+                                    <label><strong>Festival Date:</strong></label>
+                                    <span t-esc="data['festival_date']"/>
+                                </span>
+                            </t>
+                            <t t-if="data['type'] == '1' and data.get('festival_type_name')">
+                                <span style="display: inline-block; white-space: nowrap;">
+                                    <label><strong>Festival Name:</strong></label>
+                                    <span t-esc="data['festival_type_name']"/>
+                                </span>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Overall Summary Section -->
+                    <div style="margin-bottom: 8px; page-break-inside: avoid;">
+                        <h4 style="text-align: center; margin-bottom: 6px;">Overall Summary</h4>
+                        
+                        <!-- Two Column Layout for Overall Summary -->
+                        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                            <!-- Left Column -->
+                            <div style="flex: 1;">
+                                <!-- Employee Summary Section -->
+                                <div style="margin-bottom: 8px; padding: 6px; border: 2px solid #000000; border-radius: 6px; background-color: #f8f9fa; page-break-inside: avoid;">
+                                    <h5 style="margin-bottom: 4px; text-align: center;">Employee Summary</h5>
+                                    <div style="text-align: center; font-size: 16px; font-weight: bold;">
+                                        Total Employees: <span style="font-size: 20px;"><span t-esc="overall_summary['total_employees']"/></span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Attendance Summary Section (hidden for Festival Bonus) -->
+                                <t t-if="data['type'] != '1'">
+                                    <div style="margin-bottom: 8px; padding: 6px; border: 2px solid #000000; border-radius: 6px; background-color: #f8f9fa; page-break-inside: avoid;">
+                                        <h5 style="margin-bottom: 4px; text-align: center;">Attendance Summary</h5>
+                                        <div style="text-align: center;">
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">Present Days</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_present_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">W. Day &amp; P. Hol.</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_weekend_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">Paid Holiday</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_paid_holiday_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">Unpaid Holiday</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_unpaid_holiday_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">Absent Days</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_absent_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">NIS Days</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_nis_days']"/></div>
+                                            </div>
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;">Total Days</div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['attendance_summary']['total_days_in_month']"/></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            
+                            <!-- Right Column -->
+                            <div style="flex: 1;">
+                                <!-- Salary Summary Section -->
+                                <div style="margin-bottom: 8px; padding: 6px; border: 2px solid #000000; border-radius: 6px; background-color: #f8f9fa; page-break-inside: avoid;">
+                                    <h5 style="margin-bottom: 4px; text-align: center;">Salary Summary</h5>
+                                    <div style="text-align: center;">
+                                        <t t-foreach="rules" t-as="rule">
+                                            <div style="display: inline-block; width: 30%; margin: 0.5%; text-align: center; padding: 1px; box-sizing: border-box; vertical-align: top;">
+                                                <div style="font-weight: bold; margin-bottom: 1px;"><span t-esc="rule['name']"/></div>
+                                                <div style="font-size: 16px; font-weight: bold;"><span t-esc="overall_summary['salary_summary'].get(rule['code'], '0.00')"/></div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Work Location Summary Section -->
+                    <div style="page-break-before: always; margin-bottom: 20px;">
+                        <h4 style="text-align: center; margin-bottom: 15px;">Work Location Summary</h4>
+                        
+                        <t t-if="work_location_summary and len(work_location_summary) > 0">
+                            <table class="table table-bordered table-report-xs table-striped" style="margin-bottom: 15px; font-size: 14px; page-break-inside: auto;">
+                                <thead style="display: table-header-group;">
+                                    <!-- Summary Grouped Headers Row -->
+                                    <tr style="background-color: #f8f9fa; font-weight: bold; page-break-inside: avoid;">
+                                        <th style="width: 120px; text-align: center; border: 1px solid #000000;">Work Location</th>
+                                        <th style="width: 60px; text-align: center; border: 1px solid #000000;">Employees</th>
+                                        <t t-if="data['type'] != '1'">
+                                            <th colspan="6" style="text-align: center; border: 1px solid #000000;">Attendance Details</th>
+                                        </t>
+                                        <th t-att-colspan="len(rules)" style="text-align: center; border: 1px solid #000000;">Salary Details</th>
+                                    </tr>
+                                    <!-- Summary Column Headers Row -->
+                                    <tr class="odo-bg-gray" style="page-break-inside: avoid;">
+                                        <th style="width: 120px">Work Location</th>
+                                        <th style="width: 60px">Count</th>
+                                        <t t-if="data['type'] != '1'">
+                                            <th style="width: 45px">P. Day</th>
+                                            <th style="width: 40px">W. Day &amp; P. Hol.</th>
+                                            <th style="width: 45px">P. Leave</th>
+                                            <th style="width: 45px">U. Leave</th>
+                                            <th style="width: 40px">ABS</th>
+                                            <th style="width: 40px">NIS</th>
+                                        </t>
+                                        <t t-foreach="rules" t-as="rule">
+                                            <th style="width: 80px">
+                                                <span t-esc="rule['name']"></span>
+                                            </th>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody style="display: table-row-group;">
+                                    <t t-foreach="work_location_summary.values()" t-as="location_summary">
+                                        <tr style="page-break-inside: avoid;">
+                                            <td style="font-weight: bold;">
+                                                <span t-esc="location_summary['name']"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <span t-esc="location_summary['employee_count']"/>
+                                            </td>
+                                            <t t-if="data['type'] != '1'">
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_present_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_weekend_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_paid_holiday_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_unpaid_holiday_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_absent_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="location_summary['attendance_summary']['total_nis_days']"/>
+                                                </td>
+                                            </t>
+
+                                            <t t-foreach="rules" t-as="rule">
+                                                <td class="text-right">
+                                                    <span t-esc="location_summary['salary_summary'].get(rule['code'], '0.00')"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                    <!-- Total Row for Work Location Summary -->
+                                    <tr style="page-break-inside: avoid; background-color: #f0f0f0; font-weight: bold;">
+                                        <td style="font-weight: bold; text-align: center;">
+                                            <strong>Total</strong>
+                                        </td>
+                                        <td class="text-center">
+                                            <strong><span t-esc="overall_summary['total_employees']"/></strong>
+                                        </td>
+                                        <t t-if="data['type'] != '1'">
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_present_days']"/></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_weekend_days']"/></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_paid_holiday_days']"/></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_unpaid_holiday_days']"/></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_absent_days']"/></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <strong><span t-esc="overall_summary['attendance_summary']['total_nis_days']"/></strong>
+                                            </td>
+                                        </t>
+                                        <t t-foreach="rules" t-as="rule">
+                                            <td class="text-right">
+                                                <strong><span t-esc="overall_summary['salary_summary'].get(rule['code'], '0.00')"/></strong>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <div style="text-align: center; padding: 20px; color: #6c757d; font-style: italic;">
+                                No work location data available for summary.
+                            </div>
+                        </t>
+                    </div>
+
+
+
+                    <!-- Employee Details Table Section -->
+                    <div style="page-break-before: always; margin-bottom: 20px;">
+                        <t t-if="data['type'] == '1'">
+                            <h4 style="text-align: center; margin-bottom: 15px;">Employee Bonus Details</h4>
+                        </t>
+                        <t t-else="">
+                            <h4 style="text-align: center; margin-bottom: 15px;">Salary Sheet Details</h4>
+                        </t>
+                    </div>
+
+                    <table class="table table-bordered table-report-xs table-striped"
+                           style="margin-bottom: 10px; font-size: 14px; page-break-inside: auto; border-collapse: collapse;">
+                        <thead style="display: table-header-group;">
+                            <!-- Grouped Headers Row -->
+                            <tr style="background-color: #f8f9fa; font-weight: bold;">
+                                <th style="min-width: 30px; text-align: center; border: 2px solid #000000;">SN</th>
+                                <th colspan="6" style="text-align: center; border: 2px solid #000000;">Employee Details</th>
+                                <t t-if="data['type'] != '1'">
+                                    <th colspan="6" style="text-align: center; border: 2px solid #000000;">Attendance Details</th>
+                                </t>
+                                <th t-att-colspan="salary_details_colspan" style="text-align: center; border: 2px solid #000000;">Salary Details</th>
+                            </tr>
+                            <!-- Column Headers Row -->
+                            <tr class="odo-bg-gray">
+                                <th style="width: 20px">SN</th>
+                                <th style="width: 40px">ID</th>
+                                <th style="width: 70px">Employee</th>
+                                <th style="width: 50px">D.O.J</th>
+                                <!-- <th style="width: 30px">Department</th> -->
+                                <th style="width: 84px; max-width: 84px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; font-size: 11px; padding: 4px 3px;">Bank Account</th>
+                                <th style="max-width: 80px">Work Location</th>
+                                <th style="max-width: 80px">Designation</th>
+                                <t t-if="data['type'] != '1'">
+                                    <th style="width: 25px">P. Day</th>
+                                    <th style="width: 20px">W. &amp; P.Hol.</th>
+                                    <th style="width: 25px">P. Leave</th>
+                                    <th style="width: 25px">U. Leave</th>
+                                    <th style="width: 20px">ABS</th>
+                                    <th style="width: 20px">NIS</th>
+                                </t>
+                                <t t-if="data['type'] == '1'">
+                                    <th style="width: 35px">Gross</th>
+                                </t>
+                                <t t-if="data['type'] == '1'">
+                                    <th style="width: 30px">Bonus %</th>
+                                </t>
+                                <t t-foreach="rules" t-as="r">
+                                    <th style="width: 30px">
+                                        <span t-esc="r['name']"></span>
+                                    </th>
+                                </t>
+                                <th style="width: 50px">Signature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="k">
+                                <t t-if="k['val']">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td class="odo-bg-info" t-att-colspan="docs_len" style="padding-left:15px">
+                                            <strong t-esc="k['name']"></strong>
+                                        </td>
+                                    </tr>
+
+                                    <t t-foreach="k['val']" t-as="p">
+                                        <tr style="page-break-inside: avoid;">
+                                            <td>
+                                                <span t-esc="p['sn']"></span>
+                                            </td>
+                                            <td>
+                                                <span t-esc="p['identification_id']"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="p['emp_name']"></span>
+                                            </td>
+                                            <td>
+                                                <span t-esc="p['initial_employment_date']"></span>
+                                            </td>
+                                            <td style="width: 84px; max-width: 84px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; font-size: 11px; padding: 4px 3px;">
+                                                <span t-esc="p['s_bank_account_no']"/>
+                                            </td>
+                                            <td style="max-width: 80px">
+                                                <span t-esc="p['work_location_id']"/>
+                                            </td>
+                                            <td style="max-width: 70px">
+                                                <span t-esc="p['designation']"></span>
+                                            </td>
+                                            <t t-if="data['type'] != '1'">
+                                                <td class="text-center">
+                                                    <span t-esc="p['work100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="p['weekend100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="p['leave100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="p['leave90_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="p['abs100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-esc="p['nis100_days']"/>
+                                                </td>
+                                            </t>
+                                            <t t-if="data['type'] == '1'">
+                                                <td>
+                                                    <span t-esc="p['gross']"></span>
+                                                </td>
+                                            </t>
+                                            <t t-if="data['type'] == '1'">
+                                                <td>
+                                                    <span t-esc="p.get('bonus_pct', '')"></span>
+                                                </td>
+                                            </t>
+                                            <t t-foreach="rules" t-as="r">
+                                                <td class="text-right">
+                                                    <span t-esc="p[r['code']]"></span>
+                                                </td>
+                                            </t>
+                                            <td style="width: 60px; text-align: center;">
+                                                <!-- Signature column - empty -->
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                    <!-- Department Total Row -->
+                                    <t t-if="k.get('totals')">
+                                        <tr style="page-break-inside: avoid; background-color: #f0f0f0; font-weight: bold;">
+                                            <td></td>
+                                            <td></td>
+                                            <td><strong>Total - <span t-esc="k['name']"/></strong></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <t t-if="data['type'] != '1'">
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['work100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['weekend100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['leave100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['leave90_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['abs100_days']"/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <strong t-esc="k['totals']['nis100_days']"/>
+                                                </td>
+                                            </t>
+                                            <t t-if="data['type'] == '1'">
+                                                <td class="text-right">
+                                                    <strong t-esc="k['totals']['gross']"/>
+                                                </td>
+                                            </t>
+                                            <t t-if="data['type'] == '1'">
+                                                <td class="text-right">
+                                                    <strong t-esc="k['totals'].get('bonus_pct', '')"/>
+                                                </td>
+                                            </t>
+                                            <t t-foreach="rules" t-as="r">
+                                                <td class="text-right">
+                                                    <strong t-esc="k['totals'][r['code']]"/>
+                                                </td>
+                                            </t>
+                                            <td style="width: 60px; text-align: center;">
+                                                <!-- Signature column - empty -->
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+
+                            <tr style="page-break-inside: avoid">
+                                <t t-if="data['type'] != '1'">
+                                    <td></td>
+                                    <td></td>
+                                    <td>Grand Total</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <t t-foreach="rules" t-as="r">
+                                        <td class="text-right">
+                                            <strong class="text-nowrap" t-esc="row_total[r['code']]"></strong>
+                                        </td>
+                                    </t>
+                                    <td></td>
+                                </t>
+                            </tr>
+                            
+                            <tr style="page-break-inside: avoid">
+                                <t t-if="data['type'] == '1'">
+                                    <td></td>
+                                    <td></td>
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <t t-foreach="rules" t-as="r">
+                                        <td class="text-right">
+                                            <strong class="text-nowrap" t-esc="row_total[r['code']]"></strong>
+                                        </td>
+                                    </t>
+                                    <td></td>
+                                </t>
+                            </tr>
+
+                            <tr>
+                                <td t-att-colspan="docs_len + 1">
+                                    <h4 class="text-right pr-5">
+                                        <strong>Total:
+                                            <span t-esc="total_sum"></span>
+                                        </strong>
+                                    </h4>
+                                </td>
+                            </tr>
+                            
+                            <!-- Amount in Words Row -->
+                            <tr>
+                                <td t-att-colspan="docs_len + 1" style="text-align: right; padding: 10px;">
+                                    <strong>In Words: <span t-esc="amt_to_word"></span> <b>Only</b></strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_enhanced_monthly_salary_sheet" model="ir.actions.report">
+        <field name="name">Monthly Salary Sheet</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bquick_hr_payroll.enhanced_monthly_salary_sheet</field>
+        <field name="report_file">bquick_hr_payroll.enhanced_monthly_salary_sheet</field>
+        <field name="paperformat_id" ref="paperformat_backend_landscape"/>
+    </record>
+
+    <!-- Custom Internal Layout that Extends Standard Odoo Internal Layout -->
+    <template id="custom_internal_layout_enhanced_monthly_salary_sheet">
+        <!-- Call the standard Odoo internal layout -->
+        <t t-call="web.internal_layout">
+            <!-- This will render the standard header and content area -->
+            <t t-raw="0"/>
+        </t>
+        
+        <!-- Custom Footer with Signatures - This will appear after the standard layout -->
+        <div class="footer" style="margin-top: 30px; page-break-inside: avoid; margin-bottom: 20px;">
+            <div style="height: 24px;"></div>
+            <table style="width: 100%; border: none; border-color: #FFFFFF; border-collapse: collapse;">
+                <tr style="border: none; border-color: #FFFFFF;">
+                        <!-- 1st - Prepared by -->
+                        <td style="border: none; text-align: center; vertical-align: top; white-space: nowrap; padding: 0 8px;">
+                            <div style="border-top: 2px solid #000; width: 100%; margin: 0 auto; padding-top: 4px;">
+                                <strong style="white-space: nowrap;">Prepared by</strong>
+                            </div>
+                        </td>
+                        
+                        <!-- 2nd - HR/Admin -->
+                        <td style="border: none; text-align: center; vertical-align: top; white-space: nowrap; padding: 0 8px;">
+                            <div style="border-top: 2px solid #000; width: 100%; margin: 0 auto; padding-top: 4px;">
+                                <strong style="white-space: nowrap;">HR/Admin</strong>
+                            </div>
+                        </td>
+                        
+                        <!-- 3rd - Check By Internal Auditor -->
+                        <td style="border: none; text-align: center; vertical-align: top; white-space: nowrap; padding: 0 8px;">
+                            <div style="border-top: 2px solid #000; width: 100%; margin: 0 auto; padding-top: 4px;">
+                                <strong style="white-space: nowrap;">Internal Auditor</strong>
+                            </div>
+                        </td>
+                        
+                        <!-- 4th - Review by Executive Director -->
+                        <td style="border: none; text-align: center; vertical-align: top; white-space: nowrap; padding: 0 8px;">
+                            <div style="border-top: 2px solid #000; width: 100%; margin: 0 auto; padding-top: 4px;">
+                                <strong style="white-space: nowrap;">Executive Director</strong>
+                            </div>
+                        </td>
+                        
+                        <!-- 5th - Review by Director/Managing Director -->
+                        <td style="border: none; text-align: center; vertical-align: top; white-space: nowrap; padding: 0 8px;">
+                            <div style="border-top: 2px solid #000; width: 100%; margin: 0 auto; padding-top: 4px;">
+                                <strong style="white-space: nowrap;">Director/Managing Director</strong>
+                            </div>
+                        </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+
+
+</odoo> 

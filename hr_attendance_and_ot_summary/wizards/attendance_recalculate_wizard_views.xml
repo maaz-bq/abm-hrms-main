@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="hr_attendance_recalculate_wizard_view" model="ir.ui.view">
+        <field name="name">HR Attendance Re-Calculate</field>
+        <field name="model">attendance.recalculate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Re-Calculate Attendance">
+                <group>
+                    <field name="operating_unit_id" invisible="1"/>
+                    <field name="allowed_line_ids" invisible="1"/>
+                </group>
+                <separator string="Select Attendance Summary Lines to Re-Calculate"/>
+                <field name="line_ids" nolabel="1" options="{'no_create': True, 'no_create_edit': True}" context="{'tree_view_ref': 'hr_attendance_and_ot_summary.view_attendance_recalc_line_tree', 'search_view_ref': 'hr_attendance_and_ot_summary.view_attendance_recalc_line_search'}"/>
+                <footer>
+                    <div style="display: flex; justify-content: flex-end; width: 100%;">
+                        <button special="cancel" string="Cancel"/>
+                        <button icon="fa-cogs" string="Re-Calculate" name="process_recalculate" type="object" class="oe_highlight ms-2"/>
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="attendance_recalculate_wizard_action" model="ir.actions.act_window">
+        <field name="name">Re-Calculate Attendance</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">attendance.recalculate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

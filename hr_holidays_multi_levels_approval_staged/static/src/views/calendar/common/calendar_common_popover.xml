@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="hr_holidays_multi_levels_approval_staged.TimeOffCalendarCommonPopover.footer"
+       t-inherit="hr_holidays.TimeOffCalendarCommonPopover.footer"
+       t-inherit-mode="extension">
+        <xpath expr="//button[@name='action_validate']" position="attributes">
+            <attribute name="t-if">isTimeOffAdministrator and ['confirm', 'validate1'].includes(state)</attribute>
+        </xpath>
+    </t>
+</templates>

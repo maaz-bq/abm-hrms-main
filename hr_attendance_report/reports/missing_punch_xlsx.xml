@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_missing_punch_xlsx" model="ir.actions.report">
+            <field name="name">Missing Check In/Out XLSX</field>
+            <field name="model">missing.punch.report.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_attendance_report.missing_punch_xlsx</field>
+        </record>
+    </data>
+</odoo>

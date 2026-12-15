@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.hr.attendance.min.days</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//app[@name='hr_attendance']" position="inside">
+                    <block title="Minimum Days Restriction" name="min_days_restriction_setting_container">
+                        <setting string="Minimum Manual Attendance Days" help="Restrict manual attendance entry if minimum days aren't met." company_dependent="1">
+                            <span>
+                                <field name="min_days_restriction" class="oe_inline" nolabel="1"/> days
+                            </span>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

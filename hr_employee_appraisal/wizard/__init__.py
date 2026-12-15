@@ -1,0 +1,4 @@
+from . import hr_employee_appraisal_add_employees_wizard
+from . import hr_employee_appraisal_approve_wizard
+from . import hr_employee_appraisal_print_send_wizard
+

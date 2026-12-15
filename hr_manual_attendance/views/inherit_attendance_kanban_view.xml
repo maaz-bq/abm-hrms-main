@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- Inherit and Modify the Kanban View -->
+        <record id="view_hr_attendance_kanban_inherited" model="ir.ui.view">
+            <field name="name">hr.attendance.kanban.inherited</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.view_hr_attendance_kanban"/>
+            <field name="arch" type="xml">
+                <!-- Modify the kanban view to disable record creation -->
+                <xpath expr="//kanban[1]" position="attributes">
+                    <attribute name="create">false</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

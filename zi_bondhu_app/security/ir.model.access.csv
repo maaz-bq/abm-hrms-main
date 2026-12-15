@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_template_portal_friend,product.template portal friend,product.model_product_template,base.group_portal,1,0,0,0
+access_product_product_portal_friend,product.product portal friend,product.model_product_product,base.group_portal,1,0,0,0
+access_product_category_portal_friend,product.category portal friend,product.model_product_category,base.group_portal,1,0,0,0
+access_uom_uom_portal_friend,uom.uom portal friend,uom.model_uom_uom,base.group_portal,1,0,0,0
+access_uom_category_portal_friend,uom.category portal friend,uom.model_uom_category,base.group_portal,1,0,0,0
+access_ir_sequence_portal_friend,ir.sequence portal friend,base.model_ir_sequence,base.group_portal,1,0,0,0
+access_ir_sequence_date_range_portal_friend,ir.sequence.date.range portal friend,base.model_ir_sequence_date_range,base.group_portal,1,0,0,0
+access_product_pricelist_portal_friend,product.pricelist portal friend,product.model_product_pricelist,base.group_portal,1,0,0,0
+access_product_pricelist_item_portal_friend,product.pricelist.item portal friend,product.model_product_pricelist_item,base.group_portal,1,0,0,0
+access_friend_bkash_change_request_portal,friend.bkash.change.request portal,zi_bondhu_app.model_friend_bkash_change_request,base.group_portal,1,0,0,0
+access_friend_bkash_change_request_manager,friend.bkash.change.request manager,zi_bondhu_app.model_friend_bkash_change_request,base.group_erp_manager,1,1,1,1

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attendance_tree_inherit_bquick_location_type" model="ir.ui.view">
+        <field name="name">hr.attendance.list.inherit.bquick.location.type</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='out_country_name']" position="after">
+                <field name="in_location_type" string="Location Type (In)" optional="hidden"/>
+                <field name="out_location_type" string="Location Type (Out)" optional="hidden"/>
+                <field name="checkin_location_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance_view_form_inherit_bquick_location_type" model="ir.ui.view">
+        <field name="name">hr.attendance.form.inherit.bquick.location.type</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='check_in_group']//field[@name='in_mode']" position="after">
+                <field name="checkin_location_id"/>
+            </xpath>
+            <xpath expr="//div[@name='in_location_info']" position="after">
+                <field name="in_location_type" string="Location Type" invisible="in_mode == 'manual'"/>
+            </xpath>
+            <xpath expr="//div[@name='out_location_info']" position="after">
+                <field name="out_location_type" string="Location Type" invisible="out_mode == 'manual'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

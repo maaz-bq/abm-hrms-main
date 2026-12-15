@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_staged_approval_bypass_wizard,hr.staged.approval.bypass.wizard,model_hr_staged_approval_bypass_wizard,hr_staged_approval.group_hr_approver,1,1,1,1

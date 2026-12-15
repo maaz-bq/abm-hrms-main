@@ -1,0 +1,329 @@
+/* Glassmorphism Card Styles */
+.bquick-attendance-dashboard-glassmorphism-card {
+    border-radius: 16px !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bquick-attendance-dashboard-glassmorphism-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.bquick-attendance-dashboard-glassmorphism-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Total Employees Card */
+.bquick-attendance-dashboard-total-employees-card {
+    background: rgba(50, 215, 75, 0.12) !important;
+    border: 1px solid rgba(50, 215, 75, 0.25) !important;
+    box-shadow: 0 8px 32px rgba(50, 215, 75, 0.15) !important;
+}
+
+.bquick-attendance-dashboard-total-employees-card:hover {
+    background: rgba(50, 215, 75, 0.18) !important;
+    border-color: rgba(50, 215, 75, 0.4) !important;
+    box-shadow: 0 12px 40px rgba(50, 215, 75, 0.25) !important;
+}
+
+.bquick-attendance-dashboard-total-employees-card .bquick-attendance-dashboard-icon-container {
+    background: rgba(50, 215, 75, 0.2) !important;
+    border: 2px solid rgba(50, 215, 75, 0.3);
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-total-employees-card:hover .bquick-attendance-dashboard-icon-container {
+    background: rgba(50, 215, 75, 0.3) !important;
+    border-color: rgba(50, 215, 75, 0.5);
+    transform: scale(1.1);
+}
+
+/* On Leave Card */
+.bquick-attendance-dashboard-on-leave-card {
+    background: rgba(255, 193, 7, 0.12) !important;
+    border: 1px solid rgba(255, 193, 7, 0.25) !important;
+    box-shadow: 0 8px 32px rgba(255, 193, 7, 0.15) !important;
+}
+
+.bquick-attendance-dashboard-on-leave-card:hover {
+    background: rgba(255, 193, 7, 0.18) !important;
+    border-color: rgba(255, 193, 7, 0.4) !important;
+    box-shadow: 0 12px 40px rgba(255, 193, 7, 0.25) !important;
+}
+
+.bquick-attendance-dashboard-on-leave-card .bquick-attendance-dashboard-icon-container {
+    background: rgba(255, 193, 7, 0.2) !important;
+    border: 2px solid rgba(255, 193, 7, 0.3);
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-on-leave-card:hover .bquick-attendance-dashboard-icon-container {
+    background: rgba(255, 193, 7, 0.3) !important;
+    border-color: rgba(255, 193, 7, 0.5);
+    transform: scale(1.1);
+}
+
+/* Icon Container Animation */
+.bquick-attendance-dashboard-icon-container {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.bquick-attendance-dashboard-icon-container i {
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-glassmorphism-card:hover .bquick-attendance-dashboard-icon-container i {
+    transform: scale(1.1);
+}
+
+/* Text Color Enhancements */
+.bquick-attendance-dashboard-glassmorphism-card h2 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.5px;
+}
+
+.bquick-attendance-dashboard-glassmorphism-card h5 {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.3px;
+}
+
+/* Employees on Leave Table Styling */
+.bquick-attendance-dashboard-employees-on-leave-table {
+    margin-bottom: 50px !important;
+}
+
+.bquick-attendance-dashboard-employees-on-leave-table .card-body {
+    padding-bottom: 20px !important;
+}
+
+.bquick-attendance-dashboard-employees-on-leave-table .table {
+    margin-bottom: 20px !important;
+}
+
+/* Responsive Design for Cards */
+@media (max-width: 768px) {
+    .bquick-attendance-dashboard-glassmorphism-card {
+        margin-bottom: 1rem;
+    }
+    
+    .bquick-attendance-dashboard-icon-container {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .bquick-attendance-dashboard-glassmorphism-card h2 {
+        font-size: 1.8rem;
+    }
+    
+    .bquick-attendance-dashboard-glassmorphism-card h5 {
+        font-size: 1rem;
+    }
+    
+    .bquick-attendance-dashboard-employees-on-leave-table {
+        margin-bottom: 40px !important;
+    }
+}
+
+/* Daily Attendance Dashboard Styles */
+
+#daily-dashboard {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    padding: 20px 0 100px 0;
+}
+
+/* Filters Card Styling */
+#daily-dashboard .bquick-attendance-dashboard-filters {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    background: #ffffff;
+    border: none;
+}
+
+#daily-dashboard #daily-welcome-message h1 {
+    color: #2C2C2C;
+    font-weight: bold;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+#daily-dashboard #daily-welcome-message h4 {
+    color: #666;
+    font-weight: normal;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+/* Submit Button Styling */
+.bquick-attendance-dashboard-submit-daily-data {
+    min-height: 50px !important;
+    padding: 16px !important;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive Welcome Message */
+@media (max-width: 992px) {
+    #daily-dashboard #daily-welcome-message h1 {
+        font-size: 1.5rem;
+    }
+    
+    #daily-dashboard #daily-welcome-message h4 {
+        font-size: 0.9rem;
+    }
+}
+
+/* Date Input Styling */
+.bquick-attendance-dashboard-date-input {
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef !important;
+}
+
+.bquick-attendance-dashboard-date-input:focus {
+    border-color: #32D74B !important;
+    box-shadow: 0 0 0 0.2rem rgba(50, 215, 75, 0.25) !important;
+}
+
+/* Button Styling */
+.submit-daily-data {
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bquick-attendance-dashboard-submit-daily-data:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(50, 215, 75, 0.3);
+}
+
+.bquick-attendance-dashboard-clear-daily-data {
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-clear-daily-data:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Animations */
+#daily-dashboard .card {
+    transition: all 0.3s ease;
+}
+
+#daily-dashboard .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Summary Cards */
+.bquick-attendance-dashboard-summary-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Table Styling */
+#daily-dashboard .table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#daily-dashboard .table thead th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+    font-weight: bold;
+    color: #2C2C2C;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9em;
+}
+
+#daily-dashboard .table tbody tr {
+    transition: all 0.2s ease;
+}
+
+#daily-dashboard .table tbody tr:hover {
+    background-color: rgba(50, 215, 75, 0.05);
+    transform: scale(1.01);
+}
+
+#daily-dashboard .table tbody td {
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+/* Loading Animation */
+.bquick-attendance-dashboard-loading-container .spinner-border {
+    border-width: 0.3em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #daily-dashboard {
+        padding: 10px 0;
+    }
+    
+    #daily-dashboard .card-body {
+        padding: 1rem !important;
+    }
+    
+    #daily-dashboard .table-responsive {
+        font-size: 0.9em;
+    }
+    
+    #daily-dashboard .btn {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+}
+
+/* Glassmorphism Effect */
+.bquick-attendance-dashboard-glassmorphism {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+}
+
+/* Custom Scrollbar - Odoo Default */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

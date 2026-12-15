@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Compute Payslips from "More" menu -->
+        <record model="ir.actions.server" id="action_hr_payroll_compute_payroll">
+            <field name="name">Compute Payslips</field>
+            <field name="model_id" ref="hr_payroll_community.model_hr_payslip"/>
+            <field name="binding_model_id" ref="hr_payroll_community.model_hr_payslip"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="groups_id" eval="[(4, ref('hr_payroll_community.group_hr_payroll_community_user'))]"/>
+            <field name="state">code</field>
+            <field name="code">
+                records.action_compute_payslip()
+            </field>
+        </record>
+
+        <record id="hr_payslip_view_form_staged_reader" model="ir.ui.view">
+            <field name="name">hr.payslip.form.staged.approver.readonly</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll_community.hr_payslip_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/button[@name='action_payslip_done']" position="attributes">
+                    <attribute name="groups">hr_payroll_community.group_hr_payroll_community_user</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_refund_sheet']" position="attributes">
+                    <attribute name="groups">hr_payroll_community.group_hr_payroll_community_user</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_payslip_draft']" position="attributes">
+                    <attribute name="groups">hr_payroll_community.group_hr_payroll_community_user</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_compute_sheet']" position="attributes">
+                    <attribute name="groups">hr_payroll_community.group_hr_payroll_community_user</attribute>
+                </xpath>
+                <xpath expr="//header/button[@name='action_payslip_cancel']" position="attributes">
+                    <attribute name="groups">hr_payroll_community.group_hr_payroll_community_user</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

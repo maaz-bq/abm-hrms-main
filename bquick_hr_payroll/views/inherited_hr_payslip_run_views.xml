@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="inherited_hr_payslip_run_views" model="ir.ui.view">
+            <field name="name">Inherited HR Payslip Run</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll_community.hr_payslip_run_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Draft → Confirm (secondary) → Close (primary) -->
+                <xpath expr="//button[@name='close_payslip_run']" position="before">
+                    <button name="action_confirm_payslips" type="object"
+                            string="Confirm Payslips"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+                </xpath>
+                <xpath expr="//button[@name='close_payslip_run']" position="attributes">
+                    <attribute name="invisible">state != 'confirm'</attribute>
+                    <attribute name="class">btn-secondary</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_payslip_run']" position="attributes">
+                    <attribute name="invisible">state == 'draft'</attribute>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button string="Print Report" type="action" name="%(action_salary_wizard)d"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_hr_payslip_run_search" model="ir.ui.view">
+            <field name="name">Inherited HR Payslip Run Search</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll_community.hr_payslip_run_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='done_filter']" position="before">
+                    <filter string="Confirmed" name="confirm_filter"
+                            domain="[('state','=','confirm')]"
+                            help="Confirmed Payslip Batches"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

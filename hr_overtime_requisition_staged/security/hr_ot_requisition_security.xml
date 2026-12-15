@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_hr_ot_requisition_staged_approver_company" model="ir.rule">
+        <field name="name">Overtime: Staged Approvers in allowed companies</field>
+        <field name="model_id" ref="hr_overtime_requisition.model_hr_ot_requisition"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[
+            (4, ref('hr_staged_approval.group_hr_approver')),
+            (4, ref('hr_staged_approval.group_audit_approver')),
+            (4, ref('hr_staged_approval.group_head_hr_approver')),
+        ]"/>
+    </record>
+
+    <record id="rule_hr_ot_requisition_staged_company_fence" model="ir.rule">
+        <field name="name">Overtime: Limit staged approvers to allowed companies</field>
+        <field name="model_id" ref="hr_overtime_requisition.model_hr_ot_requisition"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.is_staged_approver() else [(1, '=', 1)]</field>
+        <field name="global" eval="True"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

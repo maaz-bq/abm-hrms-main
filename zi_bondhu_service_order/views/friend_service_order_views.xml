@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_friend_service_order_tree" model="ir.ui.view">
+        <field name="name">friend.service.order.list</field>
+        <field name="model">friend.service.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="ticket_number" />
+                <field name="partner_id" />
+                <field name="technician_id" />
+                <field name="payer_type" />
+                <field name="amount_untaxed" optional="hide" />
+                <field name="amount_tax" optional="hide" />
+                <field name="amount_total" />
+                <field name="state" widget="badge" />
+                <field name="portal_payment_reference" optional="show" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_friend_service_order_form" model="ir.ui.view">
+        <field name="name">friend.service.order.form</field>
+        <field name="model">friend.service.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_verify_portal_payment"
+                        type="object"
+                        string="Verify Portal Payment"
+                        class="btn-primary"
+                        invisible="state != 'pending_verification'"
+                        groups="zi_bondhu_service_order.group_friend_service_order_manager"
+                    />
+                    <button
+                        name="action_mark_paid_to_technician"
+                        type="object"
+                        string="Paid to Technician"
+                        class="btn-primary"
+                        invisible="state not in ('paid_to_portal', 'confirmed')"
+                    />
+                    <button
+                        name="action_reset_to_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        invisible="state not in ('confirmed', 'pending_verification')"
+                        groups="zi_bondhu_service_order.group_friend_service_order_manager"
+                    />
+                    <button
+                        name="action_download_invoice_pdf"
+                        type="object"
+                        string="Print"
+                        class="btn-secondary"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,pending_verification,paid_to_technician,cancelled" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group name="sale_header">
+                        <group name="partner_details">
+                            <field name="partner_id" readonly="state != 'draft'" />
+                            <field name="ticket_id" readonly="state != 'draft'" />
+                            <field name="ticket_number" />
+                            <field name="payer_type" readonly="state != 'draft'" />
+                        </group>
+                        <group name="order_details">
+                            <field name="create_date" string="Date" readonly="1" />
+                            <field name="technician_id" readonly="state != 'draft'" />
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="tax_country_id" invisible="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines" name="lines">
+                            <field
+                                name="line_ids"
+                                mode="list"
+                                readonly="state != 'draft'"
+                            >
+                                <list editable="bottom">
+                                    <control>
+                                        <create name="add_product_control" string="Add a product" />
+                                    </control>
+                                    <field name="sequence" widget="handle" />
+                                    <field name="product_id" />
+                                    <field name="name" optional="show" />
+                                    <field name="quantity" />
+                                    <field name="price_unit" />
+                                    <field
+                                        name="tax_ids"
+                                        widget="many2many_tags"
+                                        options="{'no_create': True}"
+                                        domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id), '|', ('country_id', '=', False), ('country_id', '=', parent.tax_country_id)]"
+                                        context="{'search_view_ref': 'account.account_tax_view_search', 'default_type_tax_use': 'sale', 'search_default_sale': 1, 'search_default_company_id': parent.company_id}"
+                                    />
+                                    <field name="price_subtotal" string="Amount" />
+                                    <field name="price_total" optional="hide" />
+                                    <field name="line_type" optional="hide" />
+                                    <field name="is_service_fee" optional="hide" />
+                                    <field name="currency_id" column_invisible="True" />
+                                    <field name="company_id" column_invisible="True" />
+                                </list>
+                            </field>
+                            <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                <group colspan="4" class="order-1 order-lg-0">
+                                    <field
+                                        colspan="2"
+                                        name="notes"
+                                        nolabel="1"
+                                        placeholder="Terms and conditions..."
+                                    />
+                                </group>
+                                <group
+                                    class="oe_subtotal_footer d-flex order-0 order-lg-1 flex-column gap-0 gap-sm-3"
+                                    colspan="2"
+                                    name="sale_total"
+                                >
+                                    <field
+                                        name="tax_totals"
+                                        widget="account-tax-totals-field"
+                                        nolabel="1"
+                                        readonly="1"
+                                    />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Other Info" name="other_info">
+                            <group>
+                                <group string="Portal Payment">
+                                    <field
+                                        name="portal_payment_reference"
+                                        readonly="state not in ('confirmed', 'pending_verification')"
+                                    />
+                                    <field
+                                        name="portal_payment_date"
+                                        readonly="state not in ('confirmed', 'pending_verification')"
+                                    />
+                                    <field name="verified_by_id" />
+                                    <field name="verified_date" />
+                                </group>
+                                <group string="Amounts">
+                                    <field name="amount_untaxed" />
+                                    <field name="amount_tax" />
+                                    <field name="amount_total" />
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_friend_service_order_search" model="ir.ui.view">
+        <field name="name">friend.service.order.search</field>
+        <field name="model">friend.service.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="ticket_number" />
+                <field name="partner_id" />
+                <field name="technician_id" />
+                <field name="portal_payment_reference" />
+                <filter
+                    name="filter_customer"
+                    string="Customer"
+                    domain="[('payer_type', '=', 'customer')]"
+                />
+                <filter
+                    name="filter_company"
+                    string="Company"
+                    domain="[('payer_type', '=', 'company')]"
+                />
+                <separator />
+                <filter
+                    name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="filter_pending_verification"
+                    string="Pending Verification"
+                    domain="[('state', '=', 'pending_verification')]"
+                />
+                <group>
+                    <filter
+                        name="groupby_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"
+                    />
+                    <filter
+                        name="groupby_payer"
+                        string="Payer"
+                        context="{'group_by': 'payer_type'}"
+                    />
+                    <filter
+                        name="groupby_technician"
+                        string="Technician"
+                        context="{'group_by': 'technician_id'}"
+                    />
+                </group>
+                <searchpanel>
+                    <field name="state" string="State" icon="fa-tasks" enable_counters="1" />
+                    <field name="payer_type" string="Payer" icon="fa-money" enable_counters="1" />
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_friend_service_order" model="ir.actions.act_window">
+        <field name="name">Service Orders</field>
+        <field name="res_model">friend.service.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_friend_service_order_search" />
+    </record>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_helpdesk_ticket_category_search_friend" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.category.search.friend</field>
+        <field name="model">helpdesk.ticket.category</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_ticket_category_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='show_in_portal']" position="after">
+                <separator />
+                <filter
+                    string="Service fee applicable"
+                    name="service_fee_applicable"
+                    domain="[('service_fee_applicable', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_category_form_friend" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.category.form.friend</field>
+        <field name="model">helpdesk.ticket.category</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_category_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Category</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[@class='oe_title']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_view_tickets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-life-ring"
+                        invisible="ticket_count == 0"
+                    >
+                        <field
+                            name="ticket_count"
+                            widget="statinfo"
+                            string="Tickets"
+                        />
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='main']" position="replace">
+                <group name="main">
+                    <group string="Category" name="category_main">
+                        <field name="parent_id" />
+                        <field name="sequence" />
+                        <field name="show_in_portal" widget="boolean_toggle" />
+                        <field
+                            name="company_id"
+                            groups="base.group_multi_company"
+                        />
+                        <field name="active" invisible="1" />
+                    </group>
+                    <group string="Hierarchy" name="category_hierarchy">
+                        <field
+                            name="child_id"
+                            widget="many2many_tags"
+                            readonly="1"
+                        />
+                    </group>
+                </group>
+                <group string="Service Order" name="friend_service_order">
+                    <group>
+                        <field
+                            name="service_fee_applicable"
+                            widget="boolean_toggle"
+                        />
+                        <field
+                            name="service_fee_product_id"
+                            invisible="not service_fee_applicable"
+                            required="service_fee_applicable"
+                        />
+                        <field
+                            name="service_fee_paid_by_company"
+                            widget="boolean_toggle"
+                            invisible="not service_fee_applicable"
+                        />
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <chatter />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_category_tree_friend" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.category.list.friend</field>
+        <field name="model">helpdesk.ticket.category</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_category_tree" />
+        <field name="arch" type="xml">
+            <!-- Open form (with chatter / tracking) instead of inline list edit -->
+            <xpath expr="//list" position="attributes">
+                <attribute name="editable" />
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="service_fee_applicable" widget="boolean_toggle" />
+                <field
+                    name="service_fee_paid_by_company"
+                    widget="boolean_toggle"
+                    optional="show"
+                />
+                <field
+                    name="service_fee_product_id"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

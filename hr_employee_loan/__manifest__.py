@@ -1,0 +1,30 @@
+{
+    'name': 'HR Employee Loan',
+    'category': 'HR Employee Loan',
+    'summary': 'Calculates Employees Loan',
+    'description':
+        """This module calculates the loan of the employee 
+            based on the condition'""",
+    'author': 'Odoo Bangladesh',
+    'website': 'www.odoo.com.bd',
+    'version': "18.0.1.0.4",
+    'license': 'LGPL-3',
+    'depends': ['hr',
+                'web',
+                ],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'security/ir_rule.xml',
+        'wizards/hr_reschedule_loan.xml',
+        'wizards/warning_wizard.xml',
+        'views/hr_employee_loan_policy_view.xml',
+        'views/hr_employee_loan_proof_view.xml',
+        'views/hr_employee_loan_view.xml',
+        'views/hr_employee_loan_type_view.xml',
+        'views/menuitems.xml',
+        'reports/hr_employee_loan_report.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

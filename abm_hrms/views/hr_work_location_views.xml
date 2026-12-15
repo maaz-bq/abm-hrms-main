@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_work_location_form_abm_hrms" model="ir.ui.view">
+        <field name="name">hr.work.location.form.abm.hrms</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="location_code"/>
+            </field>
+            <xpath expr="//sheet" position="after">
+                <chatter/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_work_location_list_abm_hrms" model="ir.ui.view">
+        <field name="name">hr.work.location.list.abm.hrms</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="location_code"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_hr_work_location_search_abm_hrms" model="ir.ui.view">
+        <field name="name">hr.work.location.search.abm.hrms</field>
+        <field name="model">hr.work.location</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="location_code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Bulk Report: One PDF with one page per employee (for Print button) -->
+        <record id="action_report_appraisal_bulk" model="ir.actions.report">
+            <field name="name">Employee Appraisal (Bulk)</field>
+            <field name="model">hr.employee.appraisal</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_employee_appraisal.report_appraisal_bulk</field>
+            <field name="report_file">hr_employee_appraisal.report_appraisal_bulk</field>
+            <field name="binding_model_id" ref="hr_employee_appraisal.model_hr_employee_appraisal" />
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Per-Line Report: One PDF per employee (for email attachment) -->
+        <record id="action_report_appraisal_line" model="ir.actions.report">
+            <field name="name">Employee Appraisal Letter</field>
+            <field name="model">hr.employee.appraisal.line</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_employee_appraisal.report_appraisal_line</field>
+            <field name="report_file">hr_employee_appraisal.report_appraisal_line</field>
+            <field name="binding_model_id"
+                ref="hr_employee_appraisal.model_hr_employee_appraisal_line" />
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

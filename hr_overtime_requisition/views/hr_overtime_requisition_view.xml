@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<openerp>
+	<data>
+		<!-- Form View -->
+		<record id="hr_ot_requisition_form_view" model="ir.ui.view">
+			<field name="name">Hr Ot Requisition form view</field>
+			<field name="model">hr.ot.requisition</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="OT Requisition">
+					<header>
+						<button string="Submit" name="action_submit" type="object" class="oe_highlight" groups="base.group_user" invisible="state != 'to_submit'"/>
+						<field name="current_user_is_approver" invisible="True" />
+						<field name="can_approve" invisible="True" />
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not can_approve"/>
+						<button string="Refuse" name="action_refuse" type="object" invisible="not can_approve"/>
+						<button string="Validate" name="action_validate" type="object" class="oe_highlight" groups="hr_attendance.group_hr_attendance_manager" invisible="state != 'to_approve'"/>
+						<button string="Reset to Draft" name="action_reset" type="object" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'to_approve'"/>
+<!--						<button string="Reset to Draft" name="action_reset" states="approved" type="object"/>-->
+						<field name="state" widget="statusbar" statusbar_visible="to_submit,to_approve,approved"/>
+					</header>
+					<sheet>
+						<group>
+							<group>
+								<!-- Officers/managers: pick self + Holidays Approvers chain (domain on field). -->
+								<field name="employee_id"
+									   groups="hr_attendance.group_hr_attendance_officer"
+									   readonly="state != 'to_submit'"
+									   options='{"no_open": True,"no_create": 1, "no_create_edit":1}'/>
+								<!-- Regular users: locked to default (self). -->
+								<field name="employee_id"
+									   groups="!hr_attendance.group_hr_attendance_officer"
+									   readonly="1"
+									   force_save="1"
+									   options='{"no_open": True,"no_create": 1, "no_create_edit":1}'/>
+								<field name="department_id"/>
+								<field name="from_datetime" readonly="state != 'to_submit'"/>
+								<field name="to_datetime" readonly="state != 'to_submit'"/>
+								<field name="total_hours" widget="float_time"/>
+							</group>
+							<group>
+								<field name="pending_approver" groups="hr.group_hr_user"/>
+							</group>
+						</group>
+
+						<field name="employee_attendance_ids"  readonly="1"  force_save="1" nolabel="1" colspan="4">
+							<list>
+								<field name="check_in"/>
+								<field name="check_out"/>
+								<field name="ot_hours"/>
+							</list>
+						</field>
+
+						<group>
+							<field name="ot_reason" nolabel="1" colspan="4" placeholder="Add a reason..." readonly="state in ['approved','refuse']"/>
+						</group>
+
+						<notebook colspan="4">
+							<page string="Approbations">
+								<field name="approbations" nolabel="1">
+									<list>
+										<field name="approver" />
+										<field name="date" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</sheet>
+					<chatter/>
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record id="hr_ot_requisition_tree" model="ir.ui.view">
+			<field name="name">hr_ot_requisition_tree</field>
+			<field name="model">hr.ot.requisition</field>
+			<field name="arch" type="xml">
+				<list string="OT Requisition" decoration-danger="state == 'refuse'" decoration-info="state == 'to_approve'" decoration-success="state == 'approved'"
+					  decoration-bf="message_needaction == True">
+					<field name="employee_id" />
+					<field name="department_id" />
+					<field name="from_datetime" />
+					<field name="to_datetime" />
+					<field name="total_hours" widget="float_time"/>
+					<field name="message_needaction" invisible="1"/>
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+
+		<!--search view-->
+		<record id="view_hr_ot_requisition_filter" model="ir.ui.view">
+            <field name="name">hr.ot.requisition.filter</field>
+            <field name="model">hr.ot.requisition</field>
+			<field name="arch" type="xml">
+				<search string="Search OT Requisition">
+					<field name="employee_id"/>
+                    <field name="department_id"/>
+					<filter name ='my_approval' string="My Approval" domain="[('pending_approver.user_id','=',uid)]"/>
+					<group expand="0" string="Group By">
+						<filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+						<filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+						<filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+					</group>
+					<searchpanel>
+						<field name="company_id" icon="fa-building" enable_counters="1"/>
+						<field name="state" icon="fa-tasks" enable_counters="1"/>
+					</searchpanel>
+				</search>
+			</field>
+		</record>
+
+		<record id="action_hr_ot_requisition" model="ir.actions.act_window">
+			<field name="name">Over Time</field>
+			<field name="res_model">hr.ot.requisition</field>
+			<field name="view_mode">list,form</field>
+			<field name="search_view_id" ref="view_hr_ot_requisition_filter"/>
+		</record>
+
+		<record id="action_hr_ot_requisition_pending" model="ir.actions.act_window">
+			<field name="name">OT Requisition</field>
+			<field name="res_model">hr.ot.requisition</field>
+			<field name="domain">[('state','in',['to_approve'])]</field>
+			<field name="view_mode">list,form</field>
+			<field name="context" eval="{'search_default_my_approval':1}"/>
+			<field name="search_view_id" ref="view_hr_ot_requisition_filter"/>
+		</record>
+
+		<record id="action_hr_ot_requisition_approved" model="ir.actions.act_window">
+			<field name="name">OT Requisition</field>
+			<field name="res_model">hr.ot.requisition</field>
+			<field name="domain">[('state','=','approved')]</field>
+			<field name="view_mode">list,form</field>
+		</record>
+
+
+		<!-- <menuitem id="hr_attendance.menu_hr_attendance_root" name="Attendances" sequence="205" groups="hr_attendance.group_hr_attendance_own_reader,base.group_user" web_icon="hr_attendance,static/description/icon.svg"/>
+		<menuitem id="hr_attendance.menu_hr_attendance_attendances_overview" name="Attendances" parent="hr_attendance.menu_hr_attendance_root" sequence="1" groups="hr_attendance.group_hr_attendance_own_reader,base.group_user" action="hr_attendance.hr_attendance_action_overview"/> -->
+
+		<!-- Single Over Time menu: the Pending / Approved splits are covered by the
+			 status side panel on the same list. -->
+		<menuitem id="main_menu_hr_ot_requisition" name="Over Time" parent="hr_attendance.menu_hr_attendance_root"
+				  sequence="29" action="action_hr_ot_requisition" groups="base.group_user"/>
+
+	</data>
+</openerp>

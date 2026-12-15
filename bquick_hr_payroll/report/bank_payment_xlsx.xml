@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="action_report_bank_payment_xlsx" model="ir.actions.report">
+            <field name="name">Bank Payment Report</field>
+            <field name="model">payslip.report.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">bquick_hr_payroll.bank_payment_xlsx</field>
+        </record>
+    </data>
+</odoo>

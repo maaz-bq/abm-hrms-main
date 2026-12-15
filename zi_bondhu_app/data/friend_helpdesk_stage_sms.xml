@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="helpdesk_ticket_stage_assigned" model="helpdesk.ticket.stage">
+        <field name="send_sms" eval="True"/>
+        <field
+            name="sms_template_id"
+            ref="bquick_helpdesk_sms.sms_template_assigned_technician"
+        />
+        <field name="send_sms_contact" eval="True"/>
+    </record>
+</odoo>

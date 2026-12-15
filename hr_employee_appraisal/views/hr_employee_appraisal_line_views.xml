@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_appraisal_line_tree" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.line.tree</field>
+            <field name="model">hr.employee.appraisal.line</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Employee Appraisal Lines">
+                    <field name="employee_id" />
+                    <field name="employee_identification_id" />
+                    <field name="employee_department_id" />
+                    <field name="employee_job_id" />
+                    <field name="contract_id" />
+                    <field name="new_contract_id" optional="hide" />
+                    <field name="current_wage" />
+                    <field name="change_type" />
+                    <field name="adjustment_type" />
+                    <field name="value" />
+                    <field name="new_wage" />
+                    <field name="new_job_id" />
+                    <field name="appraisal_state" widget="badge"
+                        decoration-success="appraisal_state == 'approved'"
+                        decoration-info="appraisal_state in ('confirmed', 'contract_generated')"
+                        decoration-warning="appraisal_state == 'draft'" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_appraisal_line_form" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.line.form</field>
+            <field name="model">hr.employee.appraisal.line</field>
+            <field name="arch" type="xml">
+                <form string="Employee Appraisal Line"
+                    create="appraisal_state not in ('confirmed', 'approved')"
+                    edit="appraisal_state not in ('confirmed', 'approved')"
+                    delete="appraisal_state not in ('confirmed', 'approved')">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="appraisal_id"
+                                    readonly="appraisal_state in ('confirmed', 'approved')" />
+                                <field name="appraisal_state" readonly="1" />
+                                <field name="employee_id"
+                                    readonly="appraisal_state in ('confirmed', 'approved')" />
+                                <field name="contract_id"
+                                    readonly="appraisal_state in ('confirmed', 'approved')" />
+                                <field name="new_contract_id" readonly="1" />
+                                <field name="change_type"
+                                    readonly="appraisal_state in ('confirmed', 'approved')" />
+                            </group>
+                            <group>
+                                <field name="current_wage" readonly="1" />
+                                <field name="adjustment_type"
+                                    readonly="appraisal_state in ('confirmed', 'approved') or change_type in ('promotion', 'demotion')" />
+                                <field name="value"
+                                    readonly="appraisal_state in ('confirmed', 'approved') or change_type in ('promotion', 'demotion')"
+                                    required="change_type in ('increment', 'both', 'decrement', 'decrement_demotion')" />
+                                <field name="new_wage" readonly="1" />
+                                <field name="new_job_id"
+                                    readonly="appraisal_state in ('confirmed', 'approved') or change_type in ('increment', 'decrement')"
+                                    required="change_type in ('promotion', 'both', 'demotion', 'decrement_demotion')" />
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_appraisal_line_search" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.line.search</field>
+            <field name="model">hr.employee.appraisal.line</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Employee Appraisal Lines">
+                    <field name="employee_id" />
+                    <field name="appraisal_id" />
+                    <searchpanel>
+                        <field name="change_type" icon="fa-tag" enable_counters="1" />
+                        <field name="adjustment_type" icon="fa-calculator" enable_counters="1" />
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_employee_appraisal_line" model="ir.actions.act_window">
+            <field name="name">Employee Appraisal Lines</field>
+            <field name="res_model">hr.employee.appraisal.line</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	<data>
+
+		<!---For manual attendance batches-->
+		<!-- Tree View -->
+		<record id="hr_manual_attendance_batches_tree" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_batches_tree</field>
+			<field name="model">hr.manual.attendance.batches</field>
+			<field name="arch" type="xml">
+				<list string="HR Manual Attendance">
+					<field name="employee_id" />
+					<field name="department_id" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record id="hr_manual_attendance_batches_form" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_batches_form</field>
+			<field name="model">hr.manual.attendance.batches</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="HR Manual Attendance" delete ="0">
+					<header>
+						<button string="Confirm" name="action_confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+						<field name="current_user_is_approver" invisible="True" />
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Validate" name="action_validate" type="object" class="oe_highlight" groups="hr_attendance.group_hr_attendance_manager" invisible="state != 'confirm'"/>
+						<button string="Refuse" name="action_refuse" type="object" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="base_technical_features.group_technical_features" invisible="state != 'validate'"/>
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirm,validate"/>
+					</header>
+
+					<sheet>
+						<group>
+							<group>
+								<field name="employee_id" readonly="state != 'draft' or my_menu_check == True" options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}"/>
+								<field name="department_id" readonly="state in ['validate', 'confirm', 'draft']"/>
+							</group>
+							<group>
+								<field name="pending_approver" groups="hr.group_hr_attendance_officer"/>
+								<field name="my_menu_check" invisible="True"/>
+							</group>
+						</group>
+						<notebook>
+							<page string="Manual Attendance">
+								<field name="line_ids" readonly="state in ['validate', 'confirm']">
+									<list editable="bottom" colspan="4">
+										<field name="sign_type"/>
+										<field name="check_in" invisible="sign_type == 'sign_out'" required="sign_type != 'sign_out'"/>
+										<field name="check_out" invisible="sign_type == 'sign_in'" required="sign_type != 'sign_in'"/>
+										<field name="is_it_official"  size='3' />
+										<field name="reason" colspan="4"  placeholder="Add a reason..."/>
+									</list>
+								</field>
+							</page>
+							<page string="Approbations" groups="hr.group_hr_attendance_officer">
+								<field name="approbations_ids" groups="hr.group_hr_attendance_officer">
+									<list editable="bottom">
+										<field name="approver" />
+										<field name="date" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</sheet>
+
+					<chatter/>
+
+				</form>
+			</field>
+		</record>
+		<!---End manual attendance batches-->
+
+		<!--- for pending approval-->
+		<record id="hr_manual_attendance_pending_batches_tree" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_batches_tree</field>
+			<field name="model">hr.manual.attendance.batches</field>
+			<field name="arch" type="xml">
+				<list string="HR Manual Attendance" create="false" edit ="false">
+					<field name="employee_id" />
+					<field name="department_id" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+
+		<record id="hr_manual_attendance_pending_batches_form" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_pending_batches_form</field>
+			<field name="model">hr.manual.attendance.batches</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="HR Manual Attendance" delete ="0" create="false" edit ="false">
+					<header>
+						<button string="Confirm" name="action_confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+						<field name="current_user_is_approver" invisible="True" />
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Validate" name="action_validate" type="object" class="oe_highlight" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'confirm'"/>
+						<button string="Refuse" name="action_refuse" type="object" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="base_technical_features.group_technical_features" invisible="state != 'validate'"/>
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirm,validate"/>
+					</header>
+
+					<sheet>
+						<group>
+							<group>
+								<field name="employee_id" readonly="state != 'draft' or my_menu_check == True" options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}"/>
+								<field name="department_id" readonly="state in ['validate', 'confirm', 'draft']"/>
+							</group>
+							<group>
+								<field name="pending_approver" groups="hr.group_hr_attendance_officer"/>
+								<field name="my_menu_check" invisible="True"/>
+							</group>
+						</group>
+						<notebook>
+							<page string="Manual Attendance">
+								<field name="line_ids" readonly="state in ['validate', 'confirm']">
+									<list editable="bottom" colspan="4">
+                                        <field name="employee_id" invisible="True"/>
+                                        <field name="department_id" invisible="True" />
+										<field name="sign_type"/>
+										<field name="check_in" invisible="sign_type == 'sign_out'" required="sign_type != 'sign_out'"/>
+										<field name="check_out" invisible="sign_type == 'sign_in'" required="sign_type != 'sign_in'"/>
+										<field name="is_it_official"  size='2' />
+										<field name="reason" nolabel="1" colspan="4"  placeholder="Add a reason..."/>
+									</list>
+								</field>
+							</page>
+							<page string="Approbations" groups="hr.group_hr_attendance_officer">
+								<field name="approbations_ids" groups="hr.group_hr_attendance_officer">
+									<list editable="bottom">
+										<field name="approver" />
+										<field name="date" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</sheet>
+
+					<chatter/>
+
+				</form>
+			</field>
+		</record>
+		<!---end pending approval-->
+		<!--search view-->
+		<record id="view_hr_manual_attendance_batches_filter" model="ir.ui.view">
+            <field name="name">hr.manual.attendance.batches.filter</field>
+            <field name="model">hr.manual.attendance.batches</field>
+			<field name="arch" type="xml">
+				<search string="Search Pending Manual Attendances Batches">
+					<field name="employee_id"/>
+                    <field name="department_id"/>
+					<filter name ='my_approval' string="My Approval" domain="[('pending_approver.user_id','=',uid)]"/>
+				</search>
+            </field>
+        </record>
+		<!---Action for Pendding Manual Attendances Batches -->
+		<record id="hr_pandding_attendance_batches" model="ir.actions.act_window">
+			<field name="name">Pending Manual Attendances Batches</field>
+			<field name="res_model">hr.manual.attendance.batches</field>
+			<field name="domain">[('state','in',['confirm'])]</field>
+			<field name="view_mode">list,form</field>
+            <field name="context" eval="{'search_default_my_approval':1}"/>
+            <field name="search_view_id" ref="view_hr_manual_attendance_batches_filter" />
+		</record>
+
+		<!---Action for Manual Attendances Batches -->
+		<record id="hr_manual_attendance_batches" model="ir.actions.act_window">
+			<field name="name">Manual Attendances Batches</field>
+			<field name="res_model">hr.manual.attendance.batches</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		 <record model="ir.actions.act_window.view" id="act_hr_manual_attendance_batches_form">
+            <field name="act_window_id" ref="hr_pandding_attendance_batches"/>
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="hr_manual_attendance_pending_batches_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="act_open_package_view_tree">
+            <field name="act_window_id" ref="hr_pandding_attendance_batches"/>
+            <field name="sequence" eval="10"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="hr_manual_attendance_pending_batches_tree"/>
+        </record>
+		<!---Action for Manual Attendances Batches -->
+
+
+		<menuitem id="menu_manual_attendance_batches" name="Manual Attendances Batches" parent="menu_hr_manual_attendance"
+				  sequence="25" action="hr_manual_attendance_batches" groups="base.group_user"/>
+		<menuitem id="menu_pending_attendance_batches" name="Pending Approvals Batches" parent="menu_hr_manual_attendance"
+				  sequence="30" action="hr_pandding_attendance_batches" groups="base.group_user"/>
+
+
+    </data>
+</odoo>

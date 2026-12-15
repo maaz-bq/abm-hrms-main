@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hrms_erp_token_mint_log_tree" model="ir.ui.view">
+        <field name="name">hrms.erp.token.mint.log.tree</field>
+        <field name="model">hrms.erp.token.mint.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="employee_id"/>
+                <field name="backend_code"/>
+                <field name="act_as_user_id"/>
+                <field name="success"/>
+                <field name="error"/>
+                <field name="jti"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hrms_erp_token_mint_log" model="ir.actions.act_window">
+        <field name="name">JWT mint log</field>
+        <field name="res_model">hrms.erp.token.mint.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_hrms_erp_token_mint_log"
+              name="JWT mint log"
+              parent="menu_zi_team_root"
+              action="action_hrms_erp_token_mint_log"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

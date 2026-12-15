@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="bondhu_register_layout" name="ZI Bondhu Portal Layout">
+        <html lang="bn">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-esc="page_title or 'ZI Bondhu'"/>
+                <link rel="stylesheet" t-att-href="'/zi_bondhu_app/static/src/css/bondhu_portal.css?v=%s' % (asset_version or '1')"/>
+            </head>
+            <body class="bondhu-portal-body">
+                <t t-out="0"/>
+            </body>
+        </html>
+    </template>
+
+    <template id="bondhu_portal_header" name="ZI Bondhu Portal Header">
+        <div class="bondhu-header-bar">
+            <div class="bondhu-lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="bondhu-lang-btn active" data-lang="bn" data-i18n="lang_bn">বাংলা</button>
+                <button type="button" class="bondhu-lang-btn" data-lang="en" data-i18n="lang_en">English</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="bondhu_register_page" name="ZI Bondhu Registration">
+        <t t-call="zi_bondhu_app.bondhu_register_layout">
+            <div class="bondhu-shell">
+                <t t-call="zi_bondhu_app.bondhu_portal_header"/>
+
+                <header class="bondhu-hero">
+                    <div class="bondhu-badge" data-i18n="hero_badge">Bangladesh's trusted field service network</div>
+                    <h1 data-i18n="hero_title">Become a ZI Bondhu</h1>
+                    <p data-i18n="hero_lead">
+                        Turn your skills into real opportunities. Join a nationwide network of
+                        technicians and plumbers delivering trusted ZI service — on your schedule,
+                        in your neighbourhood. Apply in minutes; start earning after a quick approval.
+                    </p>
+                    <div class="bondhu-hero-highlights">
+                        <div class="bondhu-highlight">
+                            <strong data-i18n="hero_highlight_1_title">Earn on every job</strong>
+                            <span data-i18n="hero_highlight_1_text">Get paid for completed visits through the ZI Bondhu app.</span>
+                        </div>
+                        <div class="bondhu-highlight">
+                            <strong data-i18n="hero_highlight_2_title">Work near you</strong>
+                            <span data-i18n="hero_highlight_2_text">Receive service requests matched to your area and expertise.</span>
+                        </div>
+                        <div class="bondhu-highlight">
+                            <strong data-i18n="hero_highlight_3_title">Backed by ZI</strong>
+                            <span data-i18n="hero_highlight_3_text">Call-center support, clear workflows, and a brand customers trust.</span>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="bondhu-card">
+                    <div id="bondhu-form" class="bondhu-form bondhu-form-single">
+                        <div id="bondhu-alert" class="bondhu-alert"/>
+
+                        <section class="bondhu-panel">
+                            <h2 data-i18n="panel1_title">Create your Bondhu profile</h2>
+                            <p class="bondhu-panel-lead" data-i18n="panel1_lead">Choose how you want to serve customers and set up the account you'll use in the ZI Bondhu app.</p>
+
+                            <div class="bondhu-section">
+                                <h3 class="bondhu-section-title" data-i18n="section_serve_title">How you'll serve</h3>
+                                <p class="bondhu-role-hint" data-i18n="section_serve_hint">Select one or both — many Bondhus work as technician and plumber.</p>
+                                <div class="bondhu-role-grid">
+                                    <label class="bondhu-role-card selected">
+                                        <input type="checkbox" name="friend_role" value="technician" checked="checked"/>
+                                        <strong data-i18n="role_technician_title">Technician</strong>
+                                        <span data-i18n="role_technician_text">Install, repair, and deliver expert after-sales service for ZI products at customer sites.</span>
+                                    </label>
+                                    <label class="bondhu-role-card">
+                                        <input type="checkbox" name="friend_role" value="plumber"/>
+                                        <strong data-i18n="role_plumber_title">Plumber</strong>
+                                        <span data-i18n="role_plumber_text">Provide professional plumbing support for water solutions and related ZI Bondhu service calls.</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="bondhu-section">
+                                <h3 class="bondhu-section-title" data-i18n="section_details_title">Your details</h3>
+                                <div class="bondhu-profile-layout">
+                                    <label class="bondhu-upload bondhu-profile-upload" id="bondhu-profile-box">
+                                        <input id="bondhu-profile" type="file" accept="image/*"/>
+                                        <img id="bondhu-profile-preview" class="bondhu-profile-avatar" alt="" style="display:none;"/>
+                                        <span class="bondhu-profile-placeholder" id="bondhu-profile-placeholder">
+                                            <span class="bondhu-profile-icon">+</span>
+                                            <span class="bondhu-upload-title" data-i18n="profile_upload_title">Profile photo</span>
+                                            <span class="bondhu-upload-hint" data-i18n="profile_upload_hint">Optional — helps customers recognise you</span>
+                                        </span>
+                                    </label>
+                                    <div class="bondhu-grid bondhu-grid-tight">
+                                        <div class="bondhu-field bondhu-field-full">
+                                            <label for="bondhu-name">
+                                                <span data-i18n="field_full_name">Full name</span>
+                                                <span class="bondhu-required" aria-hidden="true">*</span>
+                                            </label>
+                                            <input id="bondhu-name" type="text" autocomplete="name" data-i18n-placeholder="placeholder_full_name" placeholder="Your full name"/>
+                                        </div>
+                                        <div class="bondhu-field">
+                                            <label for="bondhu-email">
+                                                <span data-i18n="field_email">Email</span>
+                                                <span class="bondhu-optional" data-i18n="optional_if_phone"> (optional if phone given)</span>
+                                            </label>
+                                            <input id="bondhu-email" type="email" autocomplete="email" data-i18n-placeholder="placeholder_email" placeholder="name@example.com"/>
+                                        </div>
+                                        <div class="bondhu-field">
+                                            <label for="bondhu-phone">
+                                                <span data-i18n="field_phone">Phone</span>
+                                                <span class="bondhu-optional" data-i18n="optional_if_email"> (optional if email given)</span>
+                                            </label>
+                                            <input id="bondhu-phone" type="tel" autocomplete="tel" data-i18n-placeholder="placeholder_phone" placeholder="01XXXXXXXXX"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bondhu-section bondhu-section-last">
+                                <h3 class="bondhu-section-title" data-i18n="section_login_title">Secure your login</h3>
+                                <div class="bondhu-grid bondhu-grid-tight">
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-password">
+                                            <span data-i18n="field_password">Password</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <input id="bondhu-password" type="password" autocomplete="new-password" data-i18n-placeholder="placeholder_password" placeholder="At least 8 characters"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-password-confirm">
+                                            <span data-i18n="field_password_confirm">Confirm password</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <input id="bondhu-password-confirm" type="password" autocomplete="new-password" data-i18n-placeholder="placeholder_password_confirm" placeholder="Repeat password"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="bondhu-panel">
+                            <h2 data-i18n="panel2_title">Verify your identity</h2>
+                            <p class="bondhu-panel-lead" data-i18n="panel2_lead">
+                                We keep every Bondhu and every customer safe. Enter your NID number and upload clear photos of your NID — JPG, PNG, or WEBP.
+                            </p>
+
+                            <div class="bondhu-section">
+                                <h3 class="bondhu-section-title" data-i18n="section_nid_number_title">NID number</h3>
+                                <div class="bondhu-field">
+                                    <label for="bondhu-nid">
+                                        <span data-i18n="field_nid">National ID number</span>
+                                        <span class="bondhu-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <input id="bondhu-nid" type="text" inputmode="numeric" data-i18n-placeholder="placeholder_nid" placeholder="10, 13, or 17 digits"/>
+                                </div>
+                            </div>
+
+                            <div class="bondhu-section bondhu-section-last">
+                                <h3 class="bondhu-section-title" data-i18n="section_your_nid_title">Your NID</h3>
+                                <div class="bondhu-upload-grid bondhu-upload-grid-tight">
+                                    <div class="bondhu-upload">
+                                        <input id="bondhu-nid-front" type="file" accept="image/*"/>
+                                        <span class="bondhu-upload-title" data-i18n="upload_front">Front side</span>
+                                        <span class="bondhu-upload-hint" data-i18n="upload_tap">Tap to add photo</span>
+                                    </div>
+                                    <div class="bondhu-upload">
+                                        <input id="bondhu-nid-back" type="file" accept="image/*"/>
+                                        <span class="bondhu-upload-title" data-i18n="upload_back">Back side</span>
+                                        <span class="bondhu-upload-hint" data-i18n="upload_tap">Tap to add photo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="bondhu-panel">
+                            <h2 data-i18n="panel3_title">Your service area</h2>
+                            <p class="bondhu-panel-lead" data-i18n="panel3_lead">Tell us where you usually work so we can send you the right jobs — close to home.</p>
+
+                            <div class="bondhu-section bondhu-section-last">
+                                <div class="bondhu-grid bondhu-grid-tight">
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-company">
+                                            <span data-i18n="field_company">Company</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <select id="bondhu-company"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-division">
+                                            <span data-i18n="field_division">Division</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <select id="bondhu-division"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-district">
+                                            <span data-i18n="field_district">District</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <select id="bondhu-district" disabled="disabled"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-upazila">
+                                            <span data-i18n="field_upazila">Upazila / Thana</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <select id="bondhu-upazila" disabled="disabled"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-postcode">
+                                            <span data-i18n="field_postcode">Post code</span>
+                                            <span class="bondhu-optional" data-i18n="optional"> (optional)</span>
+                                        </label>
+                                        <select id="bondhu-postcode" disabled="disabled"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="bondhu-panel">
+                            <h2 data-i18n="panel_nominee_title">Nominee details</h2>
+                            <p class="bondhu-panel-lead" data-i18n="panel_nominee_lead">
+                                Add the person who should be contacted as your nominee, including their NID photos.
+                            </p>
+
+                            <div class="bondhu-section">
+                                <h3 class="bondhu-section-title" data-i18n="section_nominee_details_title">Nominee</h3>
+                                <div class="bondhu-grid bondhu-grid-tight">
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-nominee-name">
+                                            <span data-i18n="field_nominee_name">Nominee full name</span>
+                                            <span class="bondhu-required" aria-hidden="true">*</span>
+                                        </label>
+                                        <input id="bondhu-nominee-name" type="text" autocomplete="name" data-i18n-placeholder="placeholder_nominee_name" placeholder="Nominee full name"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-nominee-phone">
+                                            <span data-i18n="field_nominee_phone">Nominee phone</span>
+                                            <span class="bondhu-optional" data-i18n="optional"> (optional)</span>
+                                        </label>
+                                        <input id="bondhu-nominee-phone" type="tel" autocomplete="tel" data-i18n-placeholder="placeholder_nominee_phone" placeholder="01XXXXXXXXX"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-nominee-relation">
+                                            <span data-i18n="field_nominee_relation">Relationship</span>
+                                            <span class="bondhu-optional" data-i18n="optional"> (optional)</span>
+                                        </label>
+                                        <input id="bondhu-nominee-relation" type="text" data-i18n-placeholder="placeholder_nominee_relation" placeholder="e.g. Spouse, Parent, Sibling"/>
+                                    </div>
+                                    <div class="bondhu-field">
+                                        <label for="bondhu-nominee-nid">
+                                            <span data-i18n="field_nominee_nid">Nominee NID number</span>
+                                            <span class="bondhu-optional" data-i18n="optional"> (optional)</span>
+                                        </label>
+                                        <input id="bondhu-nominee-nid" type="text" inputmode="numeric" data-i18n-placeholder="placeholder_nominee_nid" placeholder="10, 13, or 17 digits"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bondhu-section bondhu-section-last">
+                                <h3 class="bondhu-section-title" data-i18n="section_nominee_nid_title">Nominee NID photos</h3>
+                                <div class="bondhu-upload-grid bondhu-upload-grid-tight">
+                                    <div class="bondhu-upload">
+                                        <input id="bondhu-nominee-nid-front" type="file" accept="image/*"/>
+                                        <span class="bondhu-upload-title" data-i18n="upload_front">Front side</span>
+                                        <span class="bondhu-upload-hint" data-i18n="upload_tap">Tap to add photo</span>
+                                    </div>
+                                    <div class="bondhu-upload">
+                                        <input id="bondhu-nominee-nid-back" type="file" accept="image/*"/>
+                                        <span class="bondhu-upload-title" data-i18n="upload_back">Back side</span>
+                                        <span class="bondhu-upload-hint" data-i18n="upload_tap">Tap to add photo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <label class="bondhu-consent">
+                            <input id="bondhu-consent" type="checkbox"/>
+                            <span data-i18n="consent_text">
+                                I confirm that my information and documents are accurate. I understand
+                                that ZI Bondhu may contact me during verification and that I can sign in
+                                to the app once my account is approved.
+                            </span>
+                        </label>
+
+                        <div class="bondhu-actions">
+                            <button id="bondhu-submit" type="button" class="bondhu-btn bondhu-btn-primary" data-i18n="btn_submit">Join ZI Bondhu</button>
+                        </div>
+                    </div>
+                </main>
+
+                <footer class="bondhu-footer" data-i18n="footer_text">
+                    Grow your career with ZI Bondhu
+                </footer>
+            </div>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_content.js?v=%s' % (asset_version or '1')"/>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_i18n.js?v=%s' % (asset_version or '1')"/>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_signup.js?v=%s' % (asset_version or '1')"/>
+        </t>
+    </template>
+
+    <template id="bondhu_register_success_page" name="ZI Bondhu Registration Success">
+        <t t-call="zi_bondhu_app.bondhu_register_layout">
+            <div class="bondhu-shell">
+                <t t-call="zi_bondhu_app.bondhu_portal_header"/>
+
+                <main class="bondhu-card bondhu-success-card">
+                    <div class="bondhu-success-icon">✓</div>
+                    <h1 data-i18n="success_title">You're on the list!</h1>
+                    <p data-i18n="success_lead">
+                        Thank you for applying to become a ZI Bondhu. Our team is reviewing your
+                        application now. Once approved, sign in to the ZI Bondhu Android app with the
+                        email or phone number you provided — and start receiving jobs in your area.
+                    </p>
+                    <p class="bondhu-success-actions">
+                        <a
+                            id="bondhu-download-pdf"
+                            class="bondhu-btn bondhu-btn-primary"
+                            href="#"
+                            style="display:none;"
+                            data-i18n="success_download_pdf"
+                        >Download application copy (PDF)</a>
+                        <a class="bondhu-btn bondhu-btn-secondary" href="/bondhu/register" data-i18n="success_refer">Refer another Bondhu</a>
+                    </p>
+                </main>
+                <footer class="bondhu-footer" data-i18n="footer_text">
+                    Grow your career with ZI Bondhu
+                </footer>
+            </div>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_content.js?v=%s' % (asset_version or '1')"/>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_i18n.js?v=%s' % (asset_version or '1')"/>
+            <script type="text/javascript" t-att-src="'/zi_bondhu_app/static/src/js/bondhu_portal_success.js?v=%s' % (asset_version or '1')"/>
+        </t>
+    </template>
+</odoo>

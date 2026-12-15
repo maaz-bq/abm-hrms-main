@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="report_attendance_xlsx"
+            string="Attendance Details (xlsx)"
+            model="hr.attendance.summary"
+            report_type="xlsx"
+            file="hr_attendance_and_ot_summary_reports.hr_attendance_xlsx"
+            name="hr_attendance_and_ot_summary_reports.hr_attendance_xlsx"
+            print_report_name="'Attendance Details - %s' % (object.display_name)"
+        />
+    </data>
+</odoo>

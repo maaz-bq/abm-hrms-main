@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_district_list" model="ir.ui.view">
+        <field name="name">district.list</field>
+        <field name="model">district</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="division_id"/>
+                <field name="country_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_district_form" model="ir.ui.view">
+        <field name="name">district.form</field>
+        <field name="model">district</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="division_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_district" model="ir.actions.act_window">
+        <field name="name">Districts</field>
+        <field name="res_model">district</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your districts under the right division 💁‍♀️
+            </p>
+        </field>
+    </record>
+</odoo>

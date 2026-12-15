@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_card_wizard" model="ir.ui.view">
+        <field name="name">job.card.wizard</field>
+        <field name="model">job.card.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Wizard Details">
+                <sheet>
+                    <group>
+                        <field name="is_privileged_user" invisible="1"/>
+
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+
+                        <!-- Type selector: privileged users only -->
+                        <field name="type" placeholder="Please Select"
+                               invisible="not is_privileged_user"/>
+
+                        <!-- Operating unit: privileged + multi-OU -->
+                        <field name="operating_unit_id"
+                               options='{"no_open": true, "no_create": 1, "no_create_edit": 1}'
+                               invisible="type != 'op_type' or not is_privileged_user"/>
+
+                        <!-- Department: privileged only -->
+                        <field name="department_id"
+                               placeholder="Please Select"
+                               options="{'no_quick_create': true, 'no_create_edit': true, 'no_open': true}"
+                               invisible="type != 'department_type' or not is_privileged_user"/>
+
+                        <!-- Employee picker: domain restricted for regular users, open for privileged -->
+                        <field name="employee_ids"
+                               placeholder="Please Select"
+                               widget="many2many_tags"
+                               options="{'no_create_edit': true, 'no_open': true}"
+                               invisible="is_privileged_user and type != 'employee_type'"/>
+
+                        <field name="allowed_company_ids" invisible="1"/>
+                        <field name="report_company_ids"
+                               placeholder="Please Select"
+                               widget="many2many_tags"
+                               options="{'no_create_edit': true, 'no_open': true}"
+                               domain="[('id', 'in', allowed_company_ids)]"
+                               required="type == 'company_type'"
+                               invisible="type != 'company_type' or not is_privileged_user"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button icon="fa-cogs" string="Generate (PDF)"
+                            name="process_report" type="object"
+                            class="oe_highlight"/>
+
+                    <button icon="fa-file-excel-o" string="Generate (XLSX)"
+                            name="process_report_xlsx" type="object"
+                            class="btn-secondary"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job_card_wizard" model="ir.actions.act_window">
+        <field name="name">Job Card Wizard</field>
+        <field name="res_model">job.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_job_card_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="main_menu_attendance_report"
+              name="Attendance Report"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="29"
+              groups="base.group_user"/>
+
+    <menuitem id="main_menu_job_card_wizard"
+              name="Job Card Report"
+              parent="main_menu_attendance_report"
+              action="action_job_card_wizard"
+              sequence="10"
+              groups="base.group_user"/>
+</odoo>

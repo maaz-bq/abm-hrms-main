@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_users_form_friend_app" model="ir.ui.view">
+        <field name="name">res.users.form.friend.app</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ZI Bondhu" name="friend_app">
+                    <group>
+                        <group string="Access">
+                            <field name="is_technician" />
+                            <field name="is_plumber" />
+                            <field name="is_approved" readonly="1" />
+                            <field name="friend_phone" />
+                            <field name="friend_bkash_number" />
+                            <field name="friend_bkash_account_type" />
+                            <field name="friend_bkash_pending_request_id" readonly="1" />
+                        </group>
+                        <group string="Location">
+                            <field name="division_id" options="{'no_create': True}" />
+                            <field
+                                name="district_id"
+                                domain="[('division_id', '=', division_id)]"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="upazila_id"
+                                domain="[('district_id', '=', district_id)]"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="postcode_id"
+                                domain="[('thana_id', '=', upazila_id)]"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                    </group>
+                    <group string="NID verification">
+                        <field name="friend_nid_number" />
+                    </group>
+                    <group string="User NID">
+                        <field
+                            name="friend_nid_front"
+                            widget="image"
+                            options="{'size': [0, 256]}"
+                        />
+                        <field
+                            name="friend_nid_back"
+                            widget="image"
+                            options="{'size': [0, 256]}"
+                        />
+                    </group>
+                    <group string="Nominee">
+                        <group>
+                            <field name="friend_nominee_name" />
+                            <field name="friend_nominee_phone" />
+                            <field name="friend_nominee_relation" />
+                            <field name="friend_nominee_nid_number" />
+                        </group>
+                        <group string="Nominee NID photos">
+                            <field
+                                name="friend_nominee_nid_front"
+                                widget="image"
+                                options="{'size': [0, 256]}"
+                            />
+                            <field
+                                name="friend_nominee_nid_back"
+                                widget="image"
+                                options="{'size': [0, 256]}"
+                            />
+                        </group>
+                    </group>
+                    <group string="bKash history">
+                        <field
+                            name="friend_bkash_change_request_ids"
+                            nolabel="1"
+                            readonly="1"
+                        >
+                            <list>
+                                <field name="name" />
+                                <field name="request_type" />
+                                <field name="state" />
+                                <field name="old_number" />
+                                <field name="new_number" />
+                                <field name="requested_at" />
+                                <field name="reviewed_by_id" />
+                                <field name="reviewed_at" />
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

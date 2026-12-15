@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_attendance_recalc_line_search" model="ir.ui.view">
+        <field name="name">hr.attendance.summary.line.search.recalc</field>
+        <field name="model">hr.attendance.summary.line</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Summary Lines">
+                <field name="employee_id"/>
+                <field name="identification_id"/>
+                <field name="department_id"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

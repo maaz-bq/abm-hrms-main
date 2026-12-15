@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu -->
+        <!-- <menuitem id="menu_hr_employment_stages_root"
+                  name="Employment Stages"
+                  parent="hr.menu_human_resources_configuration"
+                  sequence="50"/> -->
+        
+        <!-- Employment Stages Menu -->
+        <!-- <menuitem id="menu_hr_employment_stages"
+                  name="Employment Stages"
+                  parent="menu_hr_employment_stages_root"
+                  sequence="10"/> -->
+        
+        <!-- Employment History Menu -->
+        <!-- <menuitem id="menu_hr_employment_history"
+                  name="Employment History"
+                  parent="menu_hr_employment_stages_root"
+                  sequence="20"/> -->
+        
+        <!-- Employment Stage Menu Item -->
+        <menuitem id="menu_hr_employment_stage"
+                  name="Employment Stages"
+                  parent="hr.menu_config_employee"
+                  action="action_hr_employment_stage"
+                  sequence="10"/>
+        
+        <!-- Employment History Menu Item -->
+        <!-- <menuitem id="menu_hr_employment_history_list"
+                  name="History"
+                  parent="menu_hr_employment_history"
+                  action="action_hr_employment_history"
+                  sequence="10"/> -->
+        
+    </data>
+</odoo> 

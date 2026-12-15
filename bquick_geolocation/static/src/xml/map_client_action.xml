@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="bquick_geolocation.MapClientAction">
+        <div class="o_bquick_map_view o_view_controller">
+            <div class="o_bquick_map_toolbar">
+                <div class="o_bquick_map_toolbar_left">
+                    <div class="o_bquick_map_title"><t t-esc="state.title"/></div>
+                    <div class="o_bquick_map_subtitle text-muted">
+                        <t t-if="state.mapWarning">
+                            <span class="text-warning"><t t-esc="state.mapWarning"/></span>
+                            <t t-if="state.subtitle"> • </t>
+                        </t>
+                        <t t-esc="state.subtitle"/>
+                    </div>
+                </div>
+                <div class="o_bquick_map_toolbar_right">
+                    <span class="badge badge-secondary o_bquick_map_count"><t t-esc="state.count"/></span>
+                </div>
+            </div>
+            <div class="o_bquick_map_body">
+                <div class="o_bquick_map_container" t-ref="mapContainer"/>
+                <div class="o_bquick_map_loading" t-att-class="state.loading ? '' : 'd-none'">
+                    <div class="o_bquick_map_loading_card">
+                        <span class="fa fa-spinner fa-spin mr-2"/>
+                        <span>Loading map…</span>
+                    </div>
+                </div>
+                <div class="o_bquick_map_empty" t-att-class="state.loading || state.count ? 'd-none' : ''">
+                    <div class="o_bquick_map_empty_card">
+                        <div class="o_bquick_map_empty_title">No locations found</div>
+                        <div class="text-muted">Try a different date or employee filter.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+

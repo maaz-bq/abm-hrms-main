@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="hr_manual_attendance_batches_tour_form_view" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.form</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="arch" type="xml">
+            <form string="Tour Attendance">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'confirm'"/>
+                    <button name="action_refuse" string="Refuse" type="object" invisible="state not in ['confirm', 'validate']"/>
+                    <button name="action_draft" string="Reset to Draft" type="object" invisible="not can_reset or state in ['validate', 'draft']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,validate"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_attendance_lines" type="object" class="oe_stat_button" icon="fa-list" invisible="line_count == 0">
+                            <field name="line_count" widget="statinfo" string="Attendance Lines"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+<!--                            <field name="name"/>-->
+                            <field name="manager_id"/>
+                            <field name="department_id" invisible="True"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="can_reset" invisible="True"/>
+                            <field name="approver_id" invisible="approver_id == False"/>
+                            <field name="user_id" invisible="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Employees">
+                            <field name="employee_ids" nolabel="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="department_id"/>
+                                    <field name="job_id"/>
+                                    <field name="work_phone"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reason">
+                            <field name="reason" nolabel="1" placeholder="Add a reason..."/>
+                        </page>
+                        <page string="Attendance Lines" invisible="line_count == 0">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="check_in"/>
+                                    <field name="check_out"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="hr_manual_attendance_batches_tour_tree_view" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.tree</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="arch" type="xml">
+            <list string="Tour Attendance" decoration-info="state == 'draft'" decoration-muted="state == 'refuse'"
+                  decoration-success="state == 'validate'">
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="department_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="line_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="hr_manual_attendance_batches_tour_search_view" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.search</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="arch" type="xml">
+            <search string="Search Tour Attendance">
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="department_id"/>
+                <field name="employee_ids"/>
+                <filter string="My Tour Requests" name="my_tours" domain="[('manager_id.user_id', '=', uid)]"/>
+                <filter string="To Approve" name="to_approve" domain="[('state', '=', 'confirm')]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirm')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'validate')]"/>
+                <filter string="Refused" name="refused" domain="[('state', '=', 'refuse')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="department" context="{'group_by':'department_id'}"/>
+                    <filter string="Status" name="status" context="{'group_by':'state'}"/>
+                    <filter string="Start Date" name="date_from" context="{'group_by':'date_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hr_manual_attendance_batches_tour" model="ir.actions.act_window">
+        <field name="name">Tour Attendance</field>
+        <field name="res_model">hr.manual.attendance.batches.tour</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_manual_attendance_batches_tour_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new tour attendance request
+            </p>
+            <p>
+                Tour attendance allows you to create attendance records for multiple employees based on their work
+                schedules.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_hr_manual_attendance_batches_tour" name="Manual Attendances Batches Tour"
+              parent="menu_hr_manual_attendance"
+              sequence="35" action="action_hr_manual_attendance_batches_tour" groups="base.group_user"/>
+</odoo>

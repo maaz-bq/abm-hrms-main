@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_ot_requisition_form_staged" model="ir.ui.view">
+        <field name="name">hr.ot.requisition.form.staged</field>
+        <field name="model">hr.ot.requisition</field>
+        <field name="inherit_id" ref="hr_overtime_requisition.hr_ot_requisition_form_view"/>
+        <field name="arch" type="xml">
+            <field name="can_approve" position="after">
+                <field name="can_edit_staged_fields" invisible="1"/>
+            </field>
+            <button name="action_approve" position="attributes">
+                <attribute name="invisible">state != 'to_approve' or not current_user_is_approver</attribute>
+            </button>
+            <button name="action_refuse" position="attributes">
+                <attribute name="invisible">state != 'to_approve' or not current_user_is_approver</attribute>
+            </button>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_attendance.group_hr_attendance_manager</attribute>
+                <attribute name="invisible">state != 'to_approve'</attribute>
+            </button>
+            <field name="pending_approver" position="after">
+                <field name="current_approver_display" readonly="1"/>
+                <field name="approval_stage" readonly="1"/>
+            </field>
+            <field name="from_datetime" position="attributes">
+                <attribute name="readonly">state == 'approved' or state == 'refuse' or (state == 'to_approve' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="to_datetime" position="attributes">
+                <attribute name="readonly">state == 'approved' or state == 'refuse' or (state == 'to_approve' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="ot_reason" position="attributes">
+                <attribute name="readonly">state in ['approved','refuse'] or (state == 'to_approve' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='approbations']//list" position="inside">
+                <field name="sequence" optional="hide"/>
+                <field name="approval_stage"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_ot_requisition_tree_staged" model="ir.ui.view">
+        <field name="name">hr.ot.requisition.tree.staged</field>
+        <field name="model">hr.ot.requisition</field>
+        <field name="inherit_id" ref="hr_overtime_requisition.hr_ot_requisition_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="current_approver_display" string="Current Approver" optional="show"/>
+                <field name="approval_stage" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_hr_ot_requisition_filter_staged" model="ir.ui.view">
+        <field name="name">hr.ot.requisition.filter.staged</field>
+        <field name="model">hr.ot.requisition</field>
+        <field name="inherit_id" ref="hr_overtime_requisition.view_hr_ot_requisition_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_approval" position="attributes">
+                <attribute name="domain">[('state', '=', 'to_approve'), ('current_user_is_approver', '=', True)]</attribute>
+            </filter>
+            <filter name="my_approval" position="after">
+                <filter string="Pending My Approval" name="pending_my_approval"
+                        domain="[('state', '=', 'to_approve'), ('current_user_is_approver', '=', True)]"/>
+            </filter>
+            <filter name="group_state" position="after">
+                <filter name="group_approval_stage" string="Approval Stage"
+                        context="{'group_by': 'approval_stage'}"/>
+            </filter>
+            <xpath expr="//searchpanel" position="inside">
+                <field name="approval_stage" string="Approval Stage" icon="fa-sitemap"
+                         enable_counters="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

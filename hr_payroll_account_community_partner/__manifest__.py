@@ -1,0 +1,20 @@
+{
+    'name': 'Odoo18 Payroll Accounting Partner',
+    'version': '18.0.1.0.0',
+    'category': 'Human Resources',
+    'summary': """Odoo 17 HR Payroll, payroll, Odoo17 Payroll, Odoo Payroll, 
+     Payroll, Odoo17 Payslips, Employee Payroll, HR Payroll,Odoo17, Odoo17 HR, 
+     odoo hr,odoo17, Accounting,Odoo Apps""",
+    'description': """ This module helps you to manage payroll and 
+     accounting.""",
+    'author': 'Binary Quest Limited',
+    'company': 'Binary Quest Limited',
+    'maintainer': 'Binary Quest Limited',
+    'website': "https://binaryquest.com",
+    'depends': ['hr_payroll_account_community', 'account'],
+    'data': [],
+    'license': 'LGPL-3',
+    'installable': True,
+    'auto_install': False,
+    'application': False,
+}

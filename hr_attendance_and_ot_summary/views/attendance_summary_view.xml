@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+		<record id="attendance_ot_summary_tree" model="ir.ui.view">
+			<field name="name">hr.attendance.summary.tree</field>
+			<field name="model">hr.attendance.summary</field>
+			<field name="arch" type="xml">
+				<list string="Attendance and Over Time Summary">
+					<field name="name"/>
+					<field name="period"/>
+					<field name="state"/>
+				</list>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record id="attendance_ot_summary_form" model="ir.ui.view">
+			<field name="name">hr.attendance.summary.form</field>
+			<field name="model">hr.attendance.summary</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Attendance and Over Time Summary" delete="false" create="0">
+					<header>
+						<button name="%(hr_attendance_and_ot_summary.attendance_summary_wizard_action_view)d"
+							type="action" string="Generated" invisible="state != 'draft'" />
+						<button name="%(hr_attendance_and_ot_summary.attendance_summary_wizard_action_view)d" 
+							 type="action" string="Re Generate" invisible="state != 'confirmed'"/>
+						<button name="%(hr_attendance_and_ot_summary.attendance_recalculate_wizard_action)d" type="action" string="Re-Calculate" invisible="state != 'draft'" icon="fa-cogs"/>
+						<button name="action_draft" type="object" string="Set to Draft" invisible="state not in ('confirmed', 'approved')"/>
+                        <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="oe_highlight"/>
+                        <button name="action_done" type="object" string="Approve" invisible="state != 'confirmed'" class="oe_highlight"/>
+						<field name="state" widget="statusbar"/>
+					</header>
+					<sheet class="o-form_attendance_summary">
+						<group col="2">
+							<group>
+								<field name="name" readonly="state in ['confirmed', 'approved']"/>
+								<field name="period" readonly="state in ['confirmed', 'approved']"/>
+							</group>
+							<group>
+								<field name="company_id" options='{"no_open": True,"no_create": 1, "no_create_edit":1}' readonly="state in ['confirmed', 'approved']"/>
+								<field name="operating_unit_id" options='{"no_open": True,"no_create": 1, "no_create_edit":1}' readonly="state in ['confirmed', 'approved']" invisible="1"/>
+							</group>
+						</group>
+						<field name="att_summary_lines" readonly="state in ['confirmed', 'approved']">
+							<list string="List" colors="red:is_entered_rostering == 0" default_order="employee_sequence, employee_id">
+								<field name="is_entered_rostering" invisible="1"/>
+								<field name="identification_id" readonly='1'/>
+								<field name="employee_id" readonly='1'/>
+								<field name="state" invisible='1'/>
+								<field name="department_id" readonly='1' optional="hide" />
+								<field name="salary_days" string="Sal. Days" readonly='1'  optional="hide" />
+								<field name="nis_days" string="NIS Days" readonly='1' invisible='1' optional="hide"/>
+								<field name="present_days" string="Pr. Days" readonly='1' optional="show"/>
+								<field name="weekend_days_count" readonly='1' optional="hide" />
+								<field name="holidays_days" readonly='1' optional="hide"/>
+								<field name="holiday_present_days_count" readonly='1' optional="hide"/>
+								<field name="leave_days" readonly='1' optional="hide" />
+								<field name="medical_leave_days" readonly='1' optional="hide" />
+								<field name="compensatory_leave_days" readonly='1' optional="hide" />
+								<field name="unpaid_holidays" string="Unp. Holidays" readonly='1' optional="hide"/>
+								<field name="long_tour_days_count" readonly="1" optional="hide"/>
+								<field name="absent_days_count" string="Abs. Days" invisible='1' />
+								<field name="absent_count" string="Abs. Days" readonly='1' optional="show"/>
+								<field name="absent_deduction_days" string="Abs. Ded. Days" groups="hr.group_hr_manager" optional="hide"/>
+								<field name="late_days_count" readonly='1' optional="show"/>
+								<field name="early_out_days_count" readonly='1' optional="hide"/>
+								<field name="early_out_hours_count" readonly='1' widget="float_time" optional="hide"/>
+								<field name="working_schedule_hours"  readonly='1' widget="float_time" optional="hide"/>
+								<field name="working_hours" readonly='1' widget="float_time" optional="hide"/>
+								<field name="late_hours_count" readonly="1" widget="float_time" optional="show"/>
+								<field name="late_hrs" readonly='1' widget="float_time" invisible='1' optional="hide"/>
+								<field name="deduction_days" string="Lt. Ded. Days" groups="hr.group_hr_manager" optional="hide"/>
+								<field name="schedule_ot_hrs" readonly='1' widget="float_time" invisible='1' optional="hide"/>
+								<field name="cal_ot_hrs" readonly='1' widget="float_time" optional="hide"/>
+								<field name="cal_additional_ot" readonly='1' widget="float_time" optional="hide"/>
+								<field name="extra_ot" readonly='1' widget="float_time" optional="hide"/>
+								<field name="cal_total_ot" readonly='1' widget="float_time" optional="hide"/>
+								<field name="over_work_percentage" readonly='1' optional="hide"/>
+								<field name="is_late_penalty_applicable" readonly='1' optional="hide"/>
+								<button name="action_regenerate" string="Action" type="object" icon="fa-cogs" invisible="state == 'approved'"/>
+							</list>
+						</field>
+					</sheet>
+
+					<chatter/>
+
+				</form>
+			</field>
+		</record>
+
+		<record id="hr_attendance_ot_summary_action" model="ir.actions.act_window">
+			<field name="name">Attendance Summary</field>
+			<field name="res_model">hr.attendance.summary</field>
+			<field name="view_mode">list,form</field>
+		</record>
+
+		<!-- Parent is HR Manager-only; allow Attendance Summary Manager to reach this menu. -->
+		<record id="hr_attendance.menu_hr_attendance_manage_attendances" model="ir.ui.menu">
+			<field name="groups_id" eval="[(4, ref('hr_attendance_and_ot_summary.group_attendance_summary_manager'))]"/>
+		</record>
+
+		<!-- Force-replace groups so leftover Attendance Officer access is cleared on upgrade. -->
+		<record id="menu_hr_attendance_ot_summary" model="ir.ui.menu">
+			<field name="name">Attendance Summary</field>
+			<field name="parent_id" ref="hr_attendance.menu_hr_attendance_manage_attendances"/>
+			<field name="action" ref="hr_attendance_ot_summary_action"/>
+			<field name="sequence">11</field>
+			<field name="groups_id" eval="[(6, 0, [ref('hr_attendance_and_ot_summary.group_attendance_summary_manager')])]"/>
+		</record>
+
+		<!-- Detail View -->
+		<record id="view_attendance_summary_line_details_form" model="ir.ui.view">
+            <field name="name">hr.attendance.summary.line.form</field>
+            <field name="model">hr.attendance.summary.line</field>
+            <field name="arch" type="xml">
+                <form string="Attendance Summary Line Details">
+                    <sheet>
+                        <group col="1">
+                            <group col="2">
+								<group>
+									<field name="identification_id" readonly="1"/>
+									<field name="employee_id" readonly="1"/>
+								</group>
+								<group>
+									<field name="department_id" readonly="1"/>
+								</group>
+                            </group>
+                            <group col="2">
+								<group>
+									<field name="salary_days" readonly="1"/>
+									<field name="present_days" readonly="1"/>
+									<field name="leave_days" readonly="1"/>
+									<field name="medical_leave_days" readonly="1"/>
+									<field name="compensatory_leave_days" readonly="1"/>
+									<field name="holiday_present_days_count" readonly="1"/>
+								</group>
+								<group>
+									<field name="absent_count" readonly="1"/>
+									<field name="late_days_count" readonly="1"/>
+									<field name="early_out_days_count" readonly="1"/>
+								</group>
+                            </group>
+                        </group>
+                        <notebook>
+							<page string="Present Days">
+								<field name="present_day_list" readonly="1">
+									<list>
+										<field name="date" />
+										<field name="day_type" widget="badge" decoration-success="day_type == 'regular'" decoration-danger="day_type == 'holiday'" />
+										<field name="check_in" />
+										<field name="check_out" />
+										<field name="schedule_time_start" />
+										<field name="schedule_time_end" />
+										<field name="duration" widget="float_time"/>
+										<field name="working_hours" widget="float_time" optional="hide" />
+										<field name="scheduled_ot_hours" widget="float_time" optional="hide" />
+										<field name="ot_hours" widget="float_time" sum="Total OT Hours" optional="hide" />
+										<field name="additional_ot_hours" widget="float_time" sum="Total Additional OT Hours" optional="hide" />
+										<field name="total_ot_hours" widget="float_time" sum="Total Unprocessed OT Hours" optional="hide" />
+									</list>
+								</field>
+	                        </page>
+                            <page string="Absent Days">
+								<field name="absent_days" readonly="1">
+									<list>
+										<field name="date" />
+										<field name="schedule_time_start"/>
+										<field name="schedule_time_end" />
+										<field name="ot_time_start" />
+										<field name="ot_time_end" />
+										<field name="schedule_working_hours" widget="float_time"/>
+										<field name="working_hours" widget="float_time"/>
+									</list>
+								</field>
+	                        </page>
+                            <page string="Late Days">
+								<field name="late_days" readonly="1">
+									<list>
+										<field name="date" />
+										<field name="check_in" />
+										<field name="check_out" />
+										<field name="schedule_time_start"/>
+										<field name="schedule_time_end" />
+										<field name="late_checkin" widget="float_time"/>
+										<field name="schedule_working_hours" widget="float_time"/>
+										<field name="working_hours" widget="float_time"/>
+									</list>
+								</field>
+	                        </page>
+                            <page string="Weekend">
+								<field name="weekend_days" readonly="1">
+									<list>
+										<field name="date" />
+									</list>
+								</field>
+	                        </page>
+							<page string="Long Tour">
+								<field name="long_tour_days" readonly="1">
+									<list>
+										<field name="date" />
+									</list>
+								</field>
+	                        </page>
+							<page string="OT Request Days">
+								<field name="ot_request_days" readonly="1">
+									<list>
+										<field name="date" />
+										<field name="from_datetime" />
+										<field name="to_datetime" />
+										<field name="total_hours" widget="float_time" sum="Total OT Request Hours" />
+									</list>
+								</field>
+	                        </page>
+							<page string="Leave Details">
+								<field name="leave_day_list" readonly="1">
+									<list>
+										<field name="date_from"/>
+										<field name="date_to"/>
+										<field name="number_of_days"/>
+										<field name="leave_type_id"/>
+										<field name="leave_id"/>
+									</list>
+								</field>
+	                        </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+		<record id="view_attendance_absent_time_form" model="ir.ui.view">
+            <field name="name">hr.attendance.absent.day.form</field>
+            <field name="model">hr.attendance.absent.day</field>
+            <field name="arch" type="xml">
+                <form string="Time">
+                    <sheet string="Day Time">
+						<field name="attendance_day_list">
+							<list>
+								<field name="check_in"/>
+								<field name="check_out"/>
+								<field name="duration" widget="float_time"/>
+							</list>
+						</field>
+					</sheet>
+                </form>
+            </field>
+        </record>
+
+		<record id="view_attendance_late_time_form" model="ir.ui.view">
+            <field name="name">hr.attendance.late.day.form</field>
+            <field name="model">hr.attendance.late.day</field>
+            <field name="arch" type="xml">
+                <form string="Time">
+                    <sheet string="Day Time">
+						<field name="attendance_day_list">
+							<list>
+								<field name="check_in"/>
+								<field name="check_out"/>
+								<field name="duration" widget="float_time"/>
+							</list>
+						</field>
+					</sheet>
+                </form>
+            </field>
+        </record>
+
+</odoo>

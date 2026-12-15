@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Drop stale arch from early installs (Firebase fields lived on this view). -->
+    <delete model="ir.ui.view" id="res_config_settings_view_form_helpdesk_fcm" />
+    <record id="res_config_settings_view_form_helpdesk_fcm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.helpdesk.fcm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='helpdesk_mgmt']" position="inside">
+                <block title="Mobile push (Firebase)" name="helpdesk_fcm_block">
+                    <setting
+                        string="Notify on stage change"
+                        help="Uses Bquick Firebase (Settings → Firebase). Sends push to assignee and team members with a device token."
+                    >
+                        <field name="helpdesk_fcm_enabled" />
+                    </setting>
+                    <setting
+                        string="Stages to notify"
+                        invisible="not helpdesk_fcm_enabled"
+                        help="Push is sent when a ticket moves into any selected stage."
+                    >
+                        <field
+                            name="helpdesk_fcm_notify_stage_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                    </setting>
+                    <setting
+                        string="Helpdesk push options"
+                        invisible="not helpdesk_fcm_enabled"
+                    >
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="helpdesk_fcm_data_only" />
+                                <label
+                                    for="helpdesk_fcm_data_only"
+                                    string="Data-only payload (Flutter / background)"
+                                />
+                            </div>
+                            <div class="mt8">
+                                <field name="helpdesk_fcm_sync_send" />
+                                <label
+                                    for="helpdesk_fcm_sync_send"
+                                    string="Send immediately (skip queue)"
+                                />
+                            </div>
+                            <div class="mt8">
+                                <button
+                                    name="action_run_pending_helpdesk_fcm_jobs"
+                                    type="object"
+                                    string="Run pending helpdesk FCM jobs"
+                                    class="btn-secondary"
+                                    icon="fa-play"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Employee Records -->
+    <record id="hr_employee_view_tree" model="ir.ui.view">
+        <field name="name">hr.employee.tree.seniority</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_phone']" position="before">
+                <field name="length_of_service"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.seniority</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//group[@name='active_group']" position="after">-->
+            <xpath expr="//page[@name='hr_settings']/group" position="inside">
+                <group string="Duration of Service">
+                    <field name="initial_employment_date"/>
+                    <field name="last_employment_date"/>
+
+                    <field name="length_of_service" invisible="1" />
+                    <label for="length_of_service" string="Service Duration" />
+                    <div style="display: flex; width: 10%;">
+                        <field name="service_duration_years" nolabel="1"/>
+                        <span class="ml8 mr8">year(s)</span>
+                        <field name="service_duration_months" nolabel="1" />
+                        <span class="ml8 mr8">month(s)</span>
+                        <field name="service_duration_days" nolabel="1" />
+                        <span class="ml8">day(s)</span>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

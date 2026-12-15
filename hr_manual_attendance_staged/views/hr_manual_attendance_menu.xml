@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Pending standalone manual attendance requests -->
+  <record id="action_pending_manual_attendance" model="ir.actions.act_window">
+    <field name="name">Pending Manual Attendance</field>
+    <field name="res_model">hr.manual.attendance</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[
+      ('state', '=', 'confirm'),
+      ('current_user_is_approver', '=', True),
+      ('parent_id', '=', False),
+    ]</field>
+    <field name="search_view_id" ref="hr_manual_attendance.view_hr_manual_attendance_filter"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No manual attendance requests are waiting for your approval.
+      </p>
+    </field>
+  </record>
+
+  <!-- Supervisor chain: all states/stages for supervised employees (standalone only) -->
+  <record id="action_supervisor_manual_attendance" model="ir.actions.act_window">
+    <field name="name">Supervised Manual Attendance</field>
+    <field name="res_model">hr.manual.attendance</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[
+      ('employee_id.holidays_approvers.approver.user_id', '=', uid),
+      ('parent_id', '=', False),
+    ]</field>
+    <field name="search_view_id" ref="hr_manual_attendance.view_hr_manual_attendance_filter"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No manual attendance requests for employees in your approval chain.
+      </p>
+    </field>
+  </record>
+
+  <!-- Pending batches -->
+  <record id="action_pending_manual_attendance_batches" model="ir.actions.act_window">
+    <field name="name">Pending Manual Attendance Batches</field>
+    <field name="res_model">hr.manual.attendance.batches</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[
+      ('state', '=', 'confirm'),
+      ('current_user_is_approver', '=', True),
+    ]</field>
+    <field name="search_view_id" ref="hr_manual_attendance.view_hr_manual_attendance_batches_filter"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No manual attendance batches are waiting for your approval.
+      </p>
+    </field>
+  </record>
+
+  <!-- Shared by Supervised and All Manual Attendance Batches: company / state panel. -->
+  <record id="view_supervised_manual_attendance_batches_search" model="ir.ui.view">
+    <field name="name">hr.manual.attendance.batches.supervised.search</field>
+    <field name="model">hr.manual.attendance.batches</field>
+    <field name="arch" type="xml">
+      <search string="Manual Attendance Batches">
+        <field name="employee_id"/>
+        <field name="department_id"/>
+        <filter name="my_approval" string="My Approval"
+                domain="[('pending_approver.user_id', '=', uid)]"/>
+        <group expand="0" string="Group By">
+          <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+          <filter name="group_approval_stage" string="Approval Stage"
+                  context="{'group_by': 'approval_stage'}"/>
+          <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+          <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+        </group>
+        <searchpanel>
+          <field name="company_id" icon="fa-building" enable_counters="1"/>
+          <field name="state" icon="fa-tasks" enable_counters="1"/>
+          <field name="approval_stage" string="Approval Stage" icon="fa-sitemap"
+                   enable_counters="1"/>
+        </searchpanel>
+      </search>
+    </field>
+  </record>
+
+  <!-- Own batches + Holidays Approvers chain only (not whole operating unit). -->
+  <record id="action_supervisor_manual_attendance_batches" model="ir.actions.act_window">
+    <field name="name">Supervised Manual Attendance Batches</field>
+    <field name="res_model">hr.manual.attendance.batches</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">['|',
+      ('employee_id.user_id', '=', uid),
+      ('employee_id.holidays_approvers.approver.user_id', '=', uid),
+    ]</field>
+    <field name="search_view_id" ref="view_supervised_manual_attendance_batches_search"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No manual attendance batches for you or employees in your approval chain.
+      </p>
+    </field>
+  </record>
+
+  <menuitem
+    id="menu_pending_manual_attendance"
+    name="Pending Manual Attendance"
+    parent="hr_manual_attendance.menu_hr_manual_attendance"
+    action="action_pending_manual_attendance"
+    groups="base.group_system"
+    sequence="10"/>
+
+  <menuitem
+    id="menu_supervisor_manual_attendance"
+    name="Supervised Manual Attendance"
+    parent="hr_manual_attendance.menu_hr_manual_attendance"
+    action="action_supervisor_manual_attendance"
+    groups="base.group_system"
+    sequence="15"/>
+
+  <menuitem
+    id="menu_supervisor_manual_attendance_batches"
+    name="Supervised Manual Attendance Batches"
+    parent="hr_manual_attendance.menu_hr_manual_attendance"
+    action="action_supervisor_manual_attendance_batches"
+    groups="base.group_user"
+    sequence="25"/>
+
+  <!-- Every staged approver needs Officer ACLs to open All Manual Attendance
+       Batches usefully — they each have to read a batch in order to approve it. -->
+  <record id="hr_staged_approval.group_hr_approver" model="res.groups">
+    <field
+      name="implied_ids"
+      eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"
+    />
+  </record>
+
+  <record id="hr_staged_approval.group_audit_approver" model="res.groups">
+    <field
+      name="implied_ids"
+      eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"
+    />
+  </record>
+
+  <record id="hr_staged_approval.group_head_hr_approver" model="res.groups">
+    <field
+      name="implied_ids"
+      eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"
+    />
+  </record>
+
+  <!-- All records: attendance managers only -->
+  <record id="hr_manual_attendance.menu_manual_attendance" model="ir.ui.menu">
+    <field name="name">All Manual Attendance</field>
+    <field name="groups_id" eval="[(6, 0, [ref('hr_attendance.group_hr_attendance_manager')])]"/>
+    <field name="sequence">30</field>
+  </record>
+
+  <!-- Same company / state panel as the Supervised menu. -->
+  <record id="hr_manual_attendance.hr_manual_attendance_batches" model="ir.actions.act_window">
+    <field name="search_view_id" ref="view_supervised_manual_attendance_batches_search"/>
+  </record>
+
+  <!-- Tour batches carry employee_ids rather than employee_id, so they get their
+       own panel bolted onto the existing tour search view. -->
+  <record id="view_manual_attendance_batches_tour_search_panel" model="ir.ui.view">
+    <field name="name">hr.manual.attendance.batches.tour.search.panel</field>
+    <field name="model">hr.manual.attendance.batches.tour</field>
+    <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tour_search_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <searchpanel>
+          <field name="company_id" icon="fa-building" enable_counters="1"/>
+          <field name="state" icon="fa-tasks" enable_counters="1"/>
+          <field name="approval_stage" string="Approval Stage" icon="fa-sitemap"
+                   enable_counters="1"/>
+        </searchpanel>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="hr_manual_attendance.menu_manual_attendance_batches" model="ir.ui.menu">
+    <field name="name">All Manual Attendance Batches</field>
+    <field name="groups_id" eval="[(6, 0, [
+      ref('hr_attendance.group_hr_attendance_manager'),
+      ref('hr_staged_approval.group_hr_approver'),
+      ref('hr_staged_approval.group_audit_approver'),
+      ref('hr_staged_approval.group_head_hr_approver'),
+    ])]"/>
+    <field name="sequence">35</field>
+  </record>
+
+  <record model="ir.actions.act_window.view" id="act_pending_manual_attendance_batches_tree">
+    <field name="act_window_id" ref="action_pending_manual_attendance_batches"/>
+    <field name="sequence" eval="10"/>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="hr_manual_attendance.hr_manual_attendance_pending_batches_tree"/>
+  </record>
+
+  <record model="ir.actions.act_window.view" id="act_pending_manual_attendance_batches_form">
+    <field name="act_window_id" ref="action_pending_manual_attendance_batches"/>
+    <field name="sequence" eval="20"/>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="hr_manual_attendance.hr_manual_attendance_pending_batches_form"/>
+  </record>
+
+  <record id="hr_manual_attendance.menu_pending_attendance_batches" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+
+  <record id="hr_manual_attendance.menu_hr_manual_attendance_batches_tour" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [
+      ref('hr_attendance.group_hr_attendance_manager'),
+      ref('hr_staged_approval.group_hr_approver'),
+      ref('hr_staged_approval.group_audit_approver'),
+      ref('hr_staged_approval.group_head_hr_approver'),
+    ])]"/>
+  </record>
+
+  <record id="action_pending_manual_attendance_batches_tour" model="ir.actions.act_window">
+    <field name="name">Pending Tour Attendance Batches</field>
+    <field name="res_model">hr.manual.attendance.batches.tour</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[
+      ('state', '=', 'confirm'),
+      ('current_user_is_approver', '=', True),
+    ]</field>
+    <field name="search_view_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tour_search_view"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No tour attendance batches are waiting for your approval.
+      </p>
+    </field>
+  </record>
+
+</odoo>

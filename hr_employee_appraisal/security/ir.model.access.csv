@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_appraisal_user,hr.employee.appraisal.user,model_hr_employee_appraisal,hr.group_hr_user,1,1,1,1
+access_hr_employee_appraisal_manager,hr.employee.appraisal.manager,model_hr_employee_appraisal,hr.group_hr_manager,1,1,1,1
+access_hr_employee_appraisal_line_user,hr.employee.appraisal.line.user,model_hr_employee_appraisal_line,hr.group_hr_user,1,1,1,1
+access_hr_employee_appraisal_line_manager,hr.employee.appraisal.line.manager,model_hr_employee_appraisal_line,hr.group_hr_manager,1,1,1,1
+access_hr_employee_appraisal_add_employees_wizard_user,hr.employee.appraisal.add.employees.wizard.user,model_hr_employee_appraisal_add_employees_wizard,hr.group_hr_user,1,1,1,0
+access_hr_employee_appraisal_print_send_wizard_user,hr.employee.appraisal.print.send.wizard.user,model_hr_employee_appraisal_print_send_wizard,hr.group_hr_user,1,1,1,0
+access_hr_employee_appraisal_approve_wizard_user,hr.employee.appraisal.approve.wizard.user,model_hr_employee_appraisal_approve_wizard,hr.group_hr_user,1,1,1,0

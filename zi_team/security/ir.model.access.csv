@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hrms_erp_backend_system,hrms.erp.backend settings,model_hrms_erp_backend,base.group_system,1,1,1,1
+access_hrms_erp_token_mint_log_system,hrms.erp.token.mint.log settings,model_hrms_erp_token_mint_log,base.group_system,1,1,1,1

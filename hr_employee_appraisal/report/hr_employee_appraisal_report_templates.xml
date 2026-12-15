@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Shared letter body: Employee Increment Letter style (used by bulk and per-line) -->
+    <template id="report_appraisal_letter_body">
+        <!-- CONFIDENTIAL -->
+        <p class="text-center font-weight-bold text-underline"
+            style="text-align: center; font-weight: bold; text-decoration: underline;">CONFIDENTIAL</p>
+
+        <!-- Employee block (left) -->
+        <p>
+            <strong>Name:</strong>
+            <t t-esc="line.employee_id.name" />
+            <t t-if="line.employee_identification_id">; ID-<t
+                    t-esc="line.employee_identification_id" /></t>
+            <br />
+            <strong>Designation:</strong>
+            <t t-esc="line.employee_job_id.name if line.employee_job_id else ''" />
+            <br />
+            <t t-if="line.employee_identification_id">
+                <strong>ID -</strong>
+                <t t-esc="line.employee_identification_id" />
+            </t>
+        </p>
+
+        <!-- Subject (bold, underlined) -->
+        <p>
+            <strong style="text-decoration: underline;">
+                <t t-if="line.change_type == 'increment'">Subject: Letter of Yearly Increment.</t>
+                <t t-elif="line.change_type == 'promotion'">Subject: Letter of Promotion.</t>
+                <t t-elif="line.change_type == 'both'">Subject: Letter of Yearly Increment &amp;
+                    Promotion.</t>
+                <t t-elif="line.change_type == 'decrement'">Subject: Letter of Decrement.</t>
+                <t t-elif="line.change_type == 'demotion'">Subject: Letter of Demotion.</t>
+                <t t-elif="line.change_type == 'decrement_demotion'">Subject: Letter of Decrement
+                    &amp; Demotion.</t>
+                <t t-else="">Subject: Letter of Contract Amendment.</t>
+            </strong>
+        </p>
+
+        <!-- Salutation -->
+        <p>Dear <t t-esc="line.employee_id.name" /><t t-if="line.employee_identification_id">; ID-<t
+                    t-esc="line.employee_identification_id" /></t>,</p>
+
+        <!-- Opening paragraph (positive: increment/promotion/both vs neutral: decrement/demotion) -->
+        <p>
+            <t
+                t-if="line.change_type == 'increment' or line.change_type == 'promotion' or line.change_type == 'both'">We
+                are pleased to inform you that, in recognition of your performance, the Management
+                has decided to implement the following change to your employment as outlined below:</t>
+            <t t-else="">We are writing to inform you of the following change to your employment as
+                outlined below:</t>
+        </p>
+
+        <br />
+
+        <!-- Promotion/Demotion block: promotion or demotion (with or without increment/decrement) -->
+        <t
+            t-if="(line.change_type == 'promotion' or line.change_type == 'both' or line.change_type == 'demotion' or line.change_type == 'decrement_demotion') and line.new_job_id">
+            <table class="table table-sm table-bordered" style="margin: 1em 0;">
+                <thead>
+                    <tr>
+                        <th>Current Designation</th>
+                        <th>New Designation</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <t t-esc="line.employee_job_id.name if line.employee_job_id else ''" />
+                        </td>
+                        <td>
+                            <t t-esc="line.new_job_id.name" />
+                        </td>
+                        <td>Effective from <t t-out="appraisal.effective_date"
+                                t-options='{"widget": "date", "format": "dd-MMM-yyyy"}' /></td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+        <br />
+
+        <!-- Salary block: increment or decrement (with or without promotion/demotion) -->
+        <t
+            t-if="line.change_type == 'increment' or line.change_type == 'both' or line.change_type == 'decrement' or line.change_type == 'decrement_demotion'">
+            <table class="table table-sm table-bordered" style="margin: 1em 0;">
+                <thead>
+                    <tr>
+                        <th>Present Gross Salary</th>
+                        <th>Adjustment Amount</th>
+                        <th>New Gross Salary</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <t t-out="line.current_wage"
+                                t-options='{"widget": "monetary", "display_currency": (line.company_id or appraisal.company_id).currency_id}' />
+                        </td>
+                        <td>
+                            <t t-out="line.new_wage - line.current_wage"
+                                t-options='{"widget": "monetary", "display_currency": (line.company_id or appraisal.company_id).currency_id}' />
+                        </td>
+                        <td>
+                            <t t-out="line.new_wage"
+                                t-options='{"widget": "monetary", "display_currency": (line.company_id or appraisal.company_id).currency_id}' />
+                        </td>
+                        <td>Effective from <t t-out="appraisal.effective_date"
+                                t-options='{"widget": "date", "format": "dd-MMM-yyyy"}' /></td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+
+        <br />
+
+        <!-- Closing paragraph (positive for increment/promotion/both, neutral for
+        decrement/demotion) -->
+        <p>
+            <t
+                t-if="line.change_type == 'increment' or line.change_type == 'promotion' or line.change_type == 'both'">We
+                hope that you will continue to exert your best efforts, enjoy your work with <t
+                    t-esc="(line.company_id or appraisal.company_id).name" /> and have your career
+                enriched at the same time.</t>
+            <t t-else="">If you have any questions regarding this change, please contact the HR
+                department.</t>
+        </p>
+
+        <!-- Sign-off -->
+        <p>Sincerely,</p>
+        <p><strong>Human Resources</strong><br />HR Department</p>
+
+        <!-- Cc -->
+        <p class="mt-3">
+            <strong>Cc:</strong>
+        </p>
+        <p class="mb-0"> 1. Personal file<br /> 2. Accounts &amp; Finance </p>
+    </template>
+
+    <!-- Bulk Report: one page per employee (Print button) -->
+    <template id="report_appraisal_bulk_document">
+        <t t-set="o" t-value="line" />
+        <t t-set="layout_document_title" t-value="''" />
+        <t t-set="address" t-value="False" />
+        <t t-call="web.external_layout">
+            <div class="page">
+                <t t-call="hr_employee_appraisal.report_appraisal_letter_body" />
+            </div>
+        </t>
+    </template>
+
+    <template id="report_appraisal_bulk">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="appraisal">
+                <t t-foreach="appraisal.contract_line_ids" t-as="line">
+                    <t t-call="hr_employee_appraisal.report_appraisal_bulk_document"
+                        t-lang="line.employee_id.lang" />
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Per-Line Report: one PDF per employee (email attachment) -->
+    <template id="report_appraisal_line">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="line">
+                <t t-set="o" t-value="line" />
+                <t t-set="appraisal" t-value="line.appraisal_id" />
+                <t t-set="layout_document_title" t-value="''" />
+                <t t-set="address" t-value="False" />
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-call="hr_employee_appraisal.report_appraisal_letter_body" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

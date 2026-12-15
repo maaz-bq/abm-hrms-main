@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- hr.employee.tour takes its fields from hr.manual.attendance.batches through
+         prototype inheritance, which does not carry record rules across. Without this
+         an attendance officer falls back to the internal-user rule and only ever sees
+         their own tours. Domain mirrors
+         hr_manual_attendance_staged.rule_manual_attendance_batches_officer_supervised. -->
+    <record id="rule_employee_tour_officer_supervised" model="ir.rule">
+        <field name="name">Employee Tour: Officer supervised employees</field>
+        <field name="model_id" ref="model_hr_employee_tour"/>
+        <field name="domain_force">['|', '|',
+            ('employee_id.default_operating_unit_id', '=', False),
+            ('employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids),
+            ('employee_id.holidays_approvers.approver.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+</odoo>

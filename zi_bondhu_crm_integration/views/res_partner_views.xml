@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_form_friend_crm_location" model="ir.ui.view">
+        <field name="name">res.partner.form.friend.crm.location</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']/group" position="inside">
+                <group string="Service area" name="friend_crm_service_area">
+                    <field name="division_id" options="{'no_create': True}" />
+                    <field name="district_id" options="{'no_create': True}" />
+                    <field name="upazila_id" options="{'no_create': True}" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- OT Hours Calculation Interval (in minutes) -->
+        <!-- Set to 0 for decimal calculation, set to positive value for interval-based calculation -->
+        <!-- Example: 60 = 1 hour intervals, 30 = 30-minute intervals -->
+        <record id="ot_hours_interval_minutes" model="ir.config_parameter">
+            <field name="key">hr_attendance_and_ot_summary.ot_hours_interval_minutes</field>
+            <field name="value">60</field>
+        </record>
+        
+        <!-- Enable Enhanced OT Calculation -->
+        <record id="enable_enhanced_ot_calculation" model="ir.config_parameter">
+            <field name="key">hr_attendance_and_ot_summary.enable_enhanced_ot_calculation</field>
+            <field name="value">True</field>
+        </record>
+        
+        <!-- OT Calculation Method -->
+        <!-- Options: 'scheduled_first', 'total_hours', 'hybrid' -->
+        <record id="ot_calculation_method" model="ir.config_parameter">
+            <field name="key">hr_attendance_and_ot_summary.ot_calculation_method</field>
+            <field name="value">scheduled_first</field>
+        </record>
+    </data>
+</odoo> 

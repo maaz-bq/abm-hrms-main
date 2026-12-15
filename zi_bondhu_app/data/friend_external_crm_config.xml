@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="friend_external_crm_outbound_enabled" model="ir.config_parameter">
+        <field name="key">friend_app.external_crm_outbound_enabled</field>
+        <field name="value">False</field>
+    </record>
+    <record id="friend_external_crm_base_url" model="ir.config_parameter">
+        <field name="key">friend_app.external_crm_base_url</field>
+        <field name="value" />
+    </record>
+    <record id="friend_external_crm_authorization" model="ir.config_parameter">
+        <field name="key">friend_app.external_crm_authorization</field>
+        <field name="value" />
+    </record>
+    <record id="friend_external_crm_sync_send" model="ir.config_parameter">
+        <field name="key">friend_app.external_crm_sync_send</field>
+        <field name="value">False</field>
+    </record>
+</odoo>

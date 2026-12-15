@@ -1,0 +1,48 @@
+{
+    'name': 'Attendance and Over Time (OT) Summary',
+    'author': 'Odoo Bangladesh',
+    'website': 'www.odoo.com.bd',
+    'category': 'Attendances',
+    'version': "18.0.1.0.7",
+    'license': 'LGPL-3',
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_config_parameter_data.xml',
+        'wizards/attendance_summary_wizard_views.xml',
+        'wizards/attendance_recalculate_wizard_views.xml',
+        'views/attendance_summary_view.xml',
+        'views/attendance_recalc_line_search.xml',
+        'views/attendance_recalc_line_tree.xml',
+        'views/inherit_hr_holidays_public_view.xml',
+        'views/inherit_hr_contract_view_form.xml',
+        'views/attendance_line_view.xml',
+        # 'report/hr_attendance_summary_report_template.xml',
+        'report/hr_attendance_summary_report_view.xml',
+
+    ],
+
+    'depends': [
+        'hr_attendance',
+        'hr_rostering',
+        'hr_contract',
+        'hr_attendance_utility',
+        # 'hr_late_attendance_grace_time',
+        'hr_holidays',
+        'hr_holidays_public',
+        'hr_holiday_year',
+        'bquick_hr_department_sequence',
+        'hr_attendance_error_correction',
+        'hr_operating_unit',
+        'bquick_hr_attendance',
+        'hr_overtime_requisition',
+        'hr_attendance_settings',
+        'hr_attendance_late_policy',
+        'hr_employee_tour',
+    ],
+
+    'description':
+        """This module will show attendance and over time summary at a glance of employees""",
+    'installable': True,
+    'application': True,
+}

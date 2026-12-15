@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_holidays" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.holidays</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Time Off" string="Time Off" name="hr_holidays" groups="hr.group_hr_manager">
+                    <block title="Approval">
+                        <setting id="approval_hierarchy_setting" string="Multi Level Approval"
+                                 help="Enable hierarchy-based leave approval where multiple managers can validate.">
+                            <field name="approval_hierarchy"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

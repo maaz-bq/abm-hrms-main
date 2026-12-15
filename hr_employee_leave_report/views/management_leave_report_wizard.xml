@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_leave_report_wizard" model="ir.ui.view">
+        <field name="name">management.leave.report.wizard.form</field>
+        <field name="model">management.leave.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Leave Report Wizard">
+                <group>
+                    <field name="leave_year_id"/>
+                </group>
+                <footer>
+                    <button string="Print (XLSX)" type="object" name="action_print_xlsx" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="management_leave_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Employee Leave Report Wizard</field>
+        <field name="res_model">management.leave.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

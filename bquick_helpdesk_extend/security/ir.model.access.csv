@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+helpdesk_mgmt.access_helpdesk_ticket_manager,helpdesk.ticket.manager,helpdesk_mgmt.model_helpdesk_ticket,helpdesk_mgmt.group_helpdesk_manager,1,1,1,0

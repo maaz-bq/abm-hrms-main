@@ -1,0 +1,99 @@
+<odoo>
+    <template id="employee_leave_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h1 class="text-center font-weight-bold">Employee Leave Summary</h1>
+
+                        <table class="mt-5 table table-borderless">
+                            <tr>
+                                <td ><span class="font-weight-bold">Employee:</span> <t t-esc="wizard['leave_summary']['employee_name']"/></td>
+                                <td><span class="font-weight-bold">Department:</span> <t t-esc="wizard['leave_summary']['department_name']"/></td>
+                                <td class="text-right"><span class="font-weight-bold">Date:</span> <t t-esc="wizard['leave_summary']['date_range_start']"/> to <t t-esc="wizard['leave_summary']['date_range_end']"/></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="font-weight-bold">Total Leave Allocation: </span>
+                                    <t t-esc="int(wizard['leave_summary']['total_allocation']) if wizard['leave_summary']['total_allocation'] % 1 == 0 else wizard['leave_summary']['total_allocation']"/>
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold">Total Taken Leave: </span>
+                                    <t t-esc="int(wizard['leave_summary']['total_leave_taken']) if wizard['leave_summary']['total_leave_taken'] % 1 == 0 else wizard['leave_summary']['total_leave_taken']"/>
+                                </td>
+                                <td class="text-right">
+                                    <span class="font-weight-bold">Total Remaining Leave: </span> 
+                                    <t t-esc="int(wizard['leave_summary']['total_remaining']) if wizard['leave_summary']['total_remaining'] % 1 == 0 else wizard['leave_summary']['total_remaining']"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <t t-if="wizard['leave_by_type']">
+                            <h2 class="mt-5 text-center font-weight-bold">Leave Summary</h2>
+                            <table class="mt-5 table table-striped">
+                                <thead>
+                                    <tr class="font-weight-bold">
+                                        <td class="text-left">Leave Type</td>
+                                        <td class="text-right">Allocation</td>
+                                        <td class="text-right">Leave Taken</td>
+                                        <td class="text-right">Leave Remaining</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="wizard['leave_by_type'].items()" t-as="leave_by_type">
+                                        <tr class="text-right">
+                                            <td class="text-left"><t t-esc="leave_by_type[1]['holiday_status_id']"/></td>
+                                            <td><t t-esc="int(leave_by_type[1]['total_allocation']) if leave_by_type[1]['total_allocation'] % 1 == 0 else leave_by_type[1]['total_allocation']"/></td>
+                                            <td><t t-esc="int(leave_by_type[1]['leaves_taken']) if leave_by_type[1]['leaves_taken'] % 1 == 0 else leave_by_type[1]['leaves_taken']"/></td>
+                                            <td><t t-esc="int(leave_by_type[1]['remaining']) if leave_by_type[1]['remaining'] % 1 == 0 else leave_by_type[1]['remaining']"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr class="text-right">
+                                            <td class="text-left"></td>
+                                            <td><t t-esc="int(wizard['leave_summary']['total_allocation']) if wizard['leave_summary']['total_allocation'] % 1 == 0 else wizard['leave_summary']['total_allocation']"/></td>
+                                            <td><t t-esc="int(wizard['leave_summary']['total_leave_taken']) if wizard['leave_summary']['total_leave_taken'] % 1 == 0 else wizard['leave_summary']['total_leave_taken']"/></td>
+                                            <td><t t-esc="int(wizard['leave_summary']['total_remaining']) if wizard['leave_summary']['total_remaining'] % 1 == 0 else wizard['leave_summary']['total_remaining']"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="wizard['leave_details']">
+                            <h2 class="mt-5 text-center font-weight-bold">Leave Details</h2>
+                            <t t-foreach="wizard['leave_details']" t-as="leave_details">
+                                <t t-set="total" t-value="0"/>
+                                <table class="mt-5 table table-striped">
+                                    <thead>
+                                        <tr class="text-center font-weight-bold">
+                                            <td colspan="3"><t t-esc="leave_details['holiday_status_name']"/></td>
+                                        </tr>
+                                        <tr class="font-weight-bold">
+                                            <td>Description</td>
+                                            <td>Duration</td>
+                                            <td class="text-right">Count</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="leave_details['leave_ids']" t-as="leave_id">
+                                            <tr>
+                                                <td><t t-esc="leave_id['name']"/></td>
+                                                <td><t t-esc="leave_id['duration']"/></td>
+                                                <td class="text-right"><t t-esc="int(leave_id['count']) if leave_id['count'] % 1 == 0 else leave_id['count']"/></td>
+                                                <t t-set="total" t-value="total+leave_id['count']"/>
+                                            </tr>
+                                        </t>
+                                        <tr class="text-right">
+                                            <td></td>
+                                            <td></td>
+                                            <td><t t-esc="int(total) if total % 1 == 0 else total"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

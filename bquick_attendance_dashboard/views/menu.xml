@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Delete any old/orphaned menu items that might exist (if any) -->
+        <delete model="ir.ui.menu" id="bquick_attendance_dashboard.attendance_dashboard"/>
+        <delete model="ir.ui.menu" id="bquick_attendance_dashboard.attendance_dashboard2"/>
+        <delete model="ir.ui.menu" id="bquick_attendance_dashboard.daily_attendance_dashboard"/>
+        
+        <!-- Action definitions must come before menu items that reference them -->
+        <record id="action_attendance_dashboard" model="ir.actions.client">
+            <field name="name">Employee Attendance Dashboard</field>
+            <field name="tag">attendance_dashboard</field>
+        </record>
+
+        <record id="action_daily_attendance_dashboard" model="ir.actions.client">
+            <field name="name">Attendance Dashboard</field>
+            <field name="tag">daily_attendance_dashboard</field>
+        </record>
+
+        <!-- Menu structure -->
+        <menuitem
+            id="menu_attendance_dashboard_root"
+            name="Dashboard" sequence="-1"
+            parent="hr_attendance.menu_hr_attendance_root"
+            groups="bquick_attendance_dashboard.group_allow_acess_attendance_dashboard"
+        />
+
+        <menuitem
+            id="menu_daily_attendance_dashboard"
+            name="Attendance Dashboard"
+            parent="menu_attendance_dashboard_root"
+            sequence="0"
+            groups="bquick_attendance_dashboard.group_allow_acess_attendance_dashboard"
+            action="bquick_attendance_dashboard.action_daily_attendance_dashboard"
+        />
+
+        <menuitem
+            id="menu_attendance_dashboard_main"
+            name="Employee Attendance Dashboard"
+            parent="menu_attendance_dashboard_root"
+            sequence="1"
+            groups="bquick_attendance_dashboard.group_allow_acess_attendance_dashboard"
+            action="bquick_attendance_dashboard.action_attendance_dashboard"
+        />
+    </data>
+</odoo>

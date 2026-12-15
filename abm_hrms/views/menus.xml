@@ -1,0 +1,44 @@
+<odoo>
+    <!-- Parent Section: Education Master -->
+    <menuitem id="menu_education_root"
+              name="Education Master"
+              parent="base.menu_custom"
+              sequence="99"/>
+    
+    <menuitem id="menu_hr_employee_edu_root"
+              name="Employee Education"
+              parent="menu_education_root"
+              action="action_hr_employee_education"
+              sequence="50"/>
+
+    <!-- Parent Section: Location Master -->
+    <menuitem id="menu_location_master_root"
+              name="Location Master"
+              parent="base.menu_custom"
+              sequence="99"/>
+
+    <!-- Submenus under Location Master -->
+    <menuitem id="menu_division_root"
+              name="Divisions"
+              parent="menu_location_master_root"
+              action="action_division"
+              sequence="10"/>
+
+    <menuitem id="menu_district_root"
+              name="Districts"
+              parent="menu_location_master_root"
+              action="action_district"
+              sequence="20"/>
+
+    <menuitem id="menu_district_thana_root"
+              name="Upazila / Thanas"
+              parent="menu_location_master_root"
+              action="action_district_thana"
+              sequence="30"/>
+
+    <menuitem id="menu_postcode_root"
+              name="Post Codes"
+              parent="menu_location_master_root"
+              action="action_postcode"
+              sequence="40"/>
+</odoo>

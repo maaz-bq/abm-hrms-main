@@ -1,0 +1,2100 @@
+/* Attendance Summary Block Shadow */
+#dashboard .bquick-attendance-dashboard-attendance-count-boxes {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+}
+
+#dashboard .bquick-attendance-dashboard-attendance-table-container {
+    margin-bottom: 80px; /* extra space below long leave tables */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 0px;
+    background: #ffffff;
+    margin:0px;
+}
+
+#dashboard #checkInDetail {
+    margin-bottom: 40px; /* ensure spacing even inside the card */
+}
+
+/* Leave Summary Table Styling */
+#dashboard #checkInDetail .badge {
+    font-size: 0.9em;
+    padding: 0.5em 0.75em;
+    border-radius: 0.375rem;
+}
+
+#dashboard #checkInDetail .badge-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+#dashboard #checkInDetail .badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+#dashboard #checkInDetail .badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+#dashboard #checkInDetail th.text-center,
+#dashboard #checkInDetail td.text-center {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* Responsive table styling for leave summary */
+#dashboard .table-responsive {
+    border: none;
+    box-shadow: none;
+}
+
+#dashboard #checkInDetail {
+    margin-bottom: 0;
+    min-width: 800px; /* Ensure minimum width for all columns */
+}
+
+#dashboard #checkInDetail th,
+#dashboard #checkInDetail td {
+    white-space: nowrap;
+    min-width: 80px;
+    padding: 8px 12px;
+}
+
+#dashboard #checkInDetail th:first-child,
+#dashboard #checkInDetail td:first-child {
+    min-width: 120px; /* Category column wider */
+    position: sticky;
+    left: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1200px) {
+    #dashboard .col-lg-7 {
+        margin-bottom: 15px;
+    }
+    
+    #dashboard .col-lg-5 {
+        margin-bottom: 15px;
+    }
+    
+    #dashboard .stat-card {
+        margin-bottom: 10px;
+    }
+    
+    #dashboard .grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #dashboard .stat-card {
+        width: 100% !important;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    #dashboard .mx-5 {
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+    }
+    
+    #dashboard .col-lg-5,
+    #dashboard .col-lg-7 {
+        margin-bottom: 20px;
+    }
+    
+    #dashboard .btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    #dashboard .grid {
+        justify-content: center;
+        column-gap: 10px;
+        row-gap: 14px;
+    }
+    
+    #dashboard .grid .stat-card,
+    #dashboard .bquick-attendance-dashboard-download-card {
+        flex: 1 1 calc(50% - 10px) !important;
+        max-width: calc(50% - 10px) !important;
+        min-width: 150px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    #dashboard .grid .stat-card,
+    #dashboard .bquick-attendance-dashboard-download-card {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Specific fix for download button on medium screens */
+@media (max-width: 1200px) and (min-width: 769px) {
+    #dashboard .bquick-attendance-dashboard-download-card {
+        max-width: 200px !important;
+        width: 100% !important;
+    }
+    
+    #dashboard .col-lg-2 {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 220px;
+    }
+}
+
+/* Leave Summary Table Card Shadow */
+#dashboard .bquick-attendance-dashboard-attendance-table-container .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+    border: none !important;
+}
+
+/* Calendar/Attendance Table Card Shadow */
+#dashboard .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+    border: none !important;
+    margin-bottom: 20px;
+}
+
+/* Attendance Dashboard Specific Styles - Scoped to prevent conflicts */
+#dashboard .bquick-attendance-dashboard-css-shadow {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid #94437d;
+    filter: drop-shadow(0 0 8px #710553);
+    object-fit: cover;
+}
+#dashboard .bquick-attendance-dashboard-emp-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #94437d;
+    filter: drop-shadow(0 0 2px #710553);
+    object-fit: cover;
+}
+
+#dashboard .bquick-attendance-dashboard-filters {
+    border-radius: 15px !important;
+    border: none !important;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#dashboard .bquick-attendance-dashboard-box-header {
+    border-radius: 20px;
+    background-color: #663dff;
+    background-image: linear-gradient(319deg, #663dff 0%, #aa00ff 37%, #cc4499 100%);
+}
+
+#dashboard .bquick-attendance-dashboard-box-body {
+    border-radius: 20px !important;
+}
+
+#dashboard .bquick-attendance-dashboard-box {
+    border-radius: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#dashboard .bquick-attendance-dashboard-box:hover {
+    background-color: #2db1bb;
+    background-image: linear-gradient(315deg, #41bcc5 0%, #087179 74%);
+    cursor: pointer;
+}
+
+#dashboard .bquick-attendance-dashboard-bar-chart {
+    width: 50%;
+    height: 50vh;
+    max-width: 650px;
+    max-height: 300px;
+    /* width: calc(50% - 20px); 
+    max-width: 650px;
+    height: calc(50vh - 20px); 
+    max-height: 300px; 
+    margin: 10px; 
+    box-sizing: border-box;  */
+
+
+}
+
+#dashboard .bquick-attendance-dashboard-bar-container {
+    height: 100%;
+    width: 100%;
+}
+
+
+/* @media (max-width: 768px) {
+    .bar-chart {
+        width: 40%;
+        height: 40vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .bar-chart {
+        width: 70%;
+        height: 30vh;
+    }
+} */
+#attendanceCalender{
+    font-size: 14px;
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid #525252;
+    display: table !important;
+    visibility: visible !important;
+    table-layout: auto;
+    min-height: 200px;
+}
+
+#attendanceCalender th {
+    background-color: #f5f5f5;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 8px;
+    border: 1px solid #525252;
+    vertical-align: middle;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#attendanceCalender td {
+    padding: 10px 8px;
+    border: 1px solid #525252;
+    vertical-align: middle;
+}
+
+#attendanceCalender tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#attendanceCalender tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* Status-specific styling */
+#attendanceCalender .status-present {
+    background-color: #e8f5e9 !important;
+    color: green !important;
+}
+
+#attendanceCalender .status-weekend {
+    background-color: #f5f5f5 !important;
+    color: #666 !important;
+}
+
+#attendanceCalender .status-leave {
+    background-color: #fff3e0 !important;
+    color: orange !important;
+}
+
+#attendanceCalender .status-holiday {
+    background-color: #e3f2fd !important;
+    color: blue !important;
+}
+
+#attendanceCalender .status-nis {
+    background-color: #f5f5f5 !important;
+    color: #666 !important;
+}
+
+#attendanceCalender .status-absent {
+    background-color: #ffebee !important;
+    color: red !important;
+}
+
+/* Grid layout for summary cards */
+#dashboard .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 14px;
+}
+
+/* General stat card styling - scoped to dashboard */
+#dashboard .stat-card {
+    background: transparent;
+    border: none;
+    flex: 1 1 180px;
+    max-width: 200px;
+    min-width: 160px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Weekend tab styling - match other cards with shadow */
+#dashboard .stat-card#weekend {
+    background: transparent;
+}
+
+#dashboard .bquick-attendance-dashboard-stat1-contents1 {
+    background: #ffffff;
+    border: 1px solid rgba(9, 99, 112, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(6, 77, 88, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0 0 18px;
+    overflow: hidden;
+}
+
+#dashboard .bquick-attendance-dashboard-stat1-contents1 > div:first-child {
+    width: 100%;
+    text-align: center;
+}
+
+#dashboard .bquick-attendance-dashboard-stat1-contents1 h2 {
+    width: 100%;
+    background: linear-gradient(135deg, #0a7a88 0%, #055b67 100%);
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 14px;
+    margin: 0;
+}
+
+#dashboard .bquick-attendance-dashboard-stat-count {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #06424a;
+    margin: 16px 0 6px;
+    line-height: 1;
+}
+
+#dashboard .bquick-attendance-dashboard-adicons,
+#dashboard .bquick-attendance-dashboard-adicons img {
+    display: none !important;
+}
+
+#dashboard .bquick-attendance-dashboard-download-card .bquick-attendance-dashboard-stat1-contents1 {
+    padding: 18px;
+}
+
+#dashboard .bquick-attendance-dashboard-download-card button {
+    border: none;
+    background: linear-gradient(135deg, #32D74B 0%, #05603a 100%);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+}
+
+#dashboard .bquick-attendance-dashboard-download-card button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(50, 215, 75, 0.25);
+}
+
+/* Ensure consistent cell alignment */
+#attendanceCalender td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* All table data should be centered */
+#attendanceCalender td {
+    text-align: center !important;
+}
+
+/* Ensure proper vertical centering */
+#attendanceCalender td,
+#attendanceCalender th {
+    vertical-align: middle !important;
+}
+
+/* Ensure table container is always visible */
+#dashboard .card {
+    display: block !important;
+    visibility: visible !important;
+    margin-bottom: 20px;
+    overflow: visible !important;
+}
+
+/* Ensure table is always visible */
+#attendanceCalender thead {
+    display: table-header-group !important;
+    visibility: visible !important;
+}
+
+#attendanceCalender tbody {
+    display: table-row-group !important;
+    visibility: visible !important;
+    min-height: 100px;
+}
+
+/* Ensure all table rows are visible */
+#attendanceCalender tr {
+    display: table-row !important;
+    visibility: visible !important;
+}
+
+#attendanceCalender tr td {
+    display: table-cell !important;
+    visibility: visible !important;
+}
+
+#dashboard .bquick-attendance-dashboard-table-card{
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    margin-bottom: 30px;
+    /* overflow-x:scroll; */
+}
+
+#dashboard .bquick-attendance-dashboard-table-header{
+    text-align: center;
+    background-color:#f8e8fd;
+    font-size: large;
+    font-weight: 500;
+    padding : 8px 0px;
+}
+
+#dashboard .table{
+    margin-bottom: 0px;
+}
+
+ /* tooltip  */
+.bquick-attendance-dashboard-tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+  }
+  
+  /* Tooltip text */
+  .bquick-attendance-dashboard-tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+   
+    /* Position the tooltip text - see examples below! */
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .bquick-attendance-dashboard-tooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+  /* .stat-card .stat-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} */
+.bquick-attendance-dashboard-stat1-contents1 {
+    /* box-shadow: 0 2px 10px rgb(238, 233, 255);
+    border-radius: 12px;                       
+    background: linear-gradient(to right, #FFF, #dec9fa); */
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* .cards3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d4b5df;
+    margin: 0px;
+}
+
+.adicons img {
+    width: 45px;
+    height: 45px;
+}
+.adicons {
+    width: 70px;
+    height: 70px;
+    background: #aaa7ba;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;   
+    justify-content: center; 
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+} */
+
+/* .stat-card {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    padding: 16px;
+    width: fit-content;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  } */
+  
+  #dashboard .stat-card .bquick-attendance-dashboard-stat-content {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    display: flex;
+    width: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
+    align-items: center;
+    /* width:60px; */
+}
+  .bquick-attendance-dashboard-stat1-contents1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center !important;
+    gap: 6px;
+    width: 100%;
+}
+  
+  .bquick-attendance-dashboard-stat-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  
+  .bquick-attendance-dashboard-stat-count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8a6fc2;
+    margin: 0px;
+  }
+  
+  .bquick-attendance-dashboard-adicons {
+    display: none !important;
+  }
+  
+  .bquick-attendance-dashboard-adicons img {
+    display: none !important;
+  }
+/* Employee Navigation Styles */
+.bquick-attendance-dashboard-employee-navigation {
+    background: rgba(44, 44, 44, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary {
+    background: linear-gradient(135deg, #32D74B 0%, #05603a 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    color: #fcfcfc;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(50, 215, 75, 0.3);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #05603a 0%, #32D74B 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(50, 215, 75, 0.4);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary:disabled {
+    background: rgba(44, 44, 44, 0.5);
+    color: rgba(252, 252, 252, 0.5);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.bquick-attendance-dashboard-employee-navigation .current-employee-info {
+    color: #fcfcfc;
+    background: rgba(50, 215, 75, 0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(50, 215, 75, 0.3);
+}
+
+/* Add bottom padding to main dashboard container */
+#dashboard {
+    padding-bottom: 50px;
+}
+
+/* Button styling for submit and clear buttons */
+.bquick-attendance-dashboard-submit-attendance-data, .bquick-attendance-dashboard-clear-attendance-data {
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    border: 1px solid transparent !important;
+}
+
+.submit-attendance-data:hover {
+    opacity: 0.9 !important;
+}
+
+.clear-attendance-data:hover {
+    opacity: 0.9 !important;
+}
+
+/* General scroll fixes for all browsers */
+div[style*="overflow-y: scroll"] {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-behavior: smooth !important;
+}
+
+/* Ensure table is not clipped by parent containers */
+.bquick-attendance-dashboard-attendance-table-container {
+    overflow: visible !important;
+    min-height: 200px;
+}
+
+/* Table scroll fixes */
+#attendanceCalender {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* Ensure table container allows scrolling */
+#dashboard .card {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* Main container scroll fixes for all browsers */
+div[style*="height:1000px"] {
+    position: relative !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+/* Chrome and Brave browser scroll fixes */
+@supports (-webkit-appearance: none) {
+    div[style*="height:1000px"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    /* Ensure proper scrolling in Chrome/Brave */
+    #dashboard {
+        overflow: visible !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+    
+    /* Fix table container scrolling */
+    #dashboard .card {
+        overflow: visible !important;
+        height: auto !important;
+    }
+    
+    /* Ensure table doesn't break scrolling */
+    #attendanceCalender {
+        overflow: visible !important;
+        height: auto !important;
+    }
+}
+
+/* Firefox-specific fixes for table visibility */
+@-moz-document url-prefix() {
+    #attendanceCalender {
+        table-layout: fixed;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    
+    #attendanceCalender tbody {
+        display: table-row-group !important;
+        visibility: visible !important;
+    }
+    
+    #attendanceCalender tr:last-child {
+        display: table-row !important;
+        visibility: visible !important;
+    }
+    
+    #attendanceCalender tr:last-child td {
+        display: table-cell !important;
+        visibility: visible !important;
+    }
+    
+    /* Ensure the table container doesn't clip content in Firefox */
+    #dashboard .card {
+        overflow: visible !important;
+        min-height: auto !important;
+    }
+    
+    /* Fix for the main container in Firefox */
+    div[style*="overflow-y: scroll"] {
+        overflow-y: auto !important;
+        height: auto !important;
+        max-height: 100vh !important;
+    }
+}
+
+/* Searchable Select Component Styles */
+.bquick-attendance-dashboard-searchable-select-container {
+    position: relative;
+    width: 100%;
+}
+
+.bquick-attendance-dashboard-searchable-select {
+    position: relative;
+    width: 100%;
+}
+
+.bquick-attendance-dashboard-searchable-select-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fcfcfc;
+    border: 2px solid #2C2C2C;
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 38px; /* Ensure consistent height */
+}
+
+.bquick-attendance-dashboard-searchable-select-input:hover {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-searchable-select-input.bquick-attendance-dashboard-focused {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-searchable-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #2C2C2C;
+    padding: 0;
+    margin: 0;
+    text-align: left !important;
+    direction: ltr;
+}
+
+.bquick-attendance-dashboard-searchable-input::placeholder {
+    color: #666;
+    font-style: italic;
+}
+
+.bquick-attendance-dashboard-searchable-select-arrow {
+    margin-left: 8px;
+    color: #666;
+    transition: transform 0.3s ease;
+}
+
+.bquick-attendance-dashboard-searchable-select.bquick-attendance-dashboard-open .bquick-attendance-dashboard-searchable-select-arrow {
+    transform: rotate(180deg);
+}
+
+.bquick-attendance-dashboard-searchable-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fcfcfc;
+    border: 2px solid #2C2C2C;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.bquick-attendance-dashboard-searchable-select-options {
+    padding: 4px 0;
+}
+
+.bquick-attendance-dashboard-searchable-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.bquick-attendance-dashboard-searchable-option:last-child {
+    border-bottom: none;
+}
+
+.bquick-attendance-dashboard-searchable-option:hover {
+    background-color: rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-searchable-option.bquick-attendance-dashboard-selected {
+    background-color: #32D74B;
+    color: #fcfcfc;
+}
+
+.bquick-attendance-dashboard-searchable-option.bquick-attendance-dashboard-highlighted {
+    background-color: rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-option-text {
+    font-size: 14px;
+    line-height: 1.4;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ensure period select has same height as searchable select */
+.bquick-attendance-dashboard-period-option {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 2px solid #2C2C2C;
+    border-radius: 8px;
+    background: #fcfcfc;
+    font-size: 14px;
+    color: #2C2C2C;
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-period-option:hover {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-period-option:focus {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.2);
+    outline: none;
+}
+
+/* Dark theme adjustments for glassmorphism effect */
+.bquick-attendance-dashboard-searchable-select-input {
+    background: rgba(252, 252, 252, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.bquick-attendance-dashboard-searchable-select-dropdown {
+    background: rgba(252, 252, 252, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .bquick-attendance-dashboard-searchable-select-dropdown {
+        max-height: 150px;
+    }
+    
+    .bquick-attendance-dashboard-searchable-option {
+        padding: 8px 10px;
+    }
+    
+    .bquick-attendance-dashboard-option-text {
+        font-size: 13px;
+    }
+    
+    .bquick-attendance-dashboard-searchable-select-input,
+    .bquick-attendance-dashboard-period-option {
+        min-height: 36px;
+        padding: 6px 10px;
+    }
+}
+
+/* Download button styling - scoped to dashboard */
+#dashboard .btn-success {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+    min-height: 48px;
+    color: white;
+}
+
+#dashboard .btn-success:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(23, 162, 184, 0.4);
+    color: white;
+}
+
+/* Button container styling for horizontal layout - scoped to dashboard */
+#dashboard .d-flex.flex-column {
+    gap: 8px;
+}
+
+#dashboard .d-flex.flex-column .btn {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#dashboard .d-flex.flex-column .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Horizontal button layout */
+#dashboard .d-flex:not(.flex-column) {
+    gap: 8px;
+}
+
+#dashboard .d-flex:not(.flex-column) .btn {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Icon spacing in buttons - scoped to dashboard */
+#dashboard .btn i {
+    margin-right: 6px;
+}
+
+/* Force left alignment for searchable input - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-searchable-select-container .bquick-attendance-dashboard-searchable-input,
+#dashboard .bquick-attendance-dashboard-searchable-select-input .bquick-attendance-dashboard-searchable-input {
+    text-align: left !important;
+    direction: ltr !important;
+    justify-content: flex-start !important;
+}
+
+#dashboard .bquick-attendance-dashboard-searchable-select-input {
+    justify-content: flex-start !important;
+}
+
+/* Enhanced button styling for filter section - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-submit-attendance-data,
+#dashboard .bquick-attendance-dashboard-download-employee-data,
+#dashboard .bquick-attendance-dashboard-clear-attendance-data {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+#dashboard .bquick-attendance-dashboard-submit-attendance-data {
+    background: linear-gradient(135deg, #32D74B, #28a745);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(50, 215, 75, 0.3);
+}
+
+#dashboard .bquick-attendance-dashboard-submit-attendance-data:hover {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(50, 215, 75, 0.4);
+}
+
+#dashboard .bquick-attendance-dashboard-download-employee-data {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+#dashboard .bquick-attendance-dashboard-download-employee-data:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+}
+
+#dashboard .bquick-attendance-dashboard-clear-attendance-data {
+    background: rgba(252, 252, 252, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(44, 44, 44, 0.2);
+    color: #2C2C2C;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#dashboard .bquick-attendance-dashboard-clear-attendance-data:hover {
+    background: rgba(252, 252, 252, 1);
+    border-color: rgba(44, 44, 44, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Download card styling to match stats cards - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-download-card {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card:hover {
+    background-color: #f0e8ff;
+    border-color: #c4a8e8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+#dashboard .bquick-attendance-dashboard-download-card .bquick-attendance-dashboard-stat1-contents1 {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    height: auto;
+    min-height: 80px;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6c5ce7;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button:hover {
+    color: #5a4fcf;
+    text-decoration: none;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button i {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+@media (max-width: 1500px) {
+    #dashboard .grid {
+        justify-content: space-between;
+    }
+    #dashboard .grid .stat-card {
+        flex: 1 1 160px !important;
+        max-width: 190px !important;
+    }
+}
+
+@media (max-width: 1400px) {
+    #dashboard .grid {
+        justify-content: space-between;
+    }
+    #dashboard .grid .stat-card {
+        flex: 1 1 150px !important;
+        max-width: 180px !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    #dashboard .grid {
+        column-gap: 10px;
+        row-gap: 12px;
+    }
+    #dashboard .grid .stat-card {
+        flex: 1 1 180px !important;
+        max-width: 200px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #dashboard .mx-5 {
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+    }
+    
+    #dashboard .col-lg-5,
+    #dashboard .col-lg-7 {
+        margin-bottom: 20px;
+    }
+    
+    #dashboard .btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    #dashboard .grid {
+        justify-content: center;
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+    
+    #dashboard .bquick-attendance-dashboard-download-card {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    #dashboard .grid .stat-card {
+        flex: 1 1 calc(50% - 8px) !important;
+        max-width: calc(50% - 8px) !important;
+        min-width: 150px;
+        margin-bottom: 10px;
+    }
+    
+    #dashboard .bquick-attendance-dashboard-adicons {
+        display: none;
+    }
+    #dashboard .stat-card h2 {
+        font-size: 0.95rem;
+    }
+    #dashboard .bquick-attendance-dashboard-stat-count {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #dashboard .grid .stat-card,
+    #dashboard .bquick-attendance-dashboard-download-card {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Specific fix for download button on medium screens */
+@media (max-width: 1200px) and (min-width: 769px) {
+    #dashboard .bquick-attendance-dashboard-download-card {
+        max-width: 200px !important;
+        width: 100% !important;
+    }
+    
+    #dashboard .col-lg-2 {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 220px;
+    }
+}
+
+/* Leave Summary Table Card Shadow */
+#dashboard .bquick-attendance-dashboard-attendance-table-container .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+    border: none !important;
+}
+
+/* Calendar/Attendance Table Card Shadow */
+#dashboard .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+    border: none !important;
+    margin-bottom: 20px;
+}
+
+/* Attendance Dashboard Specific Styles - Scoped to prevent conflicts */
+#dashboard .bquick-attendance-dashboard-css-shadow {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid #94437d;
+    filter: drop-shadow(0 0 8px #710553);
+    object-fit: cover;
+}
+#dashboard .bquick-attendance-dashboard-emp-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #94437d;
+    filter: drop-shadow(0 0 2px #710553);
+    object-fit: cover;
+}
+
+#dashboard .bquick-attendance-dashboard-filters {
+    border-radius: 15px !important;
+    border: none !important;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#dashboard .bquick-attendance-dashboard-box-header {
+    border-radius: 20px;
+    background-color: #663dff;
+    background-image: linear-gradient(319deg, #663dff 0%, #aa00ff 37%, #cc4499 100%);
+}
+
+#dashboard .bquick-attendance-dashboard-box-body {
+    border-radius: 20px !important;
+}
+#dashboard .bquick-attendance-dashboard-box {
+    border-radius: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#dashboard .bquick-attendance-dashboard-box:hover {
+    background-color: #2db1bb;
+    background-image: linear-gradient(315deg, #41bcc5 0%, #087179 74%);
+    cursor: pointer;
+}
+
+#dashboard .bquick-attendance-dashboard-bar-chart {
+    width: 50%;
+    height: 50vh;
+    max-width: 650px;
+    max-height: 300px;
+    /* width: calc(50% - 20px); 
+    max-width: 650px;
+    height: calc(50vh - 20px); 
+    max-height: 300px; 
+    margin: 10px; 
+    box-sizing: border-box;  */
+
+
+}
+
+#dashboard .bquick-attendance-dashboard-bar-container {
+    height: 100%;
+    width: 100%;
+}
+
+
+/* @media (max-width: 768px) {
+    .bar-chart {
+        width: 40%;
+        height: 40vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .bar-chart {
+        width: 70%;
+        height: 30vh;
+    }
+} */
+#attendanceCalender{
+    font-size: 14px;
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid #525252;
+    display: table !important;
+    visibility: visible !important;
+    table-layout: auto;
+    min-height: 200px;
+}
+
+#attendanceCalender th {
+    background-color: #f5f5f5;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 8px;
+    border: 1px solid #525252;
+    vertical-align: middle;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#attendanceCalender td {
+    padding: 10px 8px;
+    border: 1px solid #525252;
+    vertical-align: middle;
+}
+
+#attendanceCalender tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#attendanceCalender tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* Status-specific styling */
+#attendanceCalender .status-present {
+    background-color: #e8f5e9 !important;
+    color: green !important;
+}
+
+#attendanceCalender .status-weekend {
+    background-color: #f5f5f5 !important;
+    color: #666 !important;
+}
+
+#attendanceCalender .status-leave {
+    background-color: #fff3e0 !important;
+    color: orange !important;
+}
+
+#attendanceCalender .status-holiday {
+    background-color: #e3f2fd !important;
+    color: blue !important;
+}
+
+#attendanceCalender .status-absent {
+    background-color: #ffebee !important;
+    color: red !important;
+}
+
+/* Grid layout for summary cards */
+#dashboard .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 14px;
+}
+
+/* General stat card styling - scoped to dashboard */
+#dashboard .stat-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: default;
+    flex: 1 1 180px;
+    max-width: 200px;
+    min-width: 160px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Weekend tab styling - match other cards with shadow */
+#dashboard .stat-card#weekend {
+    background: #f8f9fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: default;
+}
+
+/* Ensure consistent cell alignment */
+#attendanceCalender td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* All table data should be centered */
+#attendanceCalender td {
+    text-align: center !important;
+}
+
+/* Ensure proper vertical centering */
+#attendanceCalender td,
+#attendanceCalender th {
+    vertical-align: middle !important;
+}
+
+/* Ensure table container is always visible */
+#dashboard .card {
+    display: block !important;
+    visibility: visible !important;
+    margin-bottom: 20px;
+    overflow: visible !important;
+}
+
+/* Ensure table is always visible */
+#attendanceCalender thead {
+    display: table-header-group !important;
+    visibility: visible !important;
+}
+
+#attendanceCalender tbody {
+    display: table-row-group !important;
+    visibility: visible !important;
+    min-height: 100px;
+}
+
+/* Ensure all table rows are visible */
+#attendanceCalender tr {
+    display: table-row !important;
+    visibility: visible !important;
+}
+
+#attendanceCalender tr td {
+    display: table-cell !important;
+    visibility: visible !important;
+}
+
+#dashboard .bquick-attendance-dashboard-table-card{
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    margin-bottom: 30px;
+    /* overflow-x:scroll; */
+}
+
+#dashboard .bquick-attendance-dashboard-table-header{
+    text-align: center;
+    background-color:#f8e8fd;
+    font-size: large;
+    font-weight: 500;
+    padding : 8px 0px;
+}
+
+#dashboard .table{
+    margin-bottom: 0px;
+}
+
+ /* tooltip  */
+.bquick-attendance-dashboard-tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+  }
+  
+  /* Tooltip text */
+  .bquick-attendance-dashboard-tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+   
+    /* Position the tooltip text - see examples below! */
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .bquick-attendance-dashboard-tooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+  /* .stat-card .stat-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} */
+.bquick-attendance-dashboard-stat1-contents1 {
+    /* box-shadow: 0 2px 10px rgb(238, 233, 255);
+    border-radius: 12px;                       
+    background: linear-gradient(to right, #FFF, #dec9fa); */
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* .cards3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d4b5df;
+    margin: 0px;
+}
+
+.adicons img {
+    width: 45px;
+    height: 45px;
+}
+.adicons {
+    width: 70px;
+    height: 70px;
+    background: #aaa7ba;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;   
+    justify-content: center; 
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+} */
+
+/* .stat-card {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    padding: 16px;
+    width: fit-content;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  } */
+  
+  #dashboard .stat-card .bquick-attendance-dashboard-stat-content {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    display: flex;
+    width: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
+    align-items: center;
+    /* width:60px; */
+}
+  .bquick-attendance-dashboard-stat1-contents1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* gap: 20px; */
+  }
+  
+  .bquick-attendance-dashboard-stat-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+  }
+  
+  .bquick-attendance-dashboard-stat-count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8a6fc2;
+    margin: 0px;
+  }
+  
+  .bquick-attendance-dashboard-adicons {
+    display: none !important;
+  }
+  
+  .bquick-attendance-dashboard-adicons img {
+    display: none !important;
+  }
+/* Employee Navigation Styles */
+.bquick-attendance-dashboard-employee-navigation {
+    background: rgba(44, 44, 44, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary {
+    background: linear-gradient(135deg, #32D74B 0%, #05603a 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    color: #fcfcfc;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(50, 215, 75, 0.3);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #05603a 0%, #32D74B 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(50, 215, 75, 0.4);
+}
+
+.bquick-attendance-dashboard-employee-navigation .btn-primary:disabled {
+    background: rgba(44, 44, 44, 0.5);
+    color: rgba(252, 252, 252, 0.5);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.bquick-attendance-dashboard-employee-navigation .current-employee-info {
+    color: #fcfcfc;
+    background: rgba(50, 215, 75, 0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(50, 215, 75, 0.3);
+}
+
+/* Add bottom padding to main dashboard container */
+#dashboard {
+    padding-bottom: 50px;
+}
+
+/* Button styling for submit and clear buttons */
+.bquick-attendance-dashboard-submit-attendance-data, .bquick-attendance-dashboard-clear-attendance-data {
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    border: 1px solid transparent !important;
+}
+
+.submit-attendance-data:hover {
+    opacity: 0.9 !important;
+}
+
+.clear-attendance-data:hover {
+    opacity: 0.9 !important;
+}
+
+/* General scroll fixes for all browsers */
+div[style*="overflow-y: scroll"] {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-behavior: smooth !important;
+}
+
+/* Ensure table is not clipped by parent containers */
+.bquick-attendance-dashboard-attendance-table-container {
+    overflow: visible !important;
+    min-height: 200px;
+}
+
+/* Table scroll fixes */
+#attendanceCalender {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* Ensure table container allows scrolling */
+#dashboard .card {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* Main container scroll fixes for all browsers */
+div[style*="height:1000px"] {
+    position: relative !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+/* Chrome and Brave browser scroll fixes */
+@supports (-webkit-appearance: none) {
+    div[style*="height:1000px"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    /* Ensure proper scrolling in Chrome/Brave */
+    #dashboard {
+        overflow: visible !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+    
+    /* Fix table container scrolling */
+    #dashboard .card {
+        overflow: visible !important;
+        height: auto !important;
+    }
+    
+    /* Ensure table doesn't break scrolling */
+    #attendanceCalender {
+        overflow: visible !important;
+        height: auto !important;
+    }
+}
+
+/* Firefox-specific fixes for table visibility */
+@-moz-document url-prefix() {
+    #attendanceCalender {
+        table-layout: fixed;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    
+    #attendanceCalender tbody {
+        display: table-row-group !important;
+        visibility: visible !important;
+    }
+    
+    #attendanceCalender tr:last-child {
+        display: table-row !important;
+        visibility: visible !important;
+    }
+    
+    #attendanceCalender tr:last-child td {
+        display: table-cell !important;
+        visibility: visible !important;
+    }
+    
+    /* Ensure the table container doesn't clip content in Firefox */
+    #dashboard .card {
+        overflow: visible !important;
+        min-height: auto !important;
+    }
+    
+    /* Fix for the main container in Firefox */
+    div[style*="overflow-y: scroll"] {
+        overflow-y: auto !important;
+        height: auto !important;
+        max-height: 100vh !important;
+    }
+}
+
+/* Searchable Select Component Styles */
+.bquick-attendance-dashboard-searchable-select-container {
+    position: relative;
+    width: 100%;
+}
+
+.bquick-attendance-dashboard-searchable-select {
+    position: relative;
+    width: 100%;
+}
+
+.bquick-attendance-dashboard-searchable-select-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fcfcfc;
+    border: 2px solid #2C2C2C;
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 38px; /* Ensure consistent height */
+}
+
+.bquick-attendance-dashboard-searchable-select-input:hover {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-searchable-select-input.bquick-attendance-dashboard-focused {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-searchable-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #2C2C2C;
+    padding: 0;
+    margin: 0;
+    text-align: left !important;
+    direction: ltr;
+}
+
+.bquick-attendance-dashboard-searchable-input::placeholder {
+    color: #666;
+    font-style: italic;
+}
+
+.bquick-attendance-dashboard-searchable-select-arrow {
+    margin-left: 8px;
+    color: #666;
+    transition: transform 0.3s ease;
+}
+
+.bquick-attendance-dashboard-searchable-select.bquick-attendance-dashboard-open .bquick-attendance-dashboard-searchable-select-arrow {
+    transform: rotate(180deg);
+}
+
+.bquick-attendance-dashboard-searchable-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fcfcfc;
+    border: 2px solid #2C2C2C;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.bquick-attendance-dashboard-searchable-select-options {
+    padding: 4px 0;
+}
+
+.bquick-attendance-dashboard-searchable-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.bquick-attendance-dashboard-searchable-option:last-child {
+    border-bottom: none;
+}
+
+.bquick-attendance-dashboard-searchable-option:hover {
+    background-color: rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-searchable-option.bquick-attendance-dashboard-selected {
+    background-color: #32D74B;
+    color: #fcfcfc;
+}
+
+.bquick-attendance-dashboard-searchable-option.bquick-attendance-dashboard-highlighted {
+    background-color: rgba(50, 215, 75, 0.2);
+}
+
+.bquick-attendance-dashboard-option-text {
+    font-size: 14px;
+    line-height: 1.4;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ensure period select has same height as searchable select */
+.bquick-attendance-dashboard-period-option {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 2px solid #2C2C2C;
+    border-radius: 8px;
+    background: #fcfcfc;
+    font-size: 14px;
+    color: #2C2C2C;
+    transition: all 0.3s ease;
+}
+
+.bquick-attendance-dashboard-period-option:hover {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.1);
+}
+
+.bquick-attendance-dashboard-period-option:focus {
+    border-color: #32D74B;
+    box-shadow: 0 0 0 3px rgba(50, 215, 75, 0.2);
+    outline: none;
+}
+
+/* Dark theme adjustments for glassmorphism effect */
+.bquick-attendance-dashboard-searchable-select-input {
+    background: rgba(252, 252, 252, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.bquick-attendance-dashboard-searchable-select-dropdown {
+    background: rgba(252, 252, 252, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .bquick-attendance-dashboard-searchable-select-dropdown {
+        max-height: 150px;
+    }
+    
+    .bquick-attendance-dashboard-searchable-option {
+        padding: 8px 10px;
+    }
+    
+    .bquick-attendance-dashboard-option-text {
+        font-size: 13px;
+    }
+    
+    .bquick-attendance-dashboard-searchable-select-input,
+    .bquick-attendance-dashboard-period-option {
+        min-height: 36px;
+        padding: 6px 10px;
+    }
+}
+
+/* Download button styling - scoped to dashboard */
+#dashboard .btn-success {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+    min-height: 48px;
+    color: white;
+}
+
+#dashboard .btn-success:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(23, 162, 184, 0.4);
+    color: white;
+}
+
+/* Button container styling for horizontal layout - scoped to dashboard */
+#dashboard .d-flex.flex-column {
+    gap: 8px;
+}
+
+#dashboard .d-flex.flex-column .btn {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#dashboard .d-flex.flex-column .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Horizontal button layout */
+#dashboard .d-flex:not(.flex-column) {
+    gap: 8px;
+}
+
+#dashboard .d-flex:not(.flex-column) .btn {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Icon spacing in buttons - scoped to dashboard */
+#dashboard .btn i {
+    margin-right: 6px;
+}
+
+/* Force left alignment for searchable input - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-searchable-select-container .bquick-attendance-dashboard-searchable-input,
+#dashboard .bquick-attendance-dashboard-searchable-select-input .bquick-attendance-dashboard-searchable-input {
+    text-align: left !important;
+    direction: ltr !important;
+    justify-content: flex-start !important;
+}
+
+#dashboard .bquick-attendance-dashboard-searchable-select-input {
+    justify-content: flex-start !important;
+}
+
+/* Enhanced button styling for filter section - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-submit-attendance-data,
+#dashboard .bquick-attendance-dashboard-download-employee-data,
+#dashboard .bquick-attendance-dashboard-clear-attendance-data {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+#dashboard .bquick-attendance-dashboard-submit-attendance-data {
+    background: linear-gradient(135deg, #32D74B, #28a745);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(50, 215, 75, 0.3);
+}
+
+#dashboard .bquick-attendance-dashboard-submit-attendance-data:hover {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(50, 215, 75, 0.4);
+}
+
+#dashboard .bquick-attendance-dashboard-download-employee-data {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+#dashboard .bquick-attendance-dashboard-download-employee-data:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+}
+
+#dashboard .bquick-attendance-dashboard-clear-attendance-data {
+    background: rgba(252, 252, 252, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(44, 44, 44, 0.2);
+    color: #2C2C2C;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#dashboard .bquick-attendance-dashboard-clear-attendance-data:hover {
+    background: rgba(252, 252, 252, 1);
+    border-color: rgba(44, 44, 44, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Download card styling to match stats cards - scoped to dashboard */
+#dashboard .bquick-attendance-dashboard-download-card {
+    background-color: #f8f3ff;
+    border: 1px solid #dcd2f8;
+    border-radius: 12px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card:hover {
+    background-color: #f0e8ff;
+    border-color: #c4a8e8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+#dashboard .bquick-attendance-dashboard-download-card .bquick-attendance-dashboard-stat1-contents1 {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    height: auto;
+    min-height: 80px;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6c5ce7;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button:hover {
+    color: #5a4fcf;
+    text-decoration: none;
+}
+
+    #dashboard .bquick-attendance-dashboard-download-card button i {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+#dashboard .stat-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+}
+
+#dashboard .bquick-attendance-dashboard-stat-count {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+}
+
+
+

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="hr_attendance_summary_view" model="ir.ui.view">
+        <field name="name">HR Attendance Summary</field>
+        <field name="model">attendance.summary.wizard.a</field>
+        <field name="arch" type="xml">
+            <form string="HR Attendance Summary">
+                <group>
+                    <label for="employee_ids" colspan="4" nolabel="1"
+                           string="This form will process for all selected employee(s)"/>
+                    <field name="operating_unit_id" invisible="1"/>
+                </group>
+                <separator string="Employees"/>
+                <field name="employee_ids" nolabel="1">
+                    <list string="List" editable="bottom">
+                        <field name="name"/>
+                        <field name="work_phone"/>
+                    </list>
+                </field>
+                <footer>
+                    <div style="display: flex; justify-content: flex-end; width: 100%;">
+                        <button special="cancel" string="Cancel"/>
+                        <button icon="fa-cogs" string="Process" name="process_employee_line" type="object" class="ms-2 oe_highlight"/>
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="attendance_summary_wizard_action_view" model="ir.actions.act_window">
+        <field name="name">HR Attendance Summary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">attendance.summary.wizard.a</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_firebase" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.bquick.firebase</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Firebase"
+                    string="Firebase"
+                    name="bquick_firebase"
+                    logo="/bquick_firebase/static/description/icon.svg"
+                    groups="bquick_firebase.group_bquick_firebase_manager"
+                >
+                    <block title="Cloud Messaging (FCM)" name="bquick_firebase_fcm">
+                        <setting
+                            string="Enable Firebase"
+                            help="Master switch for FCM push from any module that uses Bquick Firebase."
+                        >
+                            <field name="bquick_firebase_enabled" />
+                        </setting>
+                        <setting
+                            string="Firebase project"
+                            invisible="not bquick_firebase_enabled"
+                        >
+                            <field
+                                name="bquick_firebase_project_id"
+                                placeholder="my-firebase-project-id"
+                            />
+                        </setting>
+                        <setting
+                            string="Verbose trace logs (temporary)"
+                            help="Writes step-by-step [trace] lines to the Odoo log for FCM and helpdesk push. Turn off after debugging."
+                        >
+                            <field name="bquick_firebase_debug_trace" />
+                        </setting>
+                        <setting
+                            string="Service account credentials"
+                            invisible="not bquick_firebase_enabled"
+                        >
+                            <div class="content-group">
+                                <field name="bquick_firebase_credential_storage" />
+                                <div
+                                    class="mt16"
+                                    invisible="bquick_firebase_credential_storage != 'file'"
+                                >
+                                    <field
+                                        name="bquick_firebase_service_account_path"
+                                        placeholder="/etc/odoo/firebase-service-account.json"
+                                    />
+                                    <div class="text-muted mt8">
+                                        Recommended: store the JSON file on the server
+                                        with chmod 600, or set env
+                                        BQUICK_FIREBASE_SERVICE_ACCOUNT_PATH. Never
+                                        commit this file to git.
+                                    </div>
+                                </div>
+                                <div
+                                    class="mt16"
+                                    invisible="bquick_firebase_credential_storage != 'encrypted'"
+                                >
+                                    <field
+                                        name="bquick_firebase_credentials_hint"
+                                        readonly="1"
+                                    />
+                                    <field
+                                        name="bquick_firebase_service_account_json_upload"
+                                        placeholder="Paste JSON once — stored encrypted, not shown again"
+                                        widget="text"
+                                        class="w-100"
+                                    />
+                                    <div class="mt8">
+                                        <field
+                                            name="bquick_firebase_clear_encrypted_credentials"
+                                        />
+                                        <label
+                                            for="bquick_firebase_clear_encrypted_credentials"
+                                            string="Clear encrypted credentials"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="mt8 text-muted">
+                                    Status:
+                                    <field
+                                        name="bquick_firebase_credentials_configured"
+                                        readonly="1"
+                                        class="oe_inline"
+                                    />
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

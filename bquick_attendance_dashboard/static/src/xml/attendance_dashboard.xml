@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for the project dashboard -->
+<templates id="bquick_attendance_dashboard.AttendanceDashboard" xml:space="preserve">
+
+    <t t-name="bquick_attendance_dashboard.AttendanceDashboard">
+        <div style="height:100vh; max-height: 100vh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;">
+            <!-- <div class="mx-5">
+                <div class="row gx-0 mt-3">
+                    <div class="col-12 d-flex justify-content-end ">
+                        <button id="downloadBtn" class="btn btn-primary p-2 downloadReport">
+                            <i class="fa fa-file-pdf-o p-1" aria-hidden="true"> </i> Print
+                        </button>
+                    </div>
+                </div>
+            </div> -->
+            <div class="mx-5" id="dashboard">
+                <div class="row mb-5 mx-0 filter-header"> </div>
+                <div class="bquick-attendance-dashboard-attendance-count-boxes"></div>
+                <t t-call="bquick_attendance_dashboard.calender"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="bquick_attendance_dashboard.filters">
+        <div class="card mt-4 mb-3 bquick-attendance-dashboard-filters">
+            <div class="row p-2 m-2 gx-0 gy-2">
+                <div class="col-lg-5 pl-1 my-auto">
+                    <div id="employee-info" style="display: none;">
+                        <h1 id="employee-name" class="mb-2"></h1>
+                        <h4 id="employee-position" class="text-muted"></h4>
+                    </div>
+                    <div id="welcome-message">
+                        <h1>Welcome to your Attendance Dashboard</h1>
+                        <h4>Please select an employee to view their attendance information.</h4>
+                    </div>
+                </div>
+                <div class="col-lg-7">  
+                    <div class="row gy-2">
+                        <div class="col-12 col-md-6 col-lg-6 m-0">
+                            <label for="employee-option" class="form-label fw-bolder">Employee:</label>
+                            <div class="bquick-attendance-dashboard-searchable-select-container">
+                                <div class="bquick-attendance-dashboard-searchable-select" id="employee-searchable-select">
+                                    <div class="bquick-attendance-dashboard-searchable-select-input">
+                                        <input type="text" class="bquick-attendance-dashboard-searchable-input form-control"
+                                               placeholder="Search employees..." autocomplete="off"/>
+                                        <div class="bquick-attendance-dashboard-searchable-select-arrow">
+                                            <i class="fa fa-chevron-down"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bquick-attendance-dashboard-searchable-select-dropdown" style="display: none;">
+                                        <div class="bquick-attendance-dashboard-searchable-select-options">
+                                            <div class="bquick-attendance-dashboard-searchable-option" data-value="">
+                                                <span class="bquick-attendance-dashboard-option-text">No Employee Selected</span>
+                                            </div>
+                                            <t t-foreach="employee" t-as="employee">
+                                                <div class="bquick-attendance-dashboard-searchable-option" t-att-data-value="employee.id">
+                                                    <span class="bquick-attendance-dashboard-option-text">
+                                                        <t t-esc="employee.name"/><t t-if="employee.identification_id"> (ID: <t t-esc="employee.identification_id"/>)</t><t t-if="employee.job_id and employee.job_id[1]"> [<t t-esc="employee.job_id[1]"/>]</t>
+                                                    </span>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" class="employee-option" value=""/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 m-0">
+                            <label for="period-option" class="form-label fw-bolder">Period *</label>
+                            <select class="bquick-attendance-dashboard-period-option form-select" placeholder="Select Period">
+                                <option value="">Select Period</option>
+                                <t t-foreach="period" t-as="period">
+                                    <option t-att-value="period.id"><t t-esc="period.name"/></option>
+                               </t>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-3 m-0 d-flex align-items-end">
+                            <div class="d-flex gap-2 w-100 flex-wrap">
+                                <button type="button" class="btn btn-primary bquick-attendance-dashboard-submit-attendance-data" t-on-click="submitAttendanceData" style="flex: 1; min-width: 120px;">
+                                    <i class="fa fa-search me-1"></i>
+                                    Submit
+                                </button>
+                                <button type="button" class="btn btn-secondary bquick-attendance-dashboard-clear-attendance-data" t-on-click="clearAttendanceData" style="flex: 1; min-width: 120px;">
+                                    <i class="fa fa-refresh me-1"></i>
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="bquick_attendance_dashboard.calender">
+<!--        <div class="alert alert-primary mt-3" role="alert"-->
+<!--             style="display: inline-flex; gap: 25px; align-items: center; width: 100%;">-->
+<!--            <div>[<b>P: </b> Present]</div>-->
+<!--            <div>[<b>A: </b> Absent]</div>-->
+<!--            <div>[<b>L: </b> Leave]</div>-->
+<!--            <div>[<b>W: </b> Weekend Day]</div>-->
+<!--            <div>[<b>H: </b> Holiday]</div>-->
+<!--        </div>-->
+
+
+        <div class="card">
+           <table id="attendanceCalender">
+                <thead>
+                </thead>
+               <tbody>
+                </tbody>
+           </table>
+        </div>
+    </t>
+
+    <t t-name="attendance_counters">
+        <div class="mt-2 mb-1 alert alert-primary p-0" role="alert">
+<!--            <h2 class="m-0 p-2 text-primary">Employee Attendance Summary</h2>-->
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="grid mt-3">
+                    <div class=" stat-card action_attendance_counters" id="all_present">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <h2>Present</h2>
+                            <p class="bquick-attendance-dashboard-stat-count"><t t-esc="response.summary and response.summary.present or 0" /></p>
+                        </div>
+                            <div class="bquick-attendance-dashboard-adicons"><img t-att-src="'/bquick_attendance_dashboard/static/src/icons/present.svg'" /></div>
+                        </div>
+                    </div>
+                    <div class=" stat-card action_attendance_counters" id="late_checkin">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-between align-items-center p-3">
+                            <div>
+                                <h2>Late</h2>
+                                <p class="bquick-attendance-dashboard-stat-count"><t t-esc="response.summary and response.summary.late or 0" /></p>
+                            </div>
+                            <div class="bquick-attendance-dashboard-adicons"><img t-att-src="'/bquick_attendance_dashboard/static/src/icons/late check in.svg'" /></div>
+                        </div>
+                    </div>
+                    <div class=" stat-card action_attendance_counters" id="on_leave">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-between align-items-center p-3">
+                            <div>
+                                <h2>Leave</h2>
+                                <p class="bquick-attendance-dashboard-stat-count"><t t-esc="response.summary and response.summary.leave or 0" /></p>
+                            </div>
+                            <div class="bquick-attendance-dashboard-adicons"><img t-att-src="'/bquick_attendance_dashboard/static/src/icons/leave.svg'" /></div>
+                        </div>
+                    </div>
+                    <div class=" stat-card action_attendance_counters" id="all_absent">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-between align-items-center p-3">
+                            <div>
+                                <h2>Absent</h2>
+                                <p class="bquick-attendance-dashboard-stat-count"><t t-esc="response.summary and response.summary.absent or 0" /></p>
+                            </div>
+                            <div class="bquick-attendance-dashboard-adicons"><img t-att-src="'/bquick_attendance_dashboard/static/src/icons/absents.svg'" /></div>
+                        </div>
+                    </div>
+                    <div class=" stat-card action_attendance_counters" id="weekend">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-between align-items-center p-3">
+                            <div>
+                                <h2>Weekend</h2>
+                                <p class="bquick-attendance-dashboard-stat-count"><t t-esc="response.summary and response.summary.weekend or 0" /></p>
+                            </div>
+                            <div class="bquick-attendance-dashboard-adicons"><img t-att-src="'/bquick_attendance_dashboard/static/src/icons/weekend_icon_regenerate.svg'" /></div>
+                        </div>
+                    </div>
+                    <div class="stat-card bquick-attendance-dashboard-download-pdf-card" style="margin-bottom:10px;">
+                        <div class="bquick-attendance-dashboard-stat1-contents1 d-flex justify-content-center align-items-center p-4">
+                            <button id="_downloadPDFReport" class="btn btn-danger downloadReport w-100"
+                                    style="border:none; background:transparent; color:inherit; padding:12px; font-size:16px; font-weight:bold;">
+                                <i class="fa fa-file-pdf-o me-2" aria-hidden="true"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>    
+<!--                <button id="_sendEmailReport" class="btn btn-primary p-2 _sendEmailReport"-->
+<!--                        style="width: 100%; max-width: 277px; height:40px; display: none;">-->
+<!--                    <i class="fa fa-file-pdf-o p-1" aria-hidden="true"></i>-->
+<!--                    Send Attendance Email-->
+<!--                </button>-->
+            </div>
+        </div>
+    </t>
+
+    <t t-name="bquick_attendance_dashboard.attendance_Table">
+        <div class="mt-2 mb-10">
+            <div class="card" style="border-radius:10px;">
+                <div class="mt-3 mb-2 px-3">
+                    <h4 class="m-0">Leave Summary</h4>
+                </div>
+                <div class="table-responsive" style="max-height: 400px; overflow-x: auto; overflow-y: auto;">
+                    <table id="checkInDetail" class="table table-striped table-hover">
+                    <thead class="card-header">
+                      <tr>
+                          <th scope="col">Category</th>
+                          <t t-foreach="leave_summary" t-as="leave_type">
+                              <th scope="col" class="text-center"><t t-esc="leave_type.leave_type_name"/></th>
+                          </t>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="leave_summary and leave_summary.length">
+                            <tr>
+                                <td><strong>Allocated</strong></td>
+                                <t t-foreach="leave_summary" t-as="leave_type">
+                                    <td class="text-center">
+                                         <t t-esc="leave_type.allocated"/>
+                                     </td>
+                                </t>
+                            </tr>
+                            <tr>
+                                <td><strong>Taken</strong></td>
+                                <t t-foreach="leave_summary" t-as="leave_type">
+                                    <td class="text-center">
+                                         <t t-esc="leave_type.taken"/>
+                                     </td>
+                                </t>
+                            </tr>
+                            <tr>
+                                <td><strong>Remaining</strong></td>
+                                <t t-foreach="leave_summary" t-as="leave_type">
+                                    <td class="text-center">
+                                         <t t-esc="leave_type.remaining"/>
+                                     </td>
+                                </t>
+                            </tr>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    <div class="d-flex align-items-center justify-content-center text-primary m-2">
+                                        <h5 class="m-0">No Leave Data Found!</h5>
+                                    </div>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                  </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

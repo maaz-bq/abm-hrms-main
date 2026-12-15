@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_service_order" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.service.order</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_service_orders"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-money"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="service_order_amount_label" nolabel="1" />
+                        </span>
+                        <span class="o_stat_text">Service orders</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

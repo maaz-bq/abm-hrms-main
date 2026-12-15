@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_work_location_form_inherit_checkin_geo" model="ir.ui.view">
+        <field name="name">hr.work.location.form.checkin.geo</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="Localization">
+                    <field name="latitude"/>
+                    <field name="longitude"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

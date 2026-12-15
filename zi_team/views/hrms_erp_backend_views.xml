@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hrms_erp_backend_tree" model="ir.ui.view">
+        <field name="name">hrms.erp.backend.tree</field>
+        <field name="model">hrms.erp.backend</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="base_url"/>
+                <field name="jwt_ttl_seconds"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hrms_erp_backend_form" model="ir.ui.view">
+        <field name="name">hrms.erp.backend.form</field>
+        <field name="model">hrms.erp.backend</field>
+        <field name="arch" type="xml">
+            <form string="Company ERP">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_generate_jwt_secret"
+                                type="object"
+                                string="Generate HMAC secret"
+                                groups="base.group_system"
+                                confirm="Replace the HMAC secret? Copy the new value onto the matching Odoo 13 instance."/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="base_url" placeholder="https://ael.example.com"/>
+                            <field name="jwt_ttl_seconds"/>
+                            <field name="jwt_secret" password="True" groups="base.group_system"/>
+                        </group>
+                    </group>
+                    <p>
+                        Rollout order: configure AEL first, then WBL, then GDL.
+                        Paste the same HMAC secret on that Odoo 13 server
+                        (Settings → ZI Team). The mobile app only receives
+                        the public URL and the JWT — never the secret.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hrms_erp_backend" model="ir.actions.act_window">
+        <field name="name">ZI Team ERP backends</field>
+        <field name="res_model">hrms.erp.backend</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_zi_team_root"
+              name="ZI Team"
+              parent="base.menu_custom"
+              sequence="50"
+              groups="base.group_system"/>
+    <menuitem id="menu_hrms_erp_backend"
+              name="ERP backends"
+              parent="menu_zi_team_root"
+              action="action_hrms_erp_backend"
+              sequence="10"/>
+</odoo>

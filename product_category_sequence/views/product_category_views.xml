@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_category_list_view_inherit_sequence" model="ir.ui.view">
+        <field name="name">product.category.list.sequence</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_list_view"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="default_order">sequence, complete_name</attribute>
+            </list>
+            <field name="display_name" position="before">
+                <field name="sequence" widget="handle"/>
+            </field>
+            <field name="display_name" position="after">
+                <field name="parent_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_category_form_view_inherit_sequence" model="ir.ui.view">
+        <field name="name">product.category.form.sequence</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="sequence" groups="base.group_no_one"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

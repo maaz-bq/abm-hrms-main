@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_manual_attendance_form_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.form.staged</field>
+        <field name="model">hr.manual.attendance</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_form"/>
+        <field name="arch" type="xml">
+            <field name="current_user_is_approver" position="after">
+                <field name="can_edit_staged_fields" invisible="1"/>
+            </field>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_attendance.group_hr_attendance_manager</attribute>
+                <attribute name="invisible">state != 'confirm'</attribute>
+            </button>
+            <field name="pending_approver" position="after">
+                <field name="approval_stage" readonly="1"/>
+            </field>
+            <field name="sign_type" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="check_in" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="check_out" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="reason" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='approbations_ids']//list//field[@name='date']" position="after">
+                <field name="approval_stage"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_batches_tree_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tree.staged</field>
+        <field name="model">hr.manual.attendance.batches</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="current_approver_display" string="Current Approver" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_pending_batches_tree_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.pending.batches.tree.staged</field>
+        <field name="model">hr.manual.attendance.batches</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_pending_batches_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="current_approver_display" string="Current Approver"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_batches_form_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.form.staged</field>
+        <field name="model">hr.manual.attendance.batches</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_form"/>
+        <field name="arch" type="xml">
+            <field name="current_user_is_approver" position="after">
+                <field name="can_edit_staged_fields" invisible="1"/>
+            </field>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_attendance.group_hr_attendance_manager</attribute>
+                <attribute name="invisible">state != 'confirm'</attribute>
+            </button>
+            <field name="pending_approver" position="replace">
+                <field name="current_approver_display" readonly="1"/>
+                <field name="pending_approver" invisible="1"/>
+                <field name="approval_stage" readonly="1"/>
+            </field>
+            <field name="line_ids" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='approbations_ids']//list//field[@name='date']" position="after">
+                <field name="approval_stage"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_pending_batches_form_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.pending.batches.form.staged</field>
+        <field name="model">hr.manual.attendance.batches</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_pending_batches_form"/>
+        <field name="arch" type="xml">
+            <field name="current_user_is_approver" position="after">
+                <field name="can_edit_staged_fields" invisible="1"/>
+            </field>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_attendance.group_hr_attendance_manager</attribute>
+                <attribute name="invisible">state != 'confirm'</attribute>
+            </button>
+            <field name="pending_approver" position="replace">
+                <field name="current_approver_display" readonly="1"/>
+                <field name="pending_approver" invisible="1"/>
+                <field name="approval_stage" readonly="1"/>
+            </field>
+            <field name="line_ids" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='approbations_ids']//list//field[@name='date']" position="after">
+                <field name="approval_stage"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_manual_attendance_filter_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.filter.staged</field>
+        <field name="model">hr.manual.attendance</field>
+        <field name="inherit_id" ref="hr_manual_attendance.view_hr_manual_attendance_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_approval" position="attributes">
+                <attribute name="domain">[('state', '=', 'confirm'), ('current_user_is_approver', '=', True), ('parent_id', '=', False)]</attribute>
+            </filter>
+            <xpath expr="//search" position="inside">
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_approval_stage" string="Approval Stage"
+                            context="{'group_by': 'approval_stage'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" icon="fa-tasks" enable_counters="1"/>
+                    <field name="approval_stage" string="Approval Stage" icon="fa-sitemap"
+                             enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_manual_attendance_batches_filter_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.filter.staged</field>
+        <field name="model">hr.manual.attendance.batches</field>
+        <field name="inherit_id" ref="hr_manual_attendance.view_hr_manual_attendance_batches_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_approval" position="attributes">
+                <attribute name="domain">[('state', '=', 'confirm'), ('current_user_is_approver', '=', True)]</attribute>
+            </filter>
+            <xpath expr="//search" position="inside">
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_approval_stage" string="Approval Stage"
+                            context="{'group_by': 'approval_stage'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" icon="fa-tasks" enable_counters="1"/>
+                    <field name="approval_stage" string="Approval Stage" icon="fa-sitemap"
+                             enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+<odoo>
+    <record id="view_postcode_list" model="ir.ui.view">
+        <field name="name">postcode.list</field>
+        <field name="model">postcode</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="thana_id"/>
+                <field name="district_id"/>
+                <field name="division_id"/>
+                <field name="country_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_postcode_form" model="ir.ui.view">
+        <field name="name">postcode.form</field>
+        <field name="model">postcode</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="division_id"/>
+                        <field name="district_id"/>
+                        <field name="thana_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_postcode" model="ir.actions.act_window">
+        <field name="name">Post Codes</field>
+        <field name="res_model">postcode</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set postal codes mapped to location levels 💌
+            </p>
+        </field>
+    </record>
+</odoo>

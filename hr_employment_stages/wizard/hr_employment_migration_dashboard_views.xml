@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Migration Dashboard Form View -->
+        <record id="view_hr_employment_migration_dashboard_form" model="ir.ui.view">
+            <field name="name">hr.employment.migration.dashboard.form</field>
+            <field name="model">hr.employment.migration.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Migration Dashboard">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Migration Dashboard:</strong> Monitor and manage large-scale employee migration processes.
+                        </div>
+                        
+                        <group>
+                            <group string="Migration Status">
+                                <field name="migration_status"/>
+                                <field name="migration_start_date" readonly="1"/>
+                                <field name="migration_end_date" readonly="1"/>
+                                <field name="migration_duration" readonly="1"/>
+                            </group>
+                            <group string="Progress">
+                                <field name="progress_percentage" widget="progressbar"/>
+                                <field name="estimated_completion" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Statistics">
+                                <field name="total_employees" readonly="1"/>
+                                <field name="migrated_employees" readonly="1"/>
+                                <field name="pending_employees" readonly="1"/>
+                                <field name="error_count" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Company Statistics" name="company_stats">
+                                <field name="company_stats_ids" readonly="1">
+                                    <list>
+                                        <field name="company_id"/>
+                                        <field name="total_employees"/>
+                                        <field name="migrated_employees"/>
+                                        <field name="pending_employees"/>
+                                        <field name="migration_percentage" widget="progressbar"/>
+                                    </list>
+                                </field>
+                            </page>
+                            
+                            <page string="Recent Activities" name="recent_activities">
+                                <field name="recent_activities" readonly="1" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Error Summary" name="error_summary">
+                                <field name="error_summary" readonly="1" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Configuration" name="configuration">
+                                <field name="migration_config" widget="text" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_start_migration" 
+                                type="object" 
+                                string="Start Migration" 
+                                class="btn-success"
+                                invisible="migration_status != 'not_started'"/>
+                        <button name="action_pause_migration" 
+                                type="object" 
+                                string="Pause Migration" 
+                                class="btn-warning"
+                                invisible="migration_status != 'in_progress'"/>
+                        <button name="action_resume_migration" 
+                                type="object" 
+                                string="Resume Migration" 
+                                class="btn-info"
+                                invisible="migration_status != 'paused'"/>
+                        <button name="action_complete_migration" 
+                                type="object" 
+                                string="Complete Migration" 
+                                class="btn-primary"
+                                invisible="migration_status not in ['in_progress', 'paused']"/>
+                        <button name="action_view_pending_employees" 
+                                type="object" 
+                                string="View Pending" 
+                                class="btn-info"/>
+                        <button name="action_view_migrated_employees" 
+                                type="object" 
+                                string="View Migrated" 
+                                class="btn-success"/>
+                        <button name="action_export_migration_report" 
+                                type="object" 
+                                string="Export Report" 
+                                class="btn-secondary"/>
+                        <button name="action_refresh_dashboard" 
+                                type="object" 
+                                string="Refresh" 
+                                class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Company Statistics Tree View -->
+        <record id="view_hr_employment_migration_company_stat_tree" model="ir.ui.view">
+            <field name="name">hr.employment.migration.company.stat.tree</field>
+            <field name="model">hr.employment.migration.company.stat</field>
+            <field name="arch" type="xml">
+                <list string="Company Statistics">
+                    <field name="company_id"/>
+                    <field name="total_employees"/>
+                    <field name="migrated_employees"/>
+                    <field name="pending_employees"/>
+                    <field name="migration_percentage" widget="progressbar"/>
+                </list>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

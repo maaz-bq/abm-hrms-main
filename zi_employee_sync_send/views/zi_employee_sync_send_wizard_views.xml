@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zi_employee_sync_send_wizard_form" model="ir.ui.view">
+        <field name="name">zi.employee.sync.send.wizard.form</field>
+        <field name="model">zi.employee.sync.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sync employees to company ERP">
+                <group invisible="state != 'choose'">
+                    <field name="state" invisible="1"/>
+                    <field name="company_ids"
+                             widget="many2many_tags"
+                             options="{'no_create': True}"/>
+                    <div colspan="2" class="text-muted">
+                        Only companies with S2S Instance set and an active outbound peer will sync.
+                        The scheduled job still runs every two weeks. Use this to create missing people now, and to copy Job Location and Private Address onto people already on the ERP when those are set here.
+                    </div>
+                </group>
+                <group invisible="state != 'done'">
+                    <field name="state" invisible="1"/>
+                    <field name="summary_text" nolabel="1" colspan="2"/>
+                    <field name="created_count"/>
+                    <field name="updated_count"/>
+                    <field name="skipped_count"/>
+                    <field name="unmatched_count"/>
+                    <field name="failed_count"/>
+                    <field name="xlsx_filename" invisible="1"/>
+                    <field name="xlsx_file"
+                             filename="xlsx_filename"
+                             invisible="not xlsx_file"/>
+                    <div colspan="2" class="text-muted" invisible="not xlsx_file">
+                        Download the file, fix the Reason column issues, remove the Reason column, then import on the company ERP (Employees → Import).
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_sync"
+                            type="object"
+                            string="Sync now"
+                            class="btn-primary"
+                            invisible="state != 'choose'"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zi_employee_sync_send_wizard" model="ir.actions.act_window">
+        <field name="name">Sync employees to company ERP</field>
+        <field name="res_model">zi.employee.sync.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_zi_employee_sync_send_wizard"
+              name="Sync employees to company ERP"
+              parent="hr.menu_human_resources_configuration"
+              action="action_zi_employee_sync_send_wizard"
+              groups="hr.group_hr_manager"
+              sequence="90"/>
+</odoo>

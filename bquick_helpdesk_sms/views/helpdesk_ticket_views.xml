@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="helpdesk_ticket_view_form_sms" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.sms</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="send_payment_sms" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

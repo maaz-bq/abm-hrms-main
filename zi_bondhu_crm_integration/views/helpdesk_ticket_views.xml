@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_friend_crm" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.friend.crm</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="CRM" name="crm_info">
+                    <group>
+                        <group string="Call Center Reference">
+                            <field name="crm_ext_id" readonly="1" />
+                            <field name="crm_ticket_number" readonly="1" />
+                            <field name="crm_ticket_created_at" readonly="1" />
+                            <field name="crm_status" readonly="1" />
+                            <field name="crm_service_status" readonly="1" />
+                        </group>
+                        <group string="Location (text fallback)">
+                            <field name="crm_division_name" readonly="1" />
+                            <field name="crm_district_name" readonly="1" />
+                            <field name="crm_upazila_name" readonly="1" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_search_friend_crm" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.search.friend.crm</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.helpdesk_ticket_view_search" />
+        <field name="arch" type="xml">
+            <field name="number" position="attributes">
+                <attribute
+                    name="filter_domain"
+                >['|', '|', '|', ('number', 'ilike', self), ('name', 'ilike', self), ('crm_ticket_number', 'ilike', self), ('crm_ext_id', 'ilike', self)]</attribute>
+            </field>
+            <field name="stage_id" position="after">
+                <field name="crm_ticket_number" />
+                <field name="crm_ext_id" />
+                <field name="crm_status" />
+                <field name="crm_service_status" />
+                <field name="crm_division_name" />
+                <field name="crm_district_name" />
+                <field name="crm_upazila_name" />
+            </field>
+            <filter name="unassigned" position="before">
+                <filter
+                    string="CRM Linked"
+                    name="crm_linked"
+                    domain="[('crm_ticket_number', '!=', False)]"
+                />
+                <separator />
+            </filter>
+            <filter name="group_tag" position="after">
+                <filter
+                    string="CRM Status"
+                    name="group_crm_status"
+                    domain="[]"
+                    context="{'group_by': 'crm_status'}"
+                />
+                <filter
+                    string="CRM Service Status"
+                    name="group_crm_service_status"
+                    domain="[]"
+                    context="{'group_by': 'crm_service_status'}"
+                />
+                <filter
+                    string="CRM Division"
+                    name="group_crm_division"
+                    domain="[]"
+                    context="{'group_by': 'crm_division_name'}"
+                />
+                <filter
+                    string="CRM District"
+                    name="group_crm_district"
+                    domain="[]"
+                    context="{'group_by': 'crm_district_name'}"
+                />
+                <filter
+                    string="CRM Upazila"
+                    name="group_crm_upazila"
+                    domain="[]"
+                    context="{'group_by': 'crm_upazila_name'}"
+                />
+                <filter
+                    string="CRM Ticket Created"
+                    name="group_crm_ticket_created"
+                    domain="[]"
+                    context="{'group_by': 'crm_ticket_created_at:month'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

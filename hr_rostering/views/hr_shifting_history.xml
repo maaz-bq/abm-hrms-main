@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="hr_shift_history" model="ir.ui.view">
+			<field name="name">hr_shifting_history</field>
+			<field name="model">hr.shifting.history</field>
+			<field name="arch" type="xml">
+				<list string="Shifting History">
+					<field name="employee_id" />
+					<field name="shift_id" />
+					<field name="effective_from" />
+					<field name="effective_end"/>
+				</list>
+			</field>
+		</record>
+
+		<record id="rostering_shift_history" model="ir.ui.view">
+			<field name="name">rostering.employee.shift.history</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form"/>
+			<field name="arch" type="xml">
+				<data>
+					<xpath expr="//page[3]" position="after">
+						<page string="Work Schedule" groups="hr.group_hr_user">
+							<group>
+								<group>
+									<field name="resource_calendar_id"/>
+									<field name="current_shift_id"/>
+									<field name="id" invisible="1"/>
+									<field name="tz" required="id != False" />
+								</group>
+								<field name="shift_ids">
+									<list delete="false" create="false" edit ="false">
+										<field name="shift_id" />
+										<field name="effective_from" />
+										<field name="effective_end" />
+									</list>
+								</field>
+							</group>
+						</page>
+					</xpath>
+					<xpath expr="//page/div/div/group[4]" position="replace">
+					</xpath>
+				</data>
+			</field>
+		</record>
+
+	</data>
+</odoo>

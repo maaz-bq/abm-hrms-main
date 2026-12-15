@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_friend_portal_registration" model="report.paperformat">
+        <field name="name">ZI Bondhu Registration (A4)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_friend_portal_registration" model="ir.actions.report">
+        <field name="name">ZI Bondhu Registration Application</field>
+        <field name="model">res.users</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">zi_bondhu_app.report_friend_portal_registration_document</field>
+        <field name="report_file">zi_bondhu_app.report_friend_portal_registration_document</field>
+        <field name="print_report_name">'ZI-Bondhu-Application-%s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_friend_portal_registration"/>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
+    </record>
+
+    <template id="report_friend_portal_registration_document">
+        <t t-set="full_width" t-value="True"/>
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="user">
+                <t t-set="portal_logos" t-value="user.env['res.users'].friend_portal_registration_logos()"/>
+                <style type="text/css">
+                    /* Match Odoo report font family (Lato); compact sizes so one A4 page fits. */
+                    @page {
+                        size: A4 portrait;
+                        margin: 0;
+                    }
+                    html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 210mm;
+                        height: auto !important;
+                        min-height: 0 !important;
+                        font-family: Lato, Helvetica, Arial, sans-serif;
+                        color: #212529;
+                        font-size: 9pt;
+                        line-height: 1.35;
+                        background: #ffffff;
+                    }
+                    body.o_body_html,
+                    body.o_body_html.container-fluid,
+                    body.o_body_pdf,
+                    body.o_body_pdf.container {
+                        padding: 0 !important;
+                        max-width: none !important;
+                        width: 210mm !important;
+                        margin: 0 !important;
+                    }
+                    .container,
+                    .container-fluid {
+                        padding-left: 0 !important;
+                        padding-right: 0 !important;
+                        max-width: none !important;
+                        width: 100% !important;
+                    }
+                    #wrapwrap,
+                    #wrapwrap main {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 100%;
+                    }
+                    .bondhu-page {
+                        width: 100%;
+                        height: 297mm;
+                        max-height: 297mm;
+                        box-sizing: border-box;
+                        position: relative;
+                        margin: 0;
+                        padding: 20mm 0 11mm;
+                        overflow: hidden;
+                        page-break-after: avoid;
+                        page-break-inside: avoid;
+                    }
+                    .bondhu-page * {
+                        box-sizing: border-box;
+                    }
+                    .bondhu-header {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 20mm;
+                        background: #f4f9fc;
+                        color: #1e3a5f;
+                        padding: 0 10mm;
+                        border-bottom: 1.5pt solid #294399;
+                    }
+                    .bondhu-header-accent {
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        height: 1pt;
+                        background: #00b4d8;
+                    }
+                    .bondhu-header-subtitle {
+                        color: #294399;
+                        font-size: 9pt;
+                        font-weight: 600;
+                        line-height: 1.3;
+                    }
+                    .bondhu-footer {
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        height: 11mm;
+                        background: #ffffff;
+                        border-top: 1.5pt solid #294399;
+                        padding: 0 12mm;
+                        font-size: 8pt;
+                        color: #1e3a5f;
+                    }
+                    .bondhu-body {
+                        padding: 2mm 12mm 1mm;
+                        background: #ffffff;
+                    }
+                    .bondhu-card {
+                        background: #ffffff;
+                        border: 1pt solid #c5dce8;
+                        border-radius: 3px;
+                        padding: 2.5mm 4mm;
+                        margin-bottom: 2mm;
+                        page-break-inside: avoid;
+                    }
+                    .bondhu-section-title {
+                        font-size: 8.5pt;
+                        font-weight: 700;
+                        color: #294399;
+                        text-transform: uppercase;
+                        letter-spacing: 0.04em;
+                        margin: 0 0 1.5mm;
+                        padding-bottom: 1mm;
+                        border-bottom: 1pt solid #294399;
+                    }
+                    .bondhu-label {
+                        width: 38%;
+                        color: #374151;
+                        padding: 1mm 2mm;
+                        vertical-align: top;
+                        font-weight: 700;
+                        font-size: 9pt;
+                    }
+                    .bondhu-value {
+                        padding: 1mm 2mm;
+                        vertical-align: top;
+                        font-weight: 700;
+                        color: #212529;
+                        font-size: 9pt;
+                    }
+                    .bondhu-details-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+                    .bondhu-details-table tr {
+                        border-bottom: 1pt solid #d1d5db;
+                    }
+                    .bondhu-details-table tr:last-child {
+                        border-bottom: none;
+                    }
+                    .bondhu-badge {
+                        display: inline-block;
+                        padding: 0.6mm 2mm;
+                        border-radius: 3px;
+                        font-size: 8pt;
+                        font-weight: 700;
+                        line-height: 1.2;
+                        background: #ffffff;
+                        border: 1.5pt solid #212529;
+                        color: #212529;
+                    }
+                    .bondhu-badge-role {
+                        margin-right: 1.5mm;
+                        border-color: #00b4d8;
+                        color: #1e3a5f;
+                    }
+                    .bondhu-badge-pending {
+                        border-style: dashed;
+                    }
+                    .bondhu-muted {
+                        color: #374151;
+                        font-size: 8.5pt;
+                        line-height: 1.35;
+                        text-align: justify;
+                        text-justify: inter-word;
+                    }
+                    .bondhu-terms {
+                        font-size: 7.75pt;
+                        color: #374151;
+                        line-height: 1.28;
+                        text-align: justify !important;
+                        text-justify: inter-word;
+                    }
+                    .bondhu-terms ol {
+                        margin: 0;
+                        padding-left: 4.5mm;
+                    }
+                    .bondhu-terms li {
+                        margin: 0 0 0.9mm;
+                        padding-left: 0.5mm;
+                        text-align: justify !important;
+                        text-justify: inter-word;
+                    }
+                    .bondhu-terms li:last-child {
+                        margin-bottom: 0;
+                    }
+                    .bondhu-photo {
+                        border: 1.5pt solid #294399;
+                    }
+                    .bondhu-header-logo-bondhu {
+                        max-height: 14mm;
+                        max-width: 20mm;
+                        display: block;
+                    }
+                    .bondhu-header-logo-group {
+                        max-height: 11mm;
+                        max-width: 30mm;
+                        display: block;
+                        margin-left: auto;
+                    }
+                    .bondhu-photo-empty {
+                        border: 1.5pt dashed #94a3b8;
+                        color: #374151;
+                        background: #f4f9fc;
+                    }
+                    .bondhu-applicant-name {
+                        font-size: 11pt;
+                        font-weight: 700;
+                        color: #212529;
+                        margin-bottom: 1mm;
+                        line-height: 1.2;
+                    }
+                    .bondhu-ref-number {
+                        font-size: 10pt;
+                        font-weight: 700;
+                        color: #294399;
+                        margin-left: 2mm;
+                    }
+                </style>
+
+                <div class="bondhu-page">
+                    <div class="bondhu-header">
+                        <div class="bondhu-header-accent"/>
+                        <table style="width: 100%; height: 20mm; border-collapse: collapse;">
+                            <tr>
+                                <td style="vertical-align: middle; width: 24%;">
+                                    <t t-if="portal_logos['zi_bondhu']">
+                                        <img
+                                            t-att-src="image_data_uri(portal_logos['zi_bondhu'])"
+                                            alt="ZI Bondhu"
+                                            class="bondhu-header-logo-bondhu"
+                                        />
+                                    </t>
+                                </td>
+                                <td style="vertical-align: middle; width: 52%; text-align: center; padding: 0 3mm;">
+                                    <div class="bondhu-header-subtitle">
+                                        ZI Group registration application
+                                    </div>
+                                </td>
+                                <td style="vertical-align: middle; width: 24%; text-align: right;">
+                                    <t t-if="portal_logos['zi_group']">
+                                        <img
+                                            t-att-src="image_data_uri(portal_logos['zi_group'])"
+                                            alt="ZI Group"
+                                            class="bondhu-header-logo-group"
+                                        />
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="bondhu-footer">
+                        <table style="width: 100%; height: 11mm; border-collapse: collapse;">
+                            <tr>
+                                <td style="vertical-align: middle; text-align: left; width: 50%;">
+                                    ZI Group | ZI Bondhu registration portal
+                                </td>
+                                <td style="vertical-align: middle; text-align: right; width: 50%;">
+                                    Application copy | Ref #<t t-esc="user.id"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="bondhu-body">
+                        <div class="bondhu-card">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 50%; vertical-align: middle;">
+                                        <span class="bondhu-muted">Reference</span>
+                                        <span class="bondhu-ref-number">#<t t-esc="user.id"/></span>
+                                    </td>
+                                    <td style="width: 50%; text-align: right; vertical-align: middle;">
+                                        <t t-if="user.is_approved">
+                                            <span class="bondhu-badge">Approved</span>
+                                        </t>
+                                        <t t-if="not user.is_approved">
+                                            <span class="bondhu-badge bondhu-badge-pending">Pending approval</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="padding-top: 1mm;" class="bondhu-muted">
+                                        Submitted on <t t-esc="user.create_date" t-options="{'widget': 'datetime'}"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bondhu-card">
+                            <div class="bondhu-section-title">Applicant</div>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 22mm; vertical-align: top; padding-right: 2.5mm;">
+                                        <t t-if="user.image_1920 or user.image_256">
+                                            <img
+                                                t-att-src="image_data_uri(user.image_256 or user.image_1920)"
+                                                alt="Profile photo"
+                                                class="bondhu-photo"
+                                                style="width: 18mm; height: 18mm; border-radius: 2.5mm; object-fit: cover; display: block;"
+                                            />
+                                        </t>
+                                        <t t-if="not user.image_1920 and not user.image_256">
+                                            <div class="bondhu-photo-empty" style="width: 18mm; height: 18mm; border-radius: 2.5mm; font-size: 7.5pt; text-align: center; line-height: 18mm;">
+                                                No photo
+                                            </div>
+                                        </t>
+                                    </td>
+                                    <td style="vertical-align: top;">
+                                        <div class="bondhu-applicant-name">
+                                            <t t-esc="user.name"/>
+                                        </div>
+                                        <div style="margin-bottom: 1mm;">
+                                            <t t-if="user.is_technician">
+                                                <span class="bondhu-badge bondhu-badge-role">Technician</span>
+                                            </t>
+                                            <t t-if="user.is_plumber">
+                                                <span class="bondhu-badge bondhu-badge-role">Plumber</span>
+                                            </t>
+                                        </div>
+                                        <table style="width: 100%; border-collapse: collapse; font-size: 9pt;">
+                                            <tr>
+                                                <td style="width: 16mm; color: #374151; padding: 0.3mm 0; font-weight: 700;">Login</td>
+                                                <td style="padding: 0.3mm 0; font-weight: 700;"><t t-esc="user.login"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="color: #374151; padding: 0.3mm 0; font-weight: 700;">Mobile</td>
+                                                <td style="padding: 0.3mm 0; font-weight: 700;"><t t-esc="user.friend_phone or '-'"/></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bondhu-card">
+                            <div class="bondhu-section-title">Application details</div>
+                            <table class="bondhu-details-table">
+                                <tr>
+                                    <td class="bondhu-label">NID number</td>
+                                    <td class="bondhu-value"><t t-esc="user.friend_nid_number or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">Division</td>
+                                    <td class="bondhu-value"><t t-esc="user.division_id.name or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">District</td>
+                                    <td class="bondhu-value"><t t-esc="user.district_id.name or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">Upazila / Thana</td>
+                                    <td class="bondhu-value"><t t-esc="user.upazila_id.name or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">Post code</td>
+                                    <td class="bondhu-value"><t t-esc="user.postcode_id.name or '-'"/></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bondhu-card">
+                            <div class="bondhu-section-title">Nominee</div>
+                            <table class="bondhu-details-table">
+                                <tr>
+                                    <td class="bondhu-label">Name</td>
+                                    <td class="bondhu-value"><t t-esc="user.friend_nominee_name or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">Phone</td>
+                                    <td class="bondhu-value"><t t-esc="user.friend_nominee_phone or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">Relationship</td>
+                                    <td class="bondhu-value"><t t-esc="user.friend_nominee_relation or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="bondhu-label">NID number</td>
+                                    <td class="bondhu-value"><t t-esc="user.friend_nominee_nid_number or '-'"/></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bondhu-card">
+                            <div class="bondhu-section-title">Important</div>
+                            <div class="bondhu-muted">
+                                This document confirms that your ZI Bondhu registration was received by ZI Group.
+                                Your account must be approved before you can sign in to the ZI Bondhu mobile app.
+                                Keep this copy for your records. NID document images are stored securely and are not included in this PDF.
+                            </div>
+                        </div>
+
+                        <div class="bondhu-card" style="margin-bottom: 0;">
+                            <div class="bondhu-section-title">Terms of service</div>
+                            <div class="bondhu-terms">
+                                <ol>
+                                    <li>
+                                        By applying to become a ZI Bondhu technician and/or plumber, you enter into a partner
+                                        relationship with ZI Group (and its operating companies). You confirm that you are at least
+                                        18 years old, legally able to work in Bangladesh, and that all registration information,
+                                        NID details, nominee data, photographs, and service-area selections you submit are true
+                                        and complete. ZI Group may verify your identity, documents, skills, and location before
+                                        approving your account, and may refuse, suspend, or revoke access if verification fails
+                                        or if material information is false or outdated.
+                                    </li>
+                                    <li>
+                                        Upon approval you remain an independent field partner, not an employee, agent, or joint
+                                        venture of ZI Group. You are responsible for your own taxes, licences, tools, transport,
+                                        and any insurance required for your trade. ZI Bondhu is a technology and dispatch platform:
+                                        customers request service through ZI Group channels; you accept and perform jobs using the
+                                        ZI Bondhu mobile application according to the category, area, and schedule you elect.
+                                    </li>
+                                    <li>
+                                        You agree to perform assigned visits professionally and safely, follow ZI Group quality and
+                                        product guidelines, treat customers and property with care, and keep job status, barcodes,
+                                        product condition, and completion notes accurate in the app. You must not subcontract a
+                                        job without ZI Group's written consent, solicit off-platform payments that bypass ZI Bondhu
+                                        billing rules, misuse customer data, or engage in fraud, harassment, or unsafe work.
+                                        Service fees, spare-part charges, portal payment references, and disbursements follow the
+                                        amounts and workflows shown in the ZI Bondhu app and ZI Group back office.
+                                    </li>
+                                    <li>
+                                        You authorise ZI Group to process your personal data (including NID and nominee details)
+                                        for onboarding, fraud prevention, job matching, payments, support, and legal compliance,
+                                        and to contact you by phone, SMS, or in-app notice for verification and operations. You
+                                        must keep customer and ticket information confidential and use it only to complete assigned
+                                        work. ZI Group may update these Terms; continued use of the platform after notice constitutes
+                                        acceptance. For questions about these Terms or your Bondhu account, contact ZI Group support.
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

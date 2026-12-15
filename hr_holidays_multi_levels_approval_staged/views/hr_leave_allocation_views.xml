@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List Approve/Refuse: Time Off Responsible includes Officers; restrict to staged
+         approvers + Administrator (matches allocation decision rights). -->
+    <record id="hr_leave_allocation_view_tree_staged_decide" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.list.staged.decide</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="groups">hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_holidays.group_hr_holidays_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="groups">hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_holidays.group_hr_holidays_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="groups">hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_holidays.group_hr_holidays_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

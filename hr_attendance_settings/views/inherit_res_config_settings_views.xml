@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_res_config_settings_from_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+
+                <block title="Monthly Attendance Rule" name="monthly_attendance_rule_setting_container">
+                    <setting string="Monthly Rule" help="One day salary will deduct after these many lates in a month." company_dependent="1">
+                        <p>
+                            <b>One Day salary will deduct for each
+                                <field name="late_salary_deduction_rule" class="oe_inline" style="width: 5ch;" nolabel="1"/>
+                                day's late.
+                            </b>
+                        </p>
+                    </setting>
+                </block>
+
+                <block title="Attendance Device In/Out Rule" name="in_out_rule_setting_container">
+                    <setting string="In/Out Timing Rule" help="Avoid duplicate entries within this many seconds." company_dependent="1">
+                        <p>
+                            <strong>If multiple Check In/Outs occur within
+                                <field name="time_duration" class="oe_inline" style="width: 5ch;" nolabel="1"/>
+                                seconds, only the first one is considered.
+                            </strong>
+                        </p>
+                    </setting>
+                </block>
+
+                <block title="Attendance Synchronization" name="server_url_setting_container">
+                    <setting string="Server Base URL" help="Base URL from which attendance data will be pulled." company_dependent="1">
+                        <p>
+                            <strong>From this URL
+                                <field name="server_url" class="oe_inline w-50" nolabel="1"/>
+                                attendance data can be pulled.
+                            </strong>
+                        </p>
+                    </setting>
+                    <setting string="Skip Unmapped Employee Code" help="Skip if no matching employee code is found." company_dependent="1">
+                        <field name="skip_unmapped_emp_code"/>
+                    </setting>
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_view_res_company_from" model="ir.ui.view">
+        <field name="name">res.company.form.inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/group/group/field[@name='vat']" position="after">
+                <field name="late_salary_deduction_rule"/>
+                <field name="time_duration"/>
+                <field name="server_url"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!-- PARENT -->
+        <menuitem id="menu_hr_abm" parent="hr.menu_human_resources_configuration" name="ABM" sequence="100"/>
+        
+        <!-- GDL Zone Menu -->
+         <menuitem id="menu_gdl_zone" parent="menu_hr_abm" action="gdl_zone_action" name="ABM Zones" groups="hr.group_hr_user"/>
+         
+         <!-- SMS Recipient Menu -->
+         <menuitem id="menu_sms_recipient" parent="menu_hr_abm" action="sms_recipient_action" name="SMS Recipient" groups="hr.group_hr_user"/>
+
+    </data>
+</odoo>

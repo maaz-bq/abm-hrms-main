@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_hr_attendance_batch_entry_root"
+            name="Batch Entry"
+            parent="hr_attendance.menu_hr_attendance_root"
+            sequence="40" />
+
+        <record id="action_hr_attendance_batch_entry" model="ir.actions.act_window">
+            <field name="name">Attendance Batch Entry</field>
+            <field name="res_model">hr.attendance.batch.entry</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="view_hr_attendance_batch_entry_line_search" model="ir.ui.view">
+            <field name="name">hr.attendance.batch.entry.line.search</field>
+            <field name="model">hr.attendance.batch.entry.line</field>
+            <field name="arch" type="xml">
+                <search string="Batch Lines">
+                    <field name="employee_id" />
+                    <field name="company_id" />
+                    <field name="work_location_id" />
+                    <field name="operating_unit_id" />
+                    <field name="department_id" />
+                    <filter name="state_draft" string="Draft" domain="[('state','=','draft')]" />
+                    <group expand="0" string="Group By">
+                        <filter name="group_emp" string="Employee"
+                            context="{'group_by':'employee_id'}" />
+                        <filter name="group_company" string="Company"
+                            context="{'group_by':'company_id'}" />
+                        <filter name="group_dept" string="Department"
+                            context="{'group_by':'department_id'}" />
+                        <filter name="group_workloc" string="Work Location"
+                            context="{'group_by':'work_location_id'}" />
+                        <filter name="group_ou" string="Operating Unit"
+                            context="{'group_by':'operating_unit_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action for smart button - opens lines filtered by batch_id -->
+        <record id="action_hr_attendance_batch_entry_line" model="ir.actions.act_window">
+            <field name="name">Batch Entry Lines</field>
+            <field name="res_model">hr.attendance.batch.entry.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('batch_id', '=', active_id)]</field>
+            <field name="context">{'default_batch_id': active_id}</field>
+            <field name="search_view_id" ref="hr_attendance_batch_entry.view_hr_attendance_batch_entry_line_search"/>
+        </record>
+
+        <menuitem id="menu_hr_attendance_batch_entry"
+            name="Batch Entry"
+            parent="menu_hr_attendance_batch_entry_root"
+            action="action_hr_attendance_batch_entry"
+            sequence="1" />
+
+        <record id="view_hr_attendance_batch_entry_tree" model="ir.ui.view">
+            <field name="name">hr.attendance.batch.entry.tree</field>
+            <field name="model">hr.attendance.batch.entry</field>
+            <field name="arch" type="xml">
+                <list string="Attendance Batches">
+                    <field name="name" />
+                    <field name="from_date" />
+                    <field name="to_date" />
+                    <field name="according_to_roster" />
+                    <field name="delete_overlap" />
+                    <field name="state" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_attendance_batch_entry_form" model="ir.ui.view">
+            <field name="name">hr.attendance.batch.entry.form</field>
+            <field name="model">hr.attendance.batch.entry</field>
+            <field name="arch" type="xml">
+                <form string="Attendance Batch Entry">
+                    <header>
+
+                        <!-- Generate -->
+                        <button name="action_generate"
+                            string="Generate"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="state != 'draft'" />
+
+                        <!-- Confirm -->
+                        <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            invisible="state != 'draft'" />
+
+                        <!-- Approve -->
+                        <button name="action_validate"
+                            string="Approve"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="state in ('validate','draft','cancel')" />
+
+                        
+
+                        <!-- Cancel -->
+                        <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state in ('cancel')" />
+
+                        <!-- Reset to Draft -->
+                        <button name="action_reset_to_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state == 'draft'" />
+
+                           
+
+                        <!-- Status Bar -->
+                        <field name="state"
+                            widget="statusbar"
+                            statusbar_visible="draft,confirm,validate,cancel" />
+
+
+                    </header>
+                                   
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                         <!-- view lines button -->
+                         <button name="action_view_lines"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list"
+                                >
+                            <field name="line_count" widget="statinfo" string="View Lines"/>
+                        </button>
+                    </div>
+                    <label for="name" class="oe_edit_only"/>
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+
+                        <group>
+                            <group>
+                                <field name="from_date" required="1" />
+                                <field name="to_date" required="1" />
+                                <field name="according_to_roster" />
+                                <field name="delete_overlap" />
+                                
+                            </group>
+                            <group invisible="according_to_roster == True">
+                                <field name="check_in_time" widget="float_time" />
+                                <field name="check_out_time" widget="float_time" />
+                            </group>
+                        </group>
+
+                        <group string="Employees">
+                            <field name="employee_ids" widget="many2many_tags"
+                                options="{'no_open': True}" />
+                        </group>
+
+                        <group string="Lines" colspan="4">
+                            <field name="line_ids" nolabel="1" mode="list,form"
+                                context="{'default_batch_id': id}">
+                                <list editable="bottom" decoration-success="state=='validate'"
+                                    decoration-info="state=='confirm'">
+                                    
+                                    <field name="employee_id" />
+                                    <field name="company_id" />
+                                    <field name="department_id" />
+                                    <field name="work_location_id" />
+                                    
+                                    <field name="date" readonly="1"/>
+                                    <field name="check_in" />
+                                    <field name="check_out" />
+                                    
+                                </list>
+                            </field>
+                        </group>
+
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_attendance_batch_entry_line_search" model="ir.ui.view">
+            <field name="name">hr.attendance.batch.entry.line.search</field>
+            <field name="model">hr.attendance.batch.entry.line</field>
+            <field name="arch" type="xml">
+                <search string="Batch Lines">
+                    <field name="employee_id" />
+                    <field name="company_id" />
+                    <field name="work_location_id" />
+                    <field name="operating_unit_id" />
+                    <field name="department_id" />
+                    <filter name="state_draft" string="Draft" domain="[('state','=','draft')]" />
+                    <group expand="0" string="Group By">
+                        <filter name="group_emp" string="Employee"
+                            context="{'group_by':'employee_id'}" />
+                        <filter name="group_company" string="Company"
+                            context="{'group_by':'company_id'}" />
+                        <filter name="group_dept" string="Department"
+                            context="{'group_by':'department_id'}" />
+                        <filter name="group_workloc" string="Work Location"
+                            context="{'group_by':'work_location_id'}" />
+                        <filter name="group_ou" string="Operating Unit"
+                            context="{'group_by':'operating_unit_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Tree view for batch entry lines (used by smart button action) -->
+        <record id="view_hr_attendance_batch_entry_line_tree" model="ir.ui.view">
+            <field name="name">hr.attendance.batch.entry.line.tree</field>
+            <field name="model">hr.attendance.batch.entry.line</field>
+            <field name="arch" type="xml">
+                <list string="Batch Entry Lines">
+                    <field name="employee_id" />
+                    <field name="date" />
+                    <field name="check_in" />
+                    <field name="check_out" />
+                    <field name="company_id" />
+                    <field name="department_id" />
+                    <field name="work_location_id" />
+                    <!-- <field name="operating_unit_id" /> -->
+                    <!-- <field name="state" /> -->
+                </list>
+            </field>
+        </record>
+    
+    </data>
+</odoo>

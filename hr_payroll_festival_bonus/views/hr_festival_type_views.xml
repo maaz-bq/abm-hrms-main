@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="hr_festival_bonus_rule_view_tree" model="ir.ui.view">
+            <field name="name">hr.festival.bonus.rule.tree</field>
+            <field name="model">hr.festival.bonus.rule</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" default_order="sequence, min_months">
+                    <field name="sequence" widget="handle" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="name" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="min_months" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="max_months" placeholder="-1 = unlimited" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="amount_type" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="amount_value" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                    <field name="festival_type_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Readonly list when festival type is approved (used by Rules smart button) -->
+        <record id="hr_festival_bonus_rule_view_tree_readonly" model="ir.ui.view">
+            <field name="name">hr.festival.bonus.rule.tree.readonly</field>
+            <field name="model">hr.festival.bonus.rule</field>
+            <field name="arch" type="xml">
+                <list create="false" delete="false" default_order="sequence, min_months">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="min_months"/>
+                    <field name="max_months" placeholder="-1 = unlimited"/>
+                    <field name="amount_type"/>
+                    <field name="amount_value"/>
+                    <field name="festival_type_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_festival_bonus_rule_view_form" model="ir.ui.view">
+            <field name="name">hr.festival.bonus.rule.form</field>
+            <field name="model">hr.festival.bonus.rule</field>
+            <field name="arch" type="xml">
+                <form string="Bonus Rule" create="festival_type_id.state not in ('approved', 'cancelled')" delete="festival_type_id.state not in ('approved', 'cancelled')" edit="festival_type_id.state not in ('approved', 'cancelled')">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="festival_type_id" options="{'no_create': True}" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                                <field name="name" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                                <field name="sequence" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                                <field name="min_months" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                                <field name="max_months" placeholder="-1 = unlimited" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                            </group>
+                            <group>
+                                <field name="amount_type" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                                <field name="amount_value" readonly="festival_type_id.state in ('approved', 'cancelled')"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_festival_type_view_tree" model="ir.ui.view">
+            <field name="name">hr.festival.type.tree</field>
+            <field name="model">hr.festival.type</field>
+            <field name="arch" type="xml">
+                <list string="Festival Types">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'approved'" decoration-danger="state == 'cancelled'"/>
+                    <field name="active" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_festival_type_view_form" model="ir.ui.view">
+            <field name="name">hr.festival.type.form</field>
+            <field name="model">hr.festival.type</field>
+            <field name="arch" type="xml">
+                <form string="Festival Type" create="state not in ('approved', 'cancelled')" delete="state not in ('approved', 'cancelled')" edit="state not in ('approved', 'cancelled')">
+                    <header>
+                        <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+                                confirm="Are you sure you want to cancel this festival type? It will no longer be available for new payslips."
+                                invisible="state == 'cancelled'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,approved,cancelled"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="action_open_rules" class="oe_stat_button"
+                                icon="fa-list" invisible="rule_count == 0">
+                                <field name="rule_count" widget="statinfo" string="Rules"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name" readonly="state in ('approved', 'cancelled')"/>
+                                <field name="code" readonly="state in ('approved', 'cancelled')"/>
+                                <field name="company_id" groups="base.group_multi_company" readonly="state in ('approved', 'cancelled')"/>
+                                <field name="active" readonly="state in ('approved', 'cancelled')"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Bonus Rules" name="rules">
+                                <field name="rule_ids" readonly="state in ('approved', 'cancelled')" create="state not in ('approved', 'cancelled')" delete="state not in ('approved', 'cancelled')"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_festival_type_action" model="ir.actions.act_window">
+            <field name="name">Festival Types</field>
+            <field name="res_model">hr.festival.type</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Festival Type
+                </p>
+                <p>
+                    Define festival types (Eid-ul-Adha, Eid-ul-Fitr, Christmas, etc.) and their bonus rules.
+                    Rules determine the bonus amount based on employee length of service.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_hr_festival_type"
+                  name="Festival Types"
+                  parent="hr_payroll_community.menu_hr_payroll_community_root"
+                  action="hr_festival_type_action"
+                  sequence="50"/>
+    </data>
+</odoo>

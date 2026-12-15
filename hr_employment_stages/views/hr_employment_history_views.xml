@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Employment Stage History Tree View -->
+        <record id="view_employment_stage_history_tree" model="ir.ui.view">
+            <field name="name">hr.employment.stage.history.tree</field>
+            <field name="model">hr.employment.stage.history</field>
+            <field name="arch" type="xml">
+                <list string="Employment Stage History" decoration-info="is_current == True">
+                    <field name="employee_id"/>
+                    <field name="employment_stage_id"/>
+                    <field name="effective_date"/>
+                    <field name="end_date"/>
+                    <field name="duration_days"/>
+                    <field name="change_type"/>
+                    <field name="changed_by"/>
+                    <field name="is_current"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Employment Stage History Form View -->
+        <record id="view_employment_stage_history_form" model="ir.ui.view">
+            <field name="name">hr.employment.stage.history.form</field>
+            <field name="model">hr.employment.stage.history</field>
+            <field name="arch" type="xml">
+                <form string="Employment Stage History">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="employment_stage_id"/>
+                                <field name="effective_date"/>
+                                <field name="end_date"/>
+                                <field name="is_current"/>
+                            </group>
+                            <group>
+                                <field name="duration_days"/>
+                                <field name="change_type"/>
+                                <field name="changed_by"/>
+                                <field name="change_reason"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Employment Stage History Search View -->
+        <record id="view_employment_stage_history_search" model="ir.ui.view">
+            <field name="name">hr.employment.stage.history.search</field>
+            <field name="model">hr.employment.stage.history</field>
+            <field name="arch" type="xml">
+                <search string="Employment Stage History">
+                    <field name="employee_id"/>
+                    <field name="employment_stage_id"/>
+                    <field name="effective_date"/>
+                    <field name="change_type"/>
+                    <field name="changed_by"/>
+                    <filter string="Current Stages" name="current" domain="[('is_current', '=', True)]"/>
+                    <filter string="Initial Assignments" name="initial" domain="[('change_type', '=', 'initial')]"/>
+                    <filter string="Manual Changes" name="manual" domain="[('change_type', '=', 'manual')]"/>
+                    <filter string="Automatic Progression" name="automatic" domain="[('change_type', '=', 'automatic')]"/>
+                    <filter string="Bulk Assignments" name="bulk" domain="[('change_type', '=', 'bulk')]"/>
+                    <filter string="Data Import" name="import" domain="[('change_type', '=', 'import')]"/>
+                    <filter string="Migration" name="migration" domain="[('change_type', '=', 'migration')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                        <filter string="Stage" name="group_stage" context="{'group_by': 'employment_stage_id'}"/>
+                        <filter string="Change Type" name="group_change_type" context="{'group_by': 'change_type'}"/>
+                        <filter string="Changed By" name="group_changed_by" context="{'group_by': 'changed_by'}"/>
+                        <filter string="Effective Date" name="group_effective_date" context="{'group_by': 'effective_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Employment Stage History Action -->
+        <record id="action_employment_stage_history" model="ir.actions.act_window">
+            <field name="name">Employment Stage History</field>
+            <field name="res_model">hr.employment.stage.history</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_employment_stage_history_search"/>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</odoo>

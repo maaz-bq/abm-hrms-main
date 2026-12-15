@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_friend_service_order_invoice" model="report.paperformat">
+        <field name="name">ZI Bondhu Service Order Invoice (A4)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_friend_service_order_invoice" model="ir.actions.report">
+        <field name="name">ZI Bondhu Invoice</field>
+        <field name="model">friend.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">zi_bondhu_service_order.report_friend_service_order_invoice_document</field>
+        <field name="report_file">zi_bondhu_service_order.report_friend_service_order_invoice_document</field>
+        <field name="print_report_name">(object.name or 'invoice').replace('/', '_')</field>
+        <field name="paperformat_id" ref="paperformat_friend_service_order_invoice"/>
+        <field name="binding_model_id" ref="model_friend_service_order"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('zi_bondhu_service_order.group_friend_service_order_user'))]"/>
+    </record>
+
+    <template id="report_friend_service_order_invoice_document">
+        <t t-set="full_width" t-value="True"/>
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="assets" t-value="doc.env['friend.service.order'].friend_service_order_invoice_assets()"/>
+                <style type="text/css">
+                    @page {
+                        size: A4 portrait;
+                        margin: 0;
+                    }
+                    html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        width: 210mm;
+                        height: auto !important;
+                        min-height: 0 !important;
+                        background: #ffffff;
+                    }
+                    body.o_body_html,
+                    body.o_body_html.container-fluid,
+                    body.o_body_pdf,
+                    body.o_body_pdf.container {
+                        padding: 0 !important;
+                        max-width: none !important;
+                        width: 210mm !important;
+                        margin: 0 !important;
+                    }
+                    .container,
+                    .container-fluid {
+                        padding-left: 0 !important;
+                        padding-right: 0 !important;
+                        max-width: none !important;
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="page zi-sor-invoice">
+                    <style type="text/css">
+                        /* Match Sale Order Quotation (web report.scss / bootstrap_overridden_report):
+                           body 1rem + Lato; title h2 = 2rem; logo o_company_logo_big = 8rem x 16rem */
+                        .zi-sor-invoice {
+                            position: relative;
+                            box-sizing: border-box;
+                            width: 210mm;
+                            min-height: 297mm;
+                            padding: 14mm 16mm 28mm;
+                            font-family: Lato, Helvetica, Arial, sans-serif;
+                            color: #212529;
+                            font-size: 1rem;
+                            line-height: 1.5;
+                            background: #ffffff;
+                        }
+                        .zi-sor-invoice * {
+                            box-sizing: border-box;
+                        }
+                        .zi-sor-invoice .zi-header-table {
+                            width: 100%;
+                            margin-bottom: 1rem;
+                            border-collapse: collapse;
+                        }
+                        .zi-sor-invoice .zi-header-table td {
+                            vertical-align: middle;
+                            padding: 0;
+                        }
+                        .zi-sor-invoice .zi-title {
+                            font-size: 2rem;
+                            font-weight: 500;
+                            letter-spacing: normal;
+                            text-align: left;
+                            line-height: 1.2;
+                            display: block;
+                            margin: 0;
+                        }
+                        .zi-sor-invoice .zi-logo-cell {
+                            text-align: right;
+                            width: 48%;
+                            vertical-align: middle;
+                        }
+                        .zi-sor-invoice .zi-logo,
+                        .zi-sor-invoice .o_company_logo_big {
+                            max-height: 8rem;
+                            max-width: 16rem;
+                            display: inline-block;
+                            vertical-align: middle;
+                        }
+                        .zi-sor-invoice .zi-doc-number {
+                            font-size: 2rem;
+                            font-weight: 500;
+                            line-height: 1.2;
+                            margin: 0 0 0.25rem;
+                        }
+                        .zi-sor-invoice .zi-ticket-number {
+                            font-size: 1rem;
+                            font-weight: 400;
+                            color: #212529;
+                            margin: 0 0 1rem;
+                            line-height: 1.5;
+                        }
+                        .zi-sor-invoice .zi-meta {
+                            width: 100%;
+                            margin-bottom: 1.5rem;
+                            border-collapse: collapse;
+                        }
+                        .zi-sor-invoice .zi-meta td {
+                            padding: 0.125rem 0;
+                            vertical-align: top;
+                            font-size: 1rem;
+                        }
+                        .zi-sor-invoice .zi-meta .zi-label {
+                            width: 1%;
+                            white-space: nowrap;
+                            font-weight: 700;
+                            padding-right: 0.5rem;
+                        }
+                        .zi-sor-invoice .zi-section-title {
+                            font-weight: 700;
+                            font-size: 1rem;
+                            margin: 0.5rem 0 0.75rem;
+                        }
+                        .zi-sor-invoice .zi-lines {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 0.75rem;
+                            table-layout: fixed;
+                        }
+                        .zi-sor-invoice .zi-lines th {
+                            text-align: left;
+                            border: none;
+                            padding: 0.25rem 0.25rem 0.5rem;
+                            font-size: 1rem;
+                            font-weight: 700;
+                        }
+                        .zi-sor-invoice .zi-lines td {
+                            padding: 0.25rem;
+                            border: none;
+                            vertical-align: top;
+                            font-size: 1rem;
+                            word-wrap: break-word;
+                        }
+                        .zi-sor-invoice .zi-lines .zi-col-product { width: 40%; }
+                        .zi-sor-invoice .zi-lines .zi-col-qty { width: 12%; text-align: right; }
+                        .zi-sor-invoice .zi-lines .zi-col-price { width: 16%; text-align: right; }
+                        .zi-sor-invoice .zi-lines .zi-col-tax { width: 16%; text-align: right; }
+                        .zi-sor-invoice .zi-lines .zi-col-amt { width: 16%; text-align: right; }
+                        .zi-sor-invoice .zi-lines th.zi-col-qty,
+                        .zi-sor-invoice .zi-lines th.zi-col-price,
+                        .zi-sor-invoice .zi-lines th.zi-col-tax,
+                        .zi-sor-invoice .zi-lines th.zi-col-amt {
+                            text-align: right;
+                        }
+                        .zi-sor-invoice .zi-totals-wrap {
+                            width: 100%;
+                            margin-top: 0.5rem;
+                        }
+                        .zi-sor-invoice .zi-totals {
+                            width: 48%;
+                            margin-left: auto;
+                            border-collapse: collapse;
+                        }
+                        .zi-sor-invoice .zi-totals td {
+                            padding: 0.125rem 0;
+                            font-size: 1rem;
+                        }
+                        .zi-sor-invoice .zi-totals .zi-totals-label {
+                            text-align: left;
+                            font-weight: 700;
+                            white-space: nowrap;
+                            padding-right: 1rem;
+                        }
+                        .zi-sor-invoice .zi-totals .zi-totals-value {
+                            text-align: right;
+                            font-weight: 700;
+                            white-space: nowrap;
+                        }
+                        .zi-sor-invoice .zi-totals .zi-totals-payable .zi-totals-label,
+                        .zi-sor-invoice .zi-totals .zi-totals-payable .zi-totals-value {
+                            padding-top: 0.25rem;
+                        }
+                        .zi-sor-invoice .zi-footer {
+                            position: absolute;
+                            left: 16mm;
+                            right: 16mm;
+                            bottom: 14mm;
+                            text-align: center;
+                        }
+                        .zi-sor-invoice .zi-helpline img {
+                            max-height: 4.5rem;
+                            max-width: 21rem;
+                        }
+                    </style>
+
+                    <table class="zi-header-table">
+                        <tr>
+                            <td style="vertical-align: middle;">
+                                <div class="zi-title">ZI BONDHU</div>
+                            </td>
+                            <td class="zi-logo-cell" style="vertical-align: middle;">
+                                <t t-if="assets.get('logo')">
+                                    <img
+                                        t-att-src="image_data_uri(assets['logo'])"
+                                        class="zi-logo o_company_logo_big"
+                                        alt="ZI Bondhu"
+                                    />
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="zi-doc-number"><span t-esc="doc.name"/></div>
+                    <div class="zi-ticket-number"><span t-esc="doc._invoice_ticket_number()"/></div>
+                    <div t-if="doc.payer_type == 'company'" class="zi-ticket-number">
+                        Company service charge. Paid by the company. Do not collect this amount from the customer.
+                    </div>
+                    <div t-if="doc.state == 'cancelled'" class="zi-ticket-number" style="font-weight: 700;">
+                        CANCELLED
+                    </div>
+
+                    <table class="zi-meta">
+                        <tr>
+                            <td class="zi-label">Customer:</td>
+                            <td><span t-esc="doc._invoice_customer_name()"/></td>
+                        </tr>
+                        <tr>
+                            <td class="zi-label">Phone:</td>
+                            <td><span t-esc="doc._invoice_customer_phone()"/></td>
+                        </tr>
+                        <tr>
+                            <td class="zi-label">Address:</td>
+                            <td><span t-esc="doc._invoice_customer_address()"/></td>
+                        </tr>
+                        <tr>
+                            <td class="zi-label">Product warranty check:</td>
+                            <td><span t-esc="doc._invoice_warranty_label()"/></td>
+                        </tr>
+                    </table>
+
+                    <div class="zi-section-title">Services / Products</div>
+                    <table class="zi-lines">
+                        <thead>
+                            <tr>
+                                <th class="zi-col-product">Product</th>
+                                <th class="zi-col-qty">Quantity</th>
+                                <th class="zi-col-price">Unit Price</th>
+                                <th class="zi-col-tax">Taxes</th>
+                                <th class="zi-col-amt">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="doc.line_ids" t-as="line">
+                                <td class="zi-col-product">
+                                    <span t-esc="doc._invoice_line_name(line)"/>
+                                </td>
+                                <td class="zi-col-qty">
+                                    <span t-esc="'%.2f' % line.quantity"/>
+                                </td>
+                                <td class="zi-col-price">
+                                    <span t-esc="'%.2f' % line.price_unit"/>
+                                </td>
+                                <td class="zi-col-tax">
+                                    <span t-esc="doc._invoice_line_taxes(line)"/>
+                                </td>
+                                <td class="zi-col-amt">
+                                    <span t-esc="doc._invoice_amount_display(line.price_subtotal)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="zi-totals-wrap">
+                        <table class="zi-totals">
+                            <tr>
+                                <td class="zi-totals-label">Untaxed Amount:</td>
+                                <td class="zi-totals-value">
+                                    <span t-esc="doc._invoice_amount_display(doc.amount_untaxed)"/>
+                                </td>
+                            </tr>
+                            <tr t-if="doc.amount_tax">
+                                <td class="zi-totals-label">Taxes:</td>
+                                <td class="zi-totals-value">
+                                    <span t-esc="doc._invoice_amount_display(doc.amount_tax)"/>
+                                </td>
+                            </tr>
+                            <tr class="zi-totals-payable">
+                                <td class="zi-totals-label">
+                                    <t t-if="doc.payer_type == 'company'">Company charge:</t>
+                                    <t t-else="">Total Payable:</t>
+                                </td>
+                                <td class="zi-totals-value">
+                                    <span t-esc="doc._invoice_amount_display(doc.amount_total)"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="zi-footer">
+                        <div class="zi-helpline" t-if="assets.get('helpline')">
+                            <img
+                                t-att-src="image_data_uri(assets['helpline'])"
+                                alt="Call For Service 09644800800"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

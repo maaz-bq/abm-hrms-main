@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_ot_requisition_user,hr_ot_requisition_user,model_hr_ot_requisition,base.group_user,1,1,1,1
+access_hr_ot_requisition_hr_officer,hr_ot_requisition_hr_officer,model_hr_ot_requisition,hr_attendance.group_hr_attendance_officer,1,1,1,1
+access_hr_ot_requisition_hod,hr_ot_requisition_hod,model_hr_ot_requisition,hr_attendance.group_hr_attendance_officer,1,1,1,1
+
+access_hr_employee_ot_approbation,hr_employee_ot_approbation_approbation,model_hr_employee_ot_approbation,base.group_user,1,1,1,0
+access_hr_employee_ot_approbation_user,hr_employee_ot_approbation_user,model_hr_employee_ot_approbation,hr.group_hr_user,1,1,1,1
+access_hr_employee_ot_approbation_manager,hr_employee_ot_approbation_manager,model_hr_employee_ot_approbation,hr.group_hr_manager,1,1,1,1
+

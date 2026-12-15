@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="friend_media_token_ttl" model="ir.config_parameter">
+        <field name="key">friend_app.media_token_ttl</field>
+        <field name="value">900</field>
+    </record>
+</odoo>

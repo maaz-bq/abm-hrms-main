@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="hr_employee_tour_tree_view" model="ir.ui.view">
+			<field name="name">hr.employee.tour.tree</field>
+			<field name="model">hr.employee.tour</field>
+			<field name="arch" type="xml">
+				<list decoration-danger="state == 'refuse'" decoration-info="state == 'draft'"
+					string="Employee Tour Approvals">
+					<field name="employee_id" />
+					<field name="department_id" />
+					<field name="display_name" />
+					<field name="span_of_tour" />
+					<field name="date_from" />
+					<field name="date_to" />
+					<field name="tour_duration" />
+					<field name="state" />
+					<field name="user_id" invisible="1" />
+					<field name="message_needaction" invisible="1" />
+				</list>
+			</field>
+		</record>
+		<record id="hr_employee_tour_form_view" model="ir.ui.view">
+			<field name="name">hr.employee.tour.form</field>
+			<field name="model">hr.employee.tour</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+						<button name="action_approve" string="Approve" type="object" class="oe_highlight" groups="hr_attendance.group_hr_attendance_officer,hr_attendance.group_hr_attendance_manager" invisible="state != 'confirm'"/>
+						<button name="action_refuse" string="Refuse" type="object" groups="hr_attendance.group_hr_attendance_officer,hr_attendance.group_hr_attendance_manager" invisible="state not in ('confirm', 'validate')"/>
+						<button name="action_draft" string="Reset to Draft" type="object" invisible="state not in ('cancel', 'refuse')"/>
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,confirm,validate" />
+					</header>
+					<sheet>
+						<group colspan="2">
+							<!-- Column 1 -->
+							<group>
+								<field name="employee_id" />
+								<field name="reason" />
+								<field name="span_of_tour" widget="radio" />
+								<!-- SHORT TOUR -->
+								<label for="short_tour_time_from" string="Short Tour Duration" invisible="span_of_tour == 'long'"/>
+								<div class="o_row" invisible="span_of_tour == 'long'">
+									<span class="text-muted">From</span>
+									<field name="short_tour_time_from" class="oe_inline"
+										readonly="state not in ('draft', 'confirm')"
+										required="short_tour_time_from == False or short_tour_time_to == False"
+										invisible="span_of_tour == 'long'"
+										widget="daterange"
+										options="{'related_end_date': 'short_tour_time_to'}" />
+									<span class="text-muted">To</span>
+									<field name="short_tour_time_to" class="oe_inline"
+										readonly="state not in ('draft', 'confirm')"
+										required="short_tour_time_from == False or short_tour_time_to == False"
+										invisible="span_of_tour == 'long'"
+										widget="daterange"
+										options="{'related_end_date': 'short_tour_time_to'}" />
+								</div>
+
+								<label for="date_from" string="Long Tour Duration" invisible="span_of_tour == 'short'"/>
+								<div class="o_row" invisible="span_of_tour == 'short'">
+									<span class="text-muted">From</span>
+									<field name="date_from" class="oe_inline"
+										readonly="state not in ('draft', 'confirm')"
+										required="date_from == False or date_to == False"
+										invisible="span_of_tour == 'short'"
+										widget="daterange" options="{'related_end_date': 'date_to'}" />
+									<span class="text-muted">To</span>
+									<field name="date_to" class="oe_inline"
+										readonly="state not in ('draft', 'confirm')"
+										required="date_from == False or date_to == False"
+										invisible="span_of_tour == 'short'"
+										widget="daterange"
+										options="{'related_end_date': 'date_from'}" />
+								</div>
+
+								<field name="type_of_tour" widget="radio" />
+								<field name="address_during_tour" invisible="span_of_tour != 'long'"/>
+								<field name="supporting_employee" />
+							</group>
+							<!-- Column 2 -->
+							<group>
+								<field name="display_name" invisible="1" />
+								<field name="department_id" />
+								<field name="manager_id" />
+								<field name="mobile_phone" />
+								<field name="job_id" />
+								<field name="work_location_id" />
+								<field name="tour_duration" />
+							</group>
+						</group>
+
+						<notebook>
+							<page string="HRM Comment" name="hrm_comment">
+								<field name="can_edit_hrm_comment" invisible="1" />
+								<field name="hrm_comment" widget="html" readonly="not can_edit_hrm_comment" />
+							</page>
+						</notebook>
+
+					</sheet>
+					<chatter />
+				</form>
+			</field>
+		</record>
+		<record id="hr_employee_tour_search_view" model="ir.ui.view">
+			<field name="name">hr.employee.tour.search</field>
+			<field name="model">hr.employee.tour</field>
+			<field name="arch" type="xml">
+				<search string="Employee Tour">
+					<field name="employee_id"/>
+					<field name="department_id"/>
+					<filter name="my_tours" string="My Tours" domain="[('employee_id.user_id', '=', uid)]"/>
+					<group expand="0" string="Group By">
+						<filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+						<filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+						<filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+					</group>
+					<searchpanel>
+						<field name="company_id" icon="fa-building" enable_counters="1"/>
+						<field name="state" icon="fa-tasks" enable_counters="1"/>
+					</searchpanel>
+				</search>
+			</field>
+		</record>
+
+		<record id="action_hr_employee_tour" model="ir.actions.act_window">
+			<field name="name">Employee Tour</field>
+			<field name="res_model">hr.employee.tour</field>
+			<field name="view_mode">list,form</field>
+			<field name="view_id" ref="hr_employee_tour.hr_employee_tour_tree_view" />
+			<field name="search_view_id" ref="hr_employee_tour.hr_employee_tour_search_view"/>
+		</record>
+		<menuitem id="menu_hr_employee_tour" name="Employee Tour"
+			parent="hr_attendance.menu_hr_attendance_root"
+			sequence="30"
+			action="action_hr_employee_tour"
+			groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+	</data>
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Attendance officers: Holidays Approvers chain + own only (not whole OU). -->
+    <record id="rule_manual_attendance_officer_supervised" model="ir.rule">
+        <field name="name">Manual Attendance: Officer supervised employees</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance"/>
+        <field name="domain_force">['|',
+            ('employee_id.user_id', '=', user.id),
+            ('employee_id.holidays_approvers.approver.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+
+    <record id="rule_manual_attendance_batches_officer_supervised" model="ir.rule">
+        <field name="name">Manual Attendance Batches: Officer supervised employees</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance_batches"/>
+        <field name="domain_force">['|',
+            ('employee_id.user_id', '=', user.id),
+            ('employee_id.holidays_approvers.approver.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+
+    <!-- Staged approvers: company-wide batches (All Manual Attendance Batches menu). -->
+    <record id="rule_manual_attendance_batches_hr_approver" model="ir.rule">
+        <field name="name">Manual Attendance Batches: Staged Approvers</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance_batches"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[
+            (4, ref('hr_staged_approval.group_hr_approver')),
+            (4, ref('hr_staged_approval.group_audit_approver')),
+            (4, ref('hr_staged_approval.group_head_hr_approver')),
+        ]"/>
+    </record>
+
+    <!-- Batch form embeds line_ids (hr.manual.attendance). Without this, approvers
+         see the batch header but an empty Manual Attendance tab. -->
+    <record id="rule_manual_attendance_hr_approver" model="ir.rule">
+        <field name="name">Manual Attendance: Staged Approvers</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance"/>
+        <field name="domain_force">[('employee_id.company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[
+            (4, ref('hr_staged_approval.group_hr_approver')),
+            (4, ref('hr_staged_approval.group_audit_approver')),
+            (4, ref('hr_staged_approval.group_head_hr_approver')),
+        ]"/>
+    </record>
+
+    <record id="rule_manual_attendance_batches_staged_company_fence" model="ir.rule">
+        <field name="name">Manual Attendance Batches: Limit staged approvers to allowed companies</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance_batches"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.is_staged_approver() else [(1, '=', 1)]</field>
+        <field name="global" eval="True"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_manual_attendance_staged_company_fence" model="ir.rule">
+        <field name="name">Manual Attendance: Limit staged approvers to allowed companies</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance"/>
+        <field name="domain_force">[('employee_id.company_id', 'in', company_ids)] if user.is_staged_approver() else [(1, '=', 1)]</field>
+        <field name="global" eval="True"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Tour batches: staged approvers only (no supervisor / plain officer access). -->
+    <record id="rule_manual_attendance_batches_tour_approver" model="ir.rule">
+        <field name="name">Tour Attendance Batches: Staged Approvers</field>
+        <field name="model_id" ref="hr_manual_attendance.model_hr_manual_attendance_batches_tour"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[
+            (4, ref('hr_staged_approval.group_hr_approver')),
+            (4, ref('hr_staged_approval.group_audit_approver')),
+            (4, ref('hr_staged_approval.group_head_hr_approver')),
+        ]"/>
+    </record>
+
+    <!-- Staged approvers imply Attendance Officer, whose core rule only allows
+         attendance_manager_id. Open hr.attendance for all employees in the
+         user's companies (global multi-company rule still applies). -->
+    <record id="rule_hr_attendance_staged_approver_company" model="ir.rule">
+        <field name="name">Attendances: Staged Approvers (company employees)</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[
+            (4, ref('hr_staged_approval.group_hr_approver')),
+            (4, ref('hr_staged_approval.group_audit_approver')),
+            (4, ref('hr_staged_approval.group_head_hr_approver')),
+        ]"/>
+    </record>
+</odoo>

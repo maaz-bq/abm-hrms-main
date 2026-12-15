@@ -1,0 +1,10 @@
+<odoo>
+    <menuitem id="employee_leave_report_menu"
+              name="Employee Leave Report"
+              parent="hr_holidays.menu_hr_holidays_report"
+              action="employee_leave_report_wizard_action"/>
+    <menuitem id="management_leave_report_menu"
+              name="Employee Leave Report (Managerial)"
+              parent="hr_holidays.menu_hr_holidays_report"
+              action="management_leave_report_wizard_action"/>
+</odoo>

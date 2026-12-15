@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	<data>
+
+		<menuitem id="hr_attendance.menu_hr_attendance_root" name="Attendances" sequence="90" groups="hr_attendance.group_hr_attendance_own_reader,base.group_user" web_icon="hr_attendance,static/description/icon.png"/>
+		<menuitem id="hr_attendance.menu_hr_attendance_manage_attendances" name="Manage Attendances" parent="hr_attendance.menu_hr_attendance_root" sequence="2" groups="hr.group_hr_manager"/>
+
+
+		<!-- Tree View -->
+		<record id="hr_manual_attendance_tree" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_tree</field>
+			<field name="model">hr.manual.attendance</field>
+			<field name="arch" type="xml">
+				<list string="HR Manual Attendance" create="false" edit="false">
+					<field name= "employee_id" />
+					<field name="department_id" />
+					<field name="check_in" />
+					<field name="check_out" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record id="hr_manual_attendance_form" model="ir.ui.view">
+			<field name="name">hr_manual_attendance_form</field>
+			<field name="model">hr.manual.attendance</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="HR Manual Attendance" delete ="0" create="false" edit ="false">
+					<header>
+						<button string="Confirm" name="action_confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+						<field name="current_user_is_approver" invisible="True" />
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Validate" name="action_validate" type="object" class="oe_highlight" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'confirm'"/>
+						<button string="Refuse" name="action_refuse" type="object" invisible="not current_user_is_approver or state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="hr_attendance.group_hr_attendance_officer" invisible="state != 'confirm'"/>
+						<button string="Reset to Draft" name="action_draft" type="object" groups="base_technical_features.group_technical_features" invisible="state != 'validate'"/>
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirm,validate"/>
+					</header>
+
+					<sheet>
+						<group>
+							<group>
+								<field name="employee_id" readonly="state != 'draft' or my_menu_check == True" options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}"/>
+								<field name="department_id" readonly="state in ['validate', 'confirm', 'draft']"/>
+							</group>
+							<group>
+								<field name="sign_type" readonly="state in ['validate', 'confirm']"/>
+								<field name="check_in" readonly="state in ['validate', 'confirm']" invisible="sign_type == 'sign_out'" required="sign_type != 'sign_out'"/>
+								<field name="check_out" readonly="state in ['validate', 'confirm']" invisible="sign_type == 'sign_in'" required="sign_type != 'sign_in'"/>
+								<field name="is_it_official" readonly="state in ['validate', 'confirm']"/>
+								<field name="my_menu_check" invisible="True"/>
+								<field name="pending_approver" groups="hr.group_hr_attendance_officer"/>
+							</group>
+							<field name="reason" nolabel="1" colspan="4" placeholder="Add a reason..." readonly="state in ['validate', 'confirm']"/>
+						</group>
+						<notebook>
+							<page string="Approbations" groups="hr.group_hr_attendance_officer">
+								<field name="approbations_ids" groups="hr.group_hr_attendance_officer">
+									<list>
+										<field name="approver" />
+										<field name="date" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</sheet>
+
+					<chatter />
+				</form>
+			</field>
+		</record>
+		<!--search view-->
+		<record id="view_hr_manual_attendance_filter" model="ir.ui.view">
+            <field name="name">hr.manual.attendance.filter</field>
+            <field name="model">hr.manual.attendance</field>
+			<field name="arch" type="xml">
+				<search string="Search Pending Manual Attendances">
+					<field name="employee_id"/>
+                    <field name="department_id"/>
+					<filter name ='my_approval' string="My Approval" domain="[('pending_approver.user_id','=',uid)]"/>
+				</search>
+            </field>
+        </record>
+
+		<record id="hr_manual_attendance" model="ir.actions.act_window">
+			<field name="name">Manual Attendances</field>
+			<field name="res_model">hr.manual.attendance</field>
+			<field name="view_mode">list,form</field>
+		</record>
+
+		<record id="hr_my_attendance" model="ir.actions.act_window">
+			<field name="name">My Attendances</field>
+			<field name="res_model">hr.manual.attendance</field>
+			<field name="domain">[('employee_id.user_id', '=', uid)]</field>
+			<field name="context">{'default_my_menu_check': True}</field>
+<!--			<field name="create">false</field>-->
+			<field name="view_mode">list,form</field>
+		</record>
+
+		<record id="hr_pandding_attendance" model="ir.actions.act_window">
+			<field name="name">Pending Manual Attendances</field>
+			<field name="res_model">hr.manual.attendance</field>
+			<field name="domain">[('state','in',['confirm'])]</field>
+			<field name="view_mode">list,form</field>
+			<field name="context" eval="{'search_default_my_approval':1}"/>
+            <field name="search_view_id" ref="view_hr_manual_attendance_filter" />
+		</record>
+
+		<!-- Menu Item -->
+		<menuitem id="menu_hr_manual_attendance" name="Manual Attendances" parent="hr_attendance.menu_hr_attendance_root"
+				  sequence="15"/>
+		<!--<menuitem id="menu_my_attendance" name="My Attendances" parent="menu_hr_manual_attendance"-->
+				  <!--sequence="5" action="hr_my_attendance"/>-->
+		<!--<menuitem id="menu_pending_attendance" name="Pending Approvals" parent="menu_hr_manual_attendance"-->
+				  sequence="10" action="hr_pandding_attendance" groups="base.group_user"/>
+		<menuitem id="menu_manual_attendance" name="Manual Attendances" parent="menu_hr_manual_attendance"
+				  sequence="15" action="hr_manual_attendance"/>
+	</data>
+</odoo>

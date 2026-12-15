@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zi_salary_journal_load_defaults_form" model="ir.ui.view">
+        <field name="name">zi.salary.journal.load.defaults.form</field>
+        <field name="model">zi.salary.journal.load.defaults</field>
+        <field name="arch" type="xml">
+            <form string="Load salary journal defaults">
+                <group>
+                    <field name="company_ids" widget="many2many_tags"
+                             options="{'no_create': True}"/>
+                </group>
+                <div class="text-muted mb-3">
+                    Water Birds Limited gets the WBL chart. ABM Engineering
+                    Limited gets the AEL chart (JRVR1, CPVR1, BPVR1). Green Dot
+                    Limited gets the GDL chart (JRV, BPV, CPV). Any other
+                    company is skipped. Missing accrual maps, layouts, bank maps,
+                    and cash boxes are created. Existing rows are never replaced.
+                    Re-run after adding structures, departments, or banks.
+                </div>
+                <footer>
+                    <button name="action_load" type="object" string="Load defaults"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zi_salary_journal_load_defaults" model="ir.actions.act_window">
+        <field name="name">Load salary journal defaults</field>
+        <field name="res_model">zi.salary.journal.load.defaults</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Settings → Technical (developer mode). Restricted to Settings admins. -->
+    <menuitem id="menu_zi_salary_journal_load_defaults"
+              name="Load salary journal defaults"
+              parent="base.menu_custom"
+              action="action_zi_salary_journal_load_defaults"
+              sequence="95"
+              groups="base.group_system"/>
+</odoo>

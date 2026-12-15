@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Officers: only own + Holidays Approvers chain (same scope as Supervised Time Off).
+         Manager / staged approver rules below OR with this so those users still see all. -->
+    <record id="hr_holidays.hr_leave_allocation_rule_officer_read" model="ir.rule">
+        <field name="name">Allocations: officer read supervised + self</field>
+        <field name="domain_force">[
+            '|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.holidays_approvers.approver.user_id', '=', user.id),
+        ]</field>
+    </record>
+
+    <record id="hr_holidays.hr_leave_allocation_rule_officer_update" model="ir.rule">
+        <field name="name">Allocations: officer create/write supervised + self</field>
+        <field name="domain_force">[
+            '|',
+                '&amp;',
+                    ('employee_id.user_id', '=', user.id),
+                    ('state', '!=', 'validate'),
+                ('employee_id.holidays_approvers.approver.user_id', '=', user.id),
+        ]</field>
+    </record>
+
+    <!-- Staged approvers: same company-wide visibility as All Time Off -->
+    <record id="hr_leave_allocation_rule_hr_approver" model="ir.rule">
+        <field name="name">Allocations: HR Approver all</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_staged_approval.group_hr_approver'))]"/>
+    </record>
+
+    <record id="hr_leave_allocation_rule_audit_approver" model="ir.rule">
+        <field name="name">Allocations: Audit Approver all</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_staged_approval.group_audit_approver'))]"/>
+    </record>
+
+    <record id="hr_leave_allocation_rule_head_hr_approver" model="ir.rule">
+        <field name="name">Allocations: Head of HR Approver all</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_staged_approval.group_head_hr_approver'))]"/>
+    </record>
+
+    <!--
+      NOTE: officer_read / officer_update / create ACLs also target hr_holidays.*
+      xmlids under noupdate=1. Domains and perm_create are forced on install/upgrade by
+      hooks.force_officer_allocation_rules (post_init + migrations).
+    -->
+</odoo>

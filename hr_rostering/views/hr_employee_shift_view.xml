@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_employee_shift_form" model="ir.ui.view">
+        <field name="name">hr.employee.shift.form</field>
+        <field name="model">hr.employee.shift</field>
+        <field name="arch" type="xml">
+            <form string="Shifting Employee">
+                <sheet>
+                    <label for="employee_id"/>
+                    <h1>
+                        <field name="employee_id" />
+                    </h1>
+                    <separator string="Employee Shift History"/>
+                    <field name="shift_emp_ids">
+                        <list create='true' editable='bottom'>
+                            <field name='shift_id'/>
+                            <field name="employee_id" invisible="1" />
+                            <field name='effective_from'/>
+                            <field name='effective_end'/>
+                        </list>
+                        <form>
+                            <field name='shift_id'/>
+                            <field name="employee_id" invisible="1" />
+                            <field name='effective_from'/>
+                            <field name='effective_end'/>
+                        </form>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_employee_shift_list" model="ir.ui.view">
+        <field name="name">hr.employee.shift.list</field>
+        <field name="model">hr.employee.shift</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id" />
+                <field name="shift_emp_ids"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_shift_employee" model="ir.actions.act_window">
+        <field name="name">Assign Employee</field>
+        <field name="res_model">hr.employee.shift</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hr_shift_employee"
+              name="Assign Employee"
+              parent="main_menu_hr_shifting"
+              sequence="2" action="action_hr_shift_employee"
+              groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+</odoo>

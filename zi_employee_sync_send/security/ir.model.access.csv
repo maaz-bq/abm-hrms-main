@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zi_employee_sync_send_wizard_manager,zi.employee.sync.send.wizard manager,model_zi_employee_sync_send_wizard,hr.group_hr_manager,1,1,1,1

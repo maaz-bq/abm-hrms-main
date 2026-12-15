@@ -1,0 +1,67 @@
+<odoo>
+    <record id="rule_ot_requisition_for_emp" model="ir.rule">
+        <field name="name">OT Requisition(General Employee)</field>
+        <field name="model_id" ref="model_hr_ot_requisition"/>
+        <field name="domain_force">['|',('employee_id.user_id','=',user.id),('employee_id','child_of',[e.id for e in user.employee_ids])]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+
+    <record id="hr_ot_requisition_for_dept_manager" model="ir.rule">
+        <field name="name">OT Requisition Permission for Department Manager</field>
+        <field name="model_id" ref="model_hr_ot_requisition"/>
+        <field name="domain_force">['|',('employee_id.parent_id','in',[e.id for e in user.employee_ids]),
+            ('employee_id','child_of',[e.id for e in user.employee_ids])]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4,ref('hr_attendance.group_hr_attendance_manager'))]"/>
+<!--        <field name="groups" eval="[(4,ref('gbs_application_group.group_dept_manager'))]"/>   module, group missing v-15-->
+    </record>
+
+    <!-- Attendance officers approve OT for the employees they supervise; the general
+         employee rule above only covers own records and the parent_id chain, so without
+         this an officer who is not the employee's manager sees nothing. Domain mirrors
+         hr_manual_attendance_staged.rule_manual_attendance_batches_officer_supervised. -->
+    <record id="rule_ot_requisition_officer_supervised" model="ir.rule">
+        <field name="name">OT Requisition: Officer supervised employees</field>
+        <field name="model_id" ref="model_hr_ot_requisition"/>
+        <field name="domain_force">['|', '|',
+            ('employee_id.default_operating_unit_id', '=', False),
+            ('employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids),
+            ('employee_id.holidays_approvers.approver.user_id', '=', user.id)
+        ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+
+    <record id="rule_ot_requisition_hr_manager" model="ir.rule">
+        <field name="name">OT Requisition(HR Manager)</field>
+        <field name="model_id" ref="model_hr_ot_requisition"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4,ref('hr_attendance.group_hr_attendance_manager'))]"/>
+    </record>
+
+<!--    <record id="hr_ot_requisition_rule_holidays_officer" model="ir.rule">-->
+<!--        <field name="name">HR OT Requisition(Multi Operating Unit)</field>-->
+<!--        <field name="model_id" ref="model_hr_ot_requisition"/>-->
+<!--        <field name="domain_force">[('employee_id.operating_unit_id.id','in',user.operating_unit_ids.ids)]</field>-->
+<!--        <field name="perm_read" eval="True" />-->
+<!--        <field name="perm_create" eval="True"/>-->
+<!--        <field name="perm_write" eval="True"/>-->
+<!--        <field name="perm_unlink" eval="True"/>-->
+<!--        <field name="groups" eval="[(4,ref('hr_attendance.group_hr_attendance_user'))]"/>-->
+<!--    </record>-->
+
+</odoo>

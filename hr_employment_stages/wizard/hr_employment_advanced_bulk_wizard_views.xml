@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Advanced Bulk Wizard Form View -->
+        <record id="view_hr_employment_advanced_bulk_wizard_form" model="ir.ui.view">
+            <field name="name">hr.employment.advanced.bulk.wizard.form</field>
+            <field name="model">hr.employment.stage.advanced.bulk.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Advanced Bulk Employment Stage Change">
+                    <sheet>
+                        <group>
+                            <field name="new_stage_id"/>
+                            <field name="effective_date_type"/>
+                            <field name="custom_effective_date" invisible="1"/>
+                            <field name="change_reason"/>
+                        </group>
+                        <group>
+                            <field name="filter_criteria"/>
+                            <field name="company_filter_ids"/>
+                            <field name="department_filter_ids"/>
+                            <field name="employment_status_filter"/>
+                            <field name="hire_date_from"/>
+                            <field name="hire_date_to"/>
+                            <field name="custom_domain"/>
+                        </group>
+                        <group>
+                            <field name="batch_size"/>
+                            <field name="max_workers"/>
+                            <field name="use_queue"/>
+                        </group>
+                        <group>
+                            <field name="employee_status_summary" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Advanced Bulk Wizard Action -->
+        <record id="action_hr_employment_advanced_bulk_wizard" model="ir.actions.act_window">
+            <field name="name">Advanced Bulk Employment Stage Change</field>
+            <field name="res_model">hr.employment.stage.advanced.bulk.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

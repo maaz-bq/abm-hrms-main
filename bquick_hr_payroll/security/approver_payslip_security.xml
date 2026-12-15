@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hidden. HR Approver, Audit Approver, and Head of HR Approver imply it. -->
+    <record id="group_staged_approver_payslip_reader" model="res.groups">
+        <field name="name">Staged approver payslip reader</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="hr_staged_approval.group_hr_approver" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+    </record>
+    <record id="hr_staged_approval.group_audit_approver" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+    </record>
+    <record id="hr_staged_approval.group_head_hr_approver" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+    </record>
+
+    <record id="hr_payroll_community.menu_department_tree" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+    </record>
+
+    <!-- Company is already a global rule on hr.payslip. -->
+    <record id="rule_payslip_staged_approver_operating_unit" model="ir.rule">
+        <field name="name">Payslip: staged approver operating units</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_payslip"/>
+        <field name="domain_force">[('employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_payslip_line_staged_approver_operating_unit" model="ir.rule">
+        <field name="name">Payslip line: staged approver operating units</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_payslip_line"/>
+        <field name="domain_force">['&amp;', ('slip_id.employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids), '|', ('slip_id.company_id', '=', False), ('slip_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_payslip_worked_days_staged_approver_operating_unit" model="ir.rule">
+        <field name="name">Payslip worked days: staged approver operating units</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_payslip_worked_days"/>
+        <field name="domain_force">['&amp;', ('payslip_id.employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids), '|', ('payslip_id.company_id', '=', False), ('payslip_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_payslip_input_staged_approver_operating_unit" model="ir.rule">
+        <field name="name">Payslip input: staged approver operating units</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_payslip_input"/>
+        <field name="domain_force">['&amp;', ('payslip_id.employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids), '|', ('payslip_id.company_id', '=', False), ('payslip_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_contract_staged_approver_operating_unit" model="ir.rule">
+        <field name="name">Contract: staged approver operating units</field>
+        <field name="model_id" ref="hr_contract.model_hr_contract"/>
+        <field name="domain_force">['&amp;', ('employee_id.default_operating_unit_id', 'in', user.operating_unit_ids.ids), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_staged_approver_payslip_reader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

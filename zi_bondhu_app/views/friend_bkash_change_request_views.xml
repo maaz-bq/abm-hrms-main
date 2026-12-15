@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_friend_bkash_change_request_list" model="ir.ui.view">
+        <field name="name">friend.bkash.change.request.list</field>
+        <field name="model">friend.bkash.change.request</field>
+        <field name="arch" type="xml">
+            <list
+                string="bKash change requests"
+                decoration-warning="state == 'pending'"
+                decoration-success="state == 'approved'"
+                decoration-danger="state == 'rejected'"
+            >
+                <field name="name" />
+                <field name="user_id" />
+                <field name="request_type" />
+                <field name="state" />
+                <field name="old_number" />
+                <field name="new_number" />
+                <field name="old_account_type" />
+                <field name="new_account_type" />
+                <field name="requested_at" />
+                <field name="reviewed_by_id" />
+                <field name="reviewed_at" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_friend_bkash_change_request_form" model="ir.ui.view">
+        <field name="name">friend.bkash.change.request.form</field>
+        <field name="model">friend.bkash.change.request</field>
+        <field name="arch" type="xml">
+            <form string="bKash change request">
+                <header>
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        invisible="state != 'pending'"
+                        groups="base.group_erp_manager"
+                    />
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Reject"
+                        invisible="state != 'pending'"
+                        groups="base.group_erp_manager"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected,cancelled" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="state != 'pending'" />
+                            <field name="request_type" readonly="1" />
+                            <field name="old_number" readonly="1" />
+                            <field name="new_number" readonly="state != 'pending'" />
+                            <field name="old_account_type" readonly="1" />
+                            <field name="new_account_type" readonly="state != 'pending'" />
+                        </group>
+                        <group>
+                            <field name="requested_by_id" readonly="1" />
+                            <field name="requested_at" readonly="1" />
+                            <field name="reviewed_by_id" readonly="1" />
+                            <field name="reviewed_at" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="Rejection reason" invisible="state not in ('pending', 'rejected')">
+                        <field name="rejection_reason" nolabel="1" readonly="state != 'pending'" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_friend_bkash_change_request_search" model="ir.ui.view">
+        <field name="name">friend.bkash.change.request.search</field>
+        <field name="model">friend.bkash.change.request</field>
+        <field name="arch" type="xml">
+            <search string="bKash change requests">
+                <field name="name" />
+                <field name="user_id" />
+                <field name="old_number" />
+                <field name="new_number" />
+                <field name="old_account_type" />
+                <field name="new_account_type" />
+                <filter string="Pending" name="filter_pending" domain="[('state', '=', 'pending')]" />
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]" />
+                <filter string="Rejected" name="filter_rejected" domain="[('state', '=', 'rejected')]" />
+                <group expand="0" string="Group By">
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}" />
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Type" name="group_type" context="{'group_by': 'request_type'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_friend_bkash_change_request" model="ir.actions.act_window">
+        <field name="name">bKash Requests</field>
+        <field name="res_model">friend.bkash.change.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+        <field name="search_view_id" ref="view_friend_bkash_change_request_search" />
+    </record>
+
+    <menuitem
+        id="menu_friend_bkash_change_requests"
+        name="bKash Requests"
+        parent="menu_friend_users"
+        action="action_friend_bkash_change_request"
+        sequence="40"
+        groups="base.group_erp_manager"
+    />
+</odoo>

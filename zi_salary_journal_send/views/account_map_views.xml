@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zi_salary_journal_account_map_list" model="ir.ui.view">
+        <field name="name">zi.salary.journal.account.map.list</field>
+        <field name="model">zi.salary.journal.account.map</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="structure_id"/>
+                <field name="salary_rule_id"/>
+                <field name="location_scope"/>
+                <field name="location_code"/>
+                <field name="department_id"/>
+                <field name="debit_account_code"/>
+                <field name="credit_account_code"/>
+                <field name="set_expense_location"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_account_map_form" model="ir.ui.view">
+        <field name="name">zi.salary.journal.account.map.form</field>
+        <field name="model">zi.salary.journal.account.map</field>
+        <field name="arch" type="xml">
+            <form string="Salary journal account mapping">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="structure_id"/>
+                            <field name="salary_rule_id"/>
+                        </group>
+                        <group>
+                            <field name="location_scope"/>
+                            <field name="location_code"
+                                     invisible="location_scope != 'location_code'"
+                                     required="location_scope == 'location_code'"/>
+                            <field name="department_id"/>
+                            <field name="employee_id"/>
+                            <field name="journal_code"/>
+                            <field name="debit_account_code"/>
+                            <field name="credit_account_code"/>
+                            <field name="set_expense_location"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_account_map_search" model="ir.ui.view">
+        <field name="name">zi.salary.journal.account.map.search</field>
+        <field name="model">zi.salary.journal.account.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="structure_id"/>
+                <field name="salary_rule_id"/>
+                <field name="location_code"/>
+                <field name="debit_account_code"/>
+                <field name="company_id"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_structure" string="Structure"
+                            context="{'group_by': 'structure_id'}"/>
+                    <filter name="group_rule" string="Salary rule"
+                            context="{'group_by': 'salary_rule_id'}"/>
+                    <filter name="group_company" string="Company"
+                            context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <delete model="ir.actions.server" id="action_zi_salary_journal_account_map"/>
+
+    <record id="action_zi_salary_journal_account_map" model="ir.actions.act_window">
+        <field name="name">Account mapping</field>
+        <field name="res_model">zi.salary.journal.account.map</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Map salary structures and rules to company ERP account codes.
+            </p>
+            <p>
+                Accrual uses rule <strong>PAY</strong>. Settings admins can seed
+                defaults from <em>Settings → Technical → Load salary journal defaults</em>
+                (developer mode).
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_zi_salary_journal_root"
+              name="Salary Journal ERP"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              sequence="90"
+              groups="hr_payroll_community.group_hr_payroll_community_manager"/>
+
+    <menuitem id="menu_zi_salary_journal_account_map"
+              name="Account mapping"
+              parent="menu_zi_salary_journal_root"
+              action="action_zi_salary_journal_account_map"
+              sequence="10"
+              groups="hr_payroll_community.group_hr_payroll_community_manager"/>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_manual_attendance_batches_tour_hr_approver,hr.manual.attendance.batches.tour.hr.approver,hr_manual_attendance.model_hr_manual_attendance_batches_tour,hr_staged_approval.group_hr_approver,1,1,1,1
+access_hr_manual_attendance_batches_tour_audit_approver,hr.manual.attendance.batches.tour.audit.approver,hr_manual_attendance.model_hr_manual_attendance_batches_tour,hr_staged_approval.group_audit_approver,1,1,1,1
+access_hr_manual_attendance_batches_tour_head_hr_approver,hr.manual.attendance.batches.tour.head.hr.approver,hr_manual_attendance.model_hr_manual_attendance_batches_tour,hr_staged_approval.group_head_hr_approver,1,1,1,1

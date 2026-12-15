@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+abm_hrms.access_district,access_district,abm_hrms.model_district,base.group_user,1,1,1,1
+abm_hrms.access_division,access_division,abm_hrms.model_division,base.group_user,1,1,1,1
+abm_hrms.access_hr_emergency_contacts,access_hr_emergency_contacts,abm_hrms.model_hr_emergency_contacts,base.group_user,1,1,1,1
+abm_hrms.access_hr_employee_education_info,access_hr_employee_education_info,abm_hrms.model_hr_employee_education_info,base.group_user,1,1,1,1
+abm_hrms.access_hr_employee_siblings,access_hr_employee_siblings,abm_hrms.model_hr_employee_siblings,base.group_user,1,1,1,1
+abm_hrms.access_hr_employee_contact_relation,access_hr_employee_contact_relation,abm_hrms.model_hr_employee_contact_relation,base.group_user,1,1,1,1
+abm_hrms.access_postcode,access_postcode,abm_hrms.model_postcode,base.group_user,1,1,1,1
+abm_hrms.access_district_thana,access_district_thana,abm_hrms.model_district_thana,base.group_user,1,1,1,1
+abm_hrms.hr_employee_family,access_hr_employee_family,abm_hrms.model_hr_employee_family,base.group_user,1,1,1,1
+abm_hrms.hr_employee_relation,access_hr_employee_relation,abm_hrms.model_hr_employee_relation,base.group_user,1,1,1,1
+abm_hrms.access_hr_work_location_officer,access_hr_work_location_officer,hr.model_hr_work_location,hr.group_hr_user,1,1,1,0

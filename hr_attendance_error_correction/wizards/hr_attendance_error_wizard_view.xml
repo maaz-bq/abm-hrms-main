@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+		<!-- Form View -->
+		<record id="attendance_error_correct_form" model="ir.ui.view">
+			<field name="name">hr.attendance.error.correction.form</field>
+			<field name="model">hr.attendance.error.correction</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Correct Attendances">
+					<sheet>
+						<group>
+							<group col="2" string="Selection Filters">
+								<field name="type" class="oe_inline" placeholder="Please Select"/>
+
+								<field name="operating_unit_id"
+									class="oe_inline"
+									options='{"no_open": True,"no_create": 1, "no_create_edit":1}'
+									groups="operating_unit.group_multi_operating_unit"
+									invisible="type != 'op_type'"/>
+
+								<field name="department_id"
+									class="oe_inline"
+									placeholder="Please Select"
+									options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}"
+									invisible="type != 'department_type'"/>
+
+								<field name="employee_id"
+									class="oe_inline"
+									placeholder="Please Select"
+									options="{'no_create_edit': True, 'no_open': True}"
+									invisible="type != 'employee_type'"/>
+							</group>
+
+							<group col="2" string="Date Range">
+								<field name="from_date" class="oe_inline"/>
+								<field name="to_date" class="oe_inline"/>
+							</group>
+						</group>
+
+						<footer>
+							<div style="display: flex; justify-content: flex-end; width: 100%;">
+								<button string="Cancel" class="btn btn-sm btn-default o_form_button_cancel" special="cancel"/>
+								<button name="search_data" type="object" string="Generate" class="oe_highlight" style="margin-left: 10px;"/>
+							</div>
+						</footer>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+
+		<!-- Menu Action -->
+		<record id="attendance_error_correct_action" model="ir.actions.act_window">
+			<field name="name">Attendance Error Correction</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">hr.attendance.error.correction</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<!--Menu Item-->
+		<menuitem id="attendance_error_correct_menu"
+				  name="Correct Attendances"
+				  parent="hr_attendance.menu_hr_attendance_settings"
+				  action="attendance_error_correct_action"
+				  groups="base.group_system"
+				  sequence="2"/>
+</odoo>

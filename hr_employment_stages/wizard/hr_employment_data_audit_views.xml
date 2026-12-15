@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Data Audit Wizard Form View -->
+        <record id="view_hr_employment_data_audit_form" model="ir.ui.view">
+            <field name="name">hr.employment.data.audit.form</field>
+            <field name="model">hr.employment.data.audit</field>
+            <field name="arch" type="xml">
+                <form string="Employment Data Audit">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Data Audit:</strong> Analyze employee data for migration readiness and identify potential issues.
+                        </div>
+                        
+                        <group>
+                            <group string="Audit Configuration">
+                                <field name="audit_type"/>
+                                <field name="company_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Audit Results">
+                                <field name="issues_found" readonly="1"/>
+                                <field name="recommendations" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <field name="audit_results" readonly="1" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_run_audit" 
+                                type="object" 
+                                string="Run Audit" 
+                                class="btn-primary"/>
+                        <button name="action_export_audit_report" 
+                                type="object" 
+                                string="Export Report" 
+                                class="btn-info"/>
+                        <button name="action_cancel" 
+                                type="object" 
+                                string="Cancel" 
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

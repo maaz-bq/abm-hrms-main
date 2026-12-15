@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_leave_form_staged_approval" model="ir.ui.view">
+        <field name="name">hr.leave.form.staged.approval</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays_multi_levels_approval.view_hr_holidays_form"/>
+        <field name="arch" type="xml">
+            <field name="pending_approver" position="after">
+                <field name="approval_stage" readonly="1"/>
+                <field name="can_edit_staged_fields" invisible="1"/>
+            </field>
+            <xpath expr="//field[@name='approbations']//list//field[@name='date']" position="after">
+                <field name="approval_stage"/>
+            </xpath>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_manager</attribute>
+            </button>
+            <field name="request_date_from" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="request_date_from_period" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='request_date_from'][@widget='daterange']" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </xpath>
+            <field name="holiday_status_id" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_form_staged_core_fields" model="ir.ui.view">
+        <field name="name">hr.leave.form.staged.core.fields</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <field name="employee_id" position="before">
+                <field name="can_edit_staged_fields" invisible="1"/>
+                <field name="approval_stage" invisible="1"/>
+            </field>
+            <field name="employee_id" position="attributes">
+                <attribute name="readonly">state != 'draft'</attribute>
+            </field>
+            <field name="holiday_status_id" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="request_date_from" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="request_date_from_period" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//field[@name='request_date_from'][@widget='daterange']" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'confirm') or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </xpath>
+            <button name="action_validate" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_manager</attribute>
+                <attribute name="invisible">state != 'confirm'</attribute>
+            </button>
+            <label for="supported_attachment_ids" position="attributes">
+                <attribute name="invisible">not leave_type_support_document or state not in ('draft', 'confirm', 'validate1')</attribute>
+            </label>
+            <field name="supported_attachment_ids" position="attributes">
+                <attribute name="invisible">not leave_type_support_document or state not in ('draft', 'confirm', 'validate1')</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_tree_staged_approval" model="ir.ui.view">
+        <field name="name">hr.leave.tree.staged.approval</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_manager</attribute>
+                <attribute name="invisible">state not in ('confirm', 'validate1')</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_kanban_staged_approval" model="ir.ui.view">
+        <field name="name">hr.leave.kanban.staged.approval</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate']" position="replace">
+                <button t-if="['confirm', 'validate1'].includes(record.state.raw_value)" name="action_validate" type="object" class="btn btn-link btn-sm ps-0"
+                    groups="hr_holidays.group_hr_holidays_manager">
+                    <i class="fa fa-check"/> Validate
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_report_calendar_view_form_staged_validate" model="ir.ui.view">
+        <field name="name">hr.leave.report.calendar.form.staged.validate</field>
+        <field name="model">hr.leave.report.calendar</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_report_calendar_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="groups">hr_holidays.group_hr_holidays_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- All Time Off / management lists: Approval Stage side panel next to Status. -->
+    <record id="view_hr_holidays_filter_approval_stage_panel" model="ir.ui.view">
+        <field name="name">hr.leave.search.approval.stage.panel</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//searchpanel" position="inside">
+                <field name="approval_stage" string="Approval Stage" enable_counters="1"
+                         icon="fa-sitemap"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_state']" position="after">
+                <filter name="group_approval_stage" string="Approval Stage"
+                        context="{'group_by': 'approval_stage'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_holidays_multi_levels_approval.open_holidays_approve" model="ir.actions.act_window">
+        <field name="domain">[('state', '=', 'confirm'), ('current_user_is_approver', '=', True)]</field>
+    </record>
+
+    <record id="hr_holidays.action_manager_approval" model="ir.actions.server">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <record id="hr_holidays.action_hr_approval" model="ir.actions.server">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+</odoo>

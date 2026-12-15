@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Searchable Select Test</title>
+    <link rel="stylesheet" href="css/dashboard_new.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #2C2C2C 0%, #05603a 100%);
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(252, 252, 252, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .test-title {
+            color: #fcfcfc;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            color: #fcfcfc;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .test-info {
+            background: rgba(50, 215, 75, 0.1);
+            border: 1px solid #32D74B;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #fcfcfc;
+        }
+        .test-info h4 {
+            color: #32D74B;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">Searchable Employee Select Test</h1>
+        
+        <div class="form-group">
+            <label class="form-label">Employee:</label>
+            <div class="searchable-select-container">
+                <div class="searchable-select" id="employee-searchable-select">
+                    <div class="searchable-select-input">
+                        <input type="text" class="searchable-input form-control" placeholder="Search employees..." autocomplete="off">
+                        <div class="searchable-select-arrow">
+                            <i class="fa fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="searchable-select-dropdown" style="display: none;">
+                        <div class="searchable-select-options">
+                            <div class="searchable-option" data-value="">
+                                <span class="option-text">No Employee Selected</span>
+                            </div>
+                            <div class="searchable-option" data-value="1">
+                                <span class="option-text">John Doe [Manager]</span>
+                            </div>
+                            <div class="searchable-option" data-value="2">
+                                <span class="option-text">Jane Smith [Developer]</span>
+                            </div>
+                            <div class="searchable-option" data-value="3">
+                                <span class="option-text">Mike Johnson [Designer]</span>
+                            </div>
+                            <div class="searchable-option" data-value="4">
+                                <span class="option-text">Sarah Wilson [Analyst]</span>
+                            </div>
+                            <div class="searchable-option" data-value="5">
+                                <span class="option-text">David Brown [Tester]</span>
+                            </div>
+                            <div class="searchable-option" data-value="6">
+                                <span class="option-text">Lisa Davis [HR Manager]</span>
+                            </div>
+                            <div class="searchable-option" data-value="7">
+                                <span class="option-text">Tom Anderson [Sales Rep]</span>
+                            </div>
+                            <div class="searchable-option" data-value="8">
+                                <span class="option-text">Emily Taylor [Marketing]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" class="employee-option" value="">
+            </div>
+        </div>
+        
+        <div class="test-info">
+            <h4>Test Instructions:</h4>
+            <ul>
+                <li>Click on the input field to open the dropdown</li>
+                <li>Type to search for employees (e.g., "john", "manager", "dev")</li>
+                <li>Use arrow keys to navigate through options</li>
+                <li>Press Enter to select an option</li>
+                <li>Press Escape to close the dropdown</li>
+                <li>Click outside to close the dropdown</li>
+            </ul>
+            <p><strong>Selected Employee ID:</strong> <span id="selected-value">None</span></p>
+            <p><strong>Selected Employee Name:</strong> <span id="selected-text">None</span></p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Simplified version of the searchable select functionality for testing
+        $(document).ready(function() {
+            var $container = $('.searchable-select-container');
+            var $select = $container.find('.searchable-select');
+            var $input = $container.find('.searchable-input');
+            var $dropdown = $container.find('.searchable-select-dropdown');
+            var $options = $container.find('.searchable-option');
+            var $hiddenInput = $container.find('.employee-option');
+            var selectedIndex = -1;
+            
+            // Click handler for input
+            $input.on('click', function(e) {
+                e.stopPropagation();
+                toggleDropdown();
+            });
+            
+            // Focus handler for input
+            $input.on('focus', function() {
+                $select.addClass('focused');
+                if (!$dropdown.is(':visible')) {
+                    showDropdown();
+                }
+            });
+            
+            // Blur handler for input
+            $input.on('blur', function() {
+                setTimeout(function() {
+                    $select.removeClass('focused');
+                    hideDropdown();
+                }, 200);
+            });
+            
+            // Input handler for search
+            $input.on('input', function() {
+                var searchTerm = $(this).val().toLowerCase();
+                filterOptions(searchTerm);
+            });
+            
+            // Key handler for navigation
+            $input.on('keydown', function(e) {
+                var key = e.keyCode || e.which;
+                
+                switch(key) {
+                    case 38: // Up arrow
+                        e.preventDefault();
+                        selectedIndex = Math.max(0, selectedIndex - 1);
+                        highlightOption();
+                        break;
+                    case 40: // Down arrow
+                        e.preventDefault();
+                        selectedIndex = Math.min($options.filter(':visible').length - 1, selectedIndex + 1);
+                        highlightOption();
+                        break;
+                    case 13: // Enter
+                        e.preventDefault();
+                        if (selectedIndex >= 0) {
+                            var $selectedOption = $options.filter(':visible').eq(selectedIndex);
+                            var value = $selectedOption.data('value');
+                            var text = $selectedOption.find('.option-text').text();
+                            selectOption(value, text);
+                        }
+                        break;
+                    case 27: // Escape
+                        hideDropdown();
+                        break;
+                }
+            });
+            
+            // Click handler for options
+            $options.on('click', function(e) {
+                e.stopPropagation();
+                var value = $(this).data('value');
+                var text = $(this).find('.option-text').text();
+                selectOption(value, text);
+            });
+            
+            // Click outside to close
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.searchable-select-container').length) {
+                    hideDropdown();
+                }
+            });
+            
+            function toggleDropdown() {
+                if ($dropdown.is(':visible')) {
+                    hideDropdown();
+                } else {
+                    showDropdown();
+                }
+            }
+            
+            function showDropdown() {
+                $select.addClass('open');
+                $dropdown.show();
+                $input.focus();
+                filterOptions($input.val());
+            }
+            
+            function hideDropdown() {
+                $select.removeClass('open');
+                $dropdown.hide();
+                selectedIndex = -1;
+            }
+            
+            function filterOptions(searchTerm) {
+                $options.removeClass('highlighted');
+                
+                if (!searchTerm) {
+                    $options.show();
+                } else {
+                    $options.each(function() {
+                        var $option = $(this);
+                        var text = $option.find('.option-text').text().toLowerCase();
+                        
+                        if (text.includes(searchTerm.toLowerCase())) {
+                            $option.show();
+                        } else {
+                            $option.hide();
+                        }
+                    });
+                }
+                
+                var visibleOptions = $options.filter(':visible').length;
+                if (visibleOptions > 0) {
+                    $dropdown.css('max-height', Math.min(200, visibleOptions * 40 + 8) + 'px');
+                }
+            }
+            
+            function highlightOption() {
+                var $visibleOptions = $options.filter(':visible');
+                $visibleOptions.removeClass('highlighted');
+                
+                if (selectedIndex >= 0 && selectedIndex < $visibleOptions.length) {
+                    $visibleOptions.eq(selectedIndex).addClass('highlighted');
+                }
+            }
+            
+            function selectOption(value, text) {
+                $input.val(text);
+                $hiddenInput.val(value);
+                
+                $options.removeClass('selected');
+                $options.filter('[data-value="' + value + '"]').addClass('selected');
+                
+                hideDropdown();
+                
+                // Update test display
+                $('#selected-value').text(value || 'None');
+                $('#selected-text').text(text || 'None');
+            }
+        });
+    </script>
+</body>
+</html>

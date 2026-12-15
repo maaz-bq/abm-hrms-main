@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_friend_service_order_user,friend.service.order.user,model_friend_service_order,group_friend_service_order_user,1,1,1,0
+access_friend_service_order_manager,friend.service.order.manager,model_friend_service_order,group_friend_service_order_manager,1,1,1,1
+access_friend_service_order_line_user,friend.service.order.line.user,model_friend_service_order_line,group_friend_service_order_user,1,1,1,1
+access_friend_service_order_line_manager,friend.service.order.line.manager,model_friend_service_order_line,group_friend_service_order_manager,1,1,1,1
+access_friend_service_order_portal,friend.service.order.portal,model_friend_service_order,base.group_portal,1,1,1,0
+access_friend_service_order_line_portal,friend.service.order.line.portal,model_friend_service_order_line,base.group_portal,1,1,1,1
+access_account_tax_friend_service_order_user,account.tax.friend.service.order.user,account.model_account_tax,group_friend_service_order_user,1,0,0,0
+access_account_tax_friend_service_order_portal,account.tax.friend.service.order.portal,account.model_account_tax,base.group_portal,1,0,0,0

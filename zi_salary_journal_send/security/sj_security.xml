@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_zi_salary_journal_finance" model="res.groups">
+        <field name="name">Salary Journal Finance</field>
+        <field name="category_id"
+                 ref="hr_payroll_community.module_category_hr_payroll_community"/>
+        <field name="comment">
+            Review and approve Accrual salary journal packages on HRMS
+            before Payroll sends them to the company ERP.
+        </field>
+        <field name="implied_ids"
+                 eval="[(4, ref('hr_payroll_community.group_hr_payroll_community_user'))]"/>
+    </record>
+</odoo>

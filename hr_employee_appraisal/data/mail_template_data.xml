@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_appraisal_line" model="mail.template">
+            <field name="name">Employee Appraisal - Notify Employee</field>
+            <field name="model_id" ref="hr_employee_appraisal.model_hr_employee_appraisal_line"/>
+            <field name="subject">Employee Appraisal: {{ object.appraisal_id.name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '') }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or '' }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.employee_id.name or ''"/>,<br/><br/>
+        This email confirms the following changes to your employment contract:
+        <ul>
+            <li><strong>Appraisal Reference:</strong> <t t-out="object.appraisal_id.name or ''"/></li>
+            <li><strong>Effective Date:</strong> <t t-out="object.appraisal_id.effective_date or ''"/></li>
+            <li><strong>Change Type:</strong> <t t-out="dict(object._fields['change_type'].selection).get(object.change_type, object.change_type) or ''"/></li>
+            <li><strong>Current Wage:</strong> <span style="font-weight:bold;" t-out="format_amount(object.current_wage, object.employee_id.currency_id) or ''"/></li>
+            <li><strong>New Wage:</strong> <span style="font-weight:bold;" t-out="format_amount(object.new_wage, object.employee_id.currency_id) or ''"/></li>
+            <t t-if="object.new_job_id">
+                <li><strong>New Job Position:</strong> <t t-out="object.new_job_id.name or ''"/></li>
+            </t>
+        </ul>
+        <br/><br/>
+        Please find the detailed appraisal letter attached to this email.
+        <br/><br/>
+        If you have any questions, please contact the HR department.
+        <br/><br/>
+        Best regards,<br/>Human Resources
+    </p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

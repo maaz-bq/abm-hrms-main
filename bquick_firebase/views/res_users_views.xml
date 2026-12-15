@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_users_form_firebase" model="ir.ui.view">
+        <field name="name">res.users.form.firebase</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences']" position="inside">
+                <group string="Firebase push" name="bquick_firebase_user">
+                    <field
+                        name="firebase_device_token"
+                        placeholder="FCM device token from mobile app"
+                    />
+                    <field
+                        name="firebase_device_id"
+                        placeholder="Device identifier from mobile app"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

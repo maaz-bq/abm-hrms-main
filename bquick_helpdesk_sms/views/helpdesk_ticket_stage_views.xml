@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_helpdesk_ticket_stage_form_sms" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.stage.form.sms</field>
+        <field name="model">helpdesk.ticket.stage</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_ticket_stage_form"/>
+        <field name="arch" type="xml">
+            <group name="main_right" position="inside">
+                <field name="is_payment_requested_stage" widget="boolean_toggle"/>
+            </group>
+            <group name="main" position="after">
+                <group string="Send SMS" name="sms_notification">
+                    <group>
+                        <field name="send_sms"/>
+                        <field name="sms_template_id" invisible="not send_sms" required="send_sms"/>
+                    </group>
+                    <group>
+                        <field name="send_sms_assigned_user" invisible="not send_sms"/>
+                        <field name="send_sms_contact" invisible="not send_sms"/>
+                    </group>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_stage_list_sms" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.stage.list.sms</field>
+        <field name="model">helpdesk.ticket.stage</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_ticket_stage_tree"/>
+        <field name="arch" type="xml">
+            <field name="mail_template_id" position="after">
+                <field name="send_sms" optional="hide"/>
+                <field name="sms_template_id" optional="hide"/>
+                <field name="is_payment_requested_stage" widget="boolean_toggle" readonly="1"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

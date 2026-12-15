@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+
+		<!-- HR Employee Form View -->
+		<record id="inherit_employee_form_view_yuko" model="ir.ui.view">
+            <field name="name">inherit.hr.employee.familyinfo</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr='//notebook' position="inside">
+                    <page string="Family" groups="hr.group_hr_user">
+                        <group>
+                            <group string="Spouse" name="fam_spouse" attrs="{'invisible':[('marital','=','single')]}">
+                                <field name="fam_spouse"/>
+                                <field name="fam_spouse_employer"/>
+                                <field name="spouse_nid"/>
+                                <field name="spouse_occupation"/>
+<!--                                <field name="fam_spouse_tel"/>-->
+                                <field name="spouse_mobile"/>
+                            </group>
+                            <group string="Parents" name="fam_parents">
+                                <field name="fam_father"/>
+                                <field name="father_nid"/>
+                                <field name="father_occupation"/>
+                                <field name="father_mobile"/>
+                                <field name="fam_father_date_of_birth"/>
+                                <field name="fam_mother"/>
+                                <field name="mother_nid"/>
+                                <field name="mother_occupation"/>
+                                <field name="mother_mobile"/>
+                                <field name="fam_mother_date_of_birth"/>
+                            </group>
+                        </group>
+                        <separator string="Children" attrs="{'invisible':[('marital','=','single')]}"/>
+                        <field name="fam_children_ids" nolabel="1" attrs="{'invisible':[('marital','=','single')]}">
+                            <tree string="List" editable="bottom">
+                                <field name="name"/>
+                                <field name="gender"/>
+                                <field name="date_of_birth"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+		
+	</data>
+</odoo>

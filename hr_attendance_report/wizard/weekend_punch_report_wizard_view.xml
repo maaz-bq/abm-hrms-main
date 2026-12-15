@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_weekend_punch_report_wizard" model="ir.ui.view">
+        <field name="name">weekend.punch.report.wizard</field>
+        <field name="model">weekend.punch.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Weekend Punch Report">
+                <sheet>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="end_date" required="1"/>
+                        <field name="type" placeholder="Please Select" groups="hr.group_hr_user"/>
+                        <field name="operating_unit_id"
+                               options='{"no_open": true, "no_create": 1, "no_create_edit": 1}'
+                               groups="hr.group_hr_user,operating_unit.group_multi_operating_unit"
+                               invisible="type != 'op_type'"/>
+                        <field name="department_id"
+                               placeholder="Please Select"
+                               groups="hr.group_hr_user"
+                               options="{'no_quick_create': true, 'no_create_edit': true, 'no_open': true}"
+                               invisible="type != 'department_type'"/>
+                        <field name="employee_ids"
+                               placeholder="Please Select"
+                               widget="many2many_tags"
+                               groups="hr.group_hr_user"
+                               options="{'no_create_edit': true, 'no_open': true}"
+                               invisible="type != 'employee_type'"/>
+                        <field name="allowed_company_ids" invisible="1"/>
+                        <field name="report_company_ids"
+                               placeholder="Please Select"
+                               widget="many2many_tags"
+                               groups="hr.group_hr_user"
+                               options="{'no_create_edit': true, 'no_open': true}"
+                               domain="[('id', 'in', allowed_company_ids)]"
+                               required="type == 'company_type'"
+                               invisible="type != 'company_type'"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button icon="fa-cogs" string="Generate (PDF)"
+                            name="process_report" type="object"
+                            class="oe_highlight"/>
+                    <button icon="fa-file-excel-o" string="Generate (XLSX)"
+                            name="process_report_xlsx" type="object"
+                            class="btn-secondary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_weekend_punch_report_wizard" model="ir.actions.act_window">
+        <field name="name">Weekend Punch Report</field>
+        <field name="res_model">weekend.punch.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_weekend_punch_report_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="main_menu_weekend_punch_report_wizard"
+              name="Weekend Punch Report"
+              parent="main_menu_attendance_report"
+              action="action_weekend_punch_report_wizard"
+              sequence="15"
+              groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+</odoo>

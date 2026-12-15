@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_template_tree_view_friend_sequence" model="ir.ui.view">
+        <field name="name">product.template.list.friend.sequence</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view" />
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="default_order">sequence, name, id</attribute>
+            </list>
+            <field name="is_favorite" position="before">
+                <field name="sequence" widget="handle" />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_friend" model="ir.ui.view">
+        <field name="name">product.template.form.friend.app</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex">
+                    <field name="service_ok" />
+                    <label for="service_ok" />
+                </span>
+                <span class="d-inline-flex">
+                    <field name="convenience_ok" />
+                    <label for="convenience_ok" />
+                </span>
+            </xpath>
+            <field name="categ_id" position="after">
+                <field name="sequence" groups="base.group_no_one" />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_friend" model="ir.ui.view">
+        <field name="name">product.template.search.friend.app</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view" />
+        <field name="arch" type="xml">
+            <filter name="filter_to_sell" position="after">
+                <filter
+                    string="Can be Service"
+                    name="filter_service_ok"
+                    domain="[('service_ok', '=', True)]"
+                />
+                <filter
+                    string="Convenience Product"
+                    name="filter_convenience_ok"
+                    domain="[('convenience_ok', '=', True)]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

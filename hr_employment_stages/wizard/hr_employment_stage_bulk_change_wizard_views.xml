@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Bulk Stage Change Wizard Form View -->
+        <record id="view_hr_employment_stage_bulk_change_wizard_form" model="ir.ui.view">
+            <field name="name">hr.employment.stage.bulk.change.wizard.form</field>
+            <field name="model">hr.employment.stage.bulk.change.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Bulk Employment Stage Change">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Selected Employees:</strong> <field name="employee_count"/> employee(s)
+                            <br/>
+                            <strong>Companies:</strong> <field name="companies"/>
+                            <br/>
+                            <strong>Status Summary:</strong> <field name="employee_status_summary"/>
+                            <br/>
+                            <strong>Note:</strong> All selected employees are eligible for initial stage assignment. Initial employment dates will be set automatically if missing.
+                        </div>
+                        
+                        <group>
+                            <group string="Stage Change Details">
+                                <field name="new_stage_id" 
+                                       domain="[('active', '=', True)]"
+                                       options="{'no_create': True}"/>
+                                <field name="change_reason" 
+                                       placeholder="Enter the reason for this stage change..."
+                                       nolabel="1"
+                                       help="Provide a clear reason for the employment stage change"/>
+                            </group>
+                            <group string="Effective Date">
+                                <field name="effective_date_type"/>
+                                <field name="custom_effective_date" 
+                                       invisible="effective_date_type != 'custom'"
+                                       help="Custom effective date for the stage change"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Selected Employees" name="selected_employees">
+                                <field name="employee_ids" readonly="1">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="company_id"/>
+                                        <field name="employment_stage_id" readonly="1"/>
+                                        <field name="initial_employment_date"/>
+                                        <field name="employment_stage_change_date" readonly="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_confirm" 
+                                type="object" 
+                                string="Confirm" 
+                                class="btn-primary"/>
+                        <button name="action_cancel" 
+                                type="object" 
+                                string="Cancel" 
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</odoo> 

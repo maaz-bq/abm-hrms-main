@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Error Manager Form View -->
+        <record id="view_hr_employment_error_manager_form" model="ir.ui.view">
+            <field name="name">hr.employment.error.manager.form</field>
+            <field name="model">hr.employment.error.manager</field>
+            <field name="arch" type="xml">
+                <form string="Error Management">
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Error Management:</strong> Review and manage errors encountered during migration processes.
+                        </div>
+                        
+                        <group>
+                            <group string="Error Statistics">
+                                <field name="total_errors" readonly="1"/>
+                                <field name="unresolved_errors" readonly="1"/>
+                                <field name="resolved_errors" readonly="1"/>
+                                <field name="ignored_errors" readonly="1"/>
+                            </group>
+                            <group string="Filters">
+                                <field name="error_type_filter"/>
+                                <field name="status_filter"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Error Logs" name="error_logs">
+                                <field name="error_log_ids">
+                                    <list>
+                                        <field name="employee_name"/>
+                                        <field name="error_type"/>
+                                        <field name="error_message"/>
+                                        <field name="status"/>
+                                        <field name="error_timestamp"/>
+                                        <field name="resolved_by"/>
+                                        <field name="resolved_date"/>
+                                    </list>
+                                </field>
+                            </page>
+                            
+                            <page string="Bulk Actions" name="bulk_actions">
+                                <group>
+                                    <group string="Action Type">
+                                        <field name="action_type"/>
+                                    </group>
+                                    <group string="Bulk Resolve Options" 
+                                           invisible="action_type != 'bulk_resolve'">
+                                        <field name="resolve_pattern" widget="text"/>
+                                        <field name="resolve_reason" widget="text"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_retry_failed_operations" 
+                                type="object" 
+                                string="Retry Failed Operations" 
+                                class="btn-warning"/>
+                        <button name="action_export_error_report" 
+                                type="object" 
+                                string="Export Error Report" 
+                                class="btn-info"/>
+                        <button name="action_cleanup_resolved_errors" 
+                                type="object" 
+                                string="Cleanup Resolved Errors" 
+                                class="btn-secondary"/>
+                        <button name="action_bulk_resolve_errors" 
+                                type="object" 
+                                string="Bulk Resolve Errors" 
+                                class="btn-primary"
+                                invisible="action_type != 'bulk_resolve'"/>
+                        <button name="action_cancel" 
+                                type="object" 
+                                string="Cancel" 
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Error Log Tree View -->
+        <record id="view_hr_employment_error_log_tree" model="ir.ui.view">
+            <field name="name">hr.employment.error.log.tree</field>
+            <field name="model">hr.employment.error.log</field>
+            <field name="arch" type="xml">
+                <list string="Error Logs">
+                    <field name="employee_name"/>
+                    <field name="error_type"/>
+                    <field name="error_message"/>
+                    <field name="status"/>
+                    <field name="error_timestamp"/>
+                    <field name="resolved_by"/>
+                    <field name="resolved_date"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Error Log Form View -->
+        <record id="view_hr_employment_error_log_form" model="ir.ui.view">
+            <field name="name">hr.employment.error.log.form</field>
+            <field name="model">hr.employment.error.log</field>
+            <field name="arch" type="xml">
+                <form string="Error Log">
+                    <sheet>
+                        <group>
+                            <group string="Error Details">
+                                <field name="employee_id"/>
+                                <field name="employee_name"/>
+                                <field name="error_type"/>
+                                <field name="error_message"/>
+                                <field name="error_timestamp"/>
+                            </group>
+                            <group string="Resolution">
+                                <field name="status"/>
+                                <field name="resolution_notes"/>
+                                <field name="resolved_by"/>
+                                <field name="resolved_date"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Context">
+                                <field name="operation_type"/>
+                                <field name="context_data" widget="text"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_resolve_error" 
+                                type="object" 
+                                string="Resolve Error" 
+                                class="btn-success"
+                                invisible="status != 'unresolved'"/>
+                        <button name="action_ignore_error" 
+                                type="object" 
+                                string="Ignore Error" 
+                                class="btn-warning"
+                                invisible="status != 'unresolved'"/>
+                        <button name="action_view_employee" 
+                                type="object" 
+                                string="View Employee" 
+                                class="btn-info"
+                                invisible="employee_id == False"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="helpdesk_ticket_category_service" model="helpdesk.ticket.category">
+        <field name="name">Service</field>
+        <field name="sequence">10</field>
+        <field name="show_in_portal" eval="True" />
+        <field name="service_fee_applicable" eval="True" />
+        <field
+            name="service_fee_product_id"
+            model="product.product"
+            search="[('product_tmpl_id', '=', ref('zi_bondhu_app.product_template_technician_service_charge'))]"
+        />
+    </record>
+
+    <record id="helpdesk_ticket_category_reinstallation" model="helpdesk.ticket.category">
+        <field name="name">Re-Installation</field>
+        <field name="sequence">15</field>
+        <field name="show_in_portal" eval="True" />
+        <field name="service_fee_applicable" eval="False" />
+    </record>
+
+    <record id="helpdesk_ticket_category_maintenance" model="helpdesk.ticket.category">
+        <field name="name">Maintenance</field>
+        <field name="sequence">20</field>
+        <field name="show_in_portal" eval="True" />
+        <field name="service_fee_applicable" eval="True" />
+        <field
+            name="service_fee_product_id"
+            model="product.product"
+            search="[('product_tmpl_id', '=', ref('zi_bondhu_app.product_template_technician_service_charge'))]"
+        />
+    </record>
+</odoo>

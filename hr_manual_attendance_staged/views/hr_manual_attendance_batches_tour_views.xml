@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_manual_attendance_batches_tour_form_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.form.staged</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tour_form_view"/>
+        <field name="arch" type="xml">
+            <button name="action_approve" position="attributes">
+                <attribute name="invisible">state != 'confirm' or not current_user_is_approver</attribute>
+            </button>
+            <field name="can_reset" position="after">
+                <field name="current_user_is_approver" invisible="1"/>
+                <field name="can_edit_staged_fields" invisible="1"/>
+                <field name="pending_approver" invisible="1"/>
+            </field>
+            <field name="approver_id" position="before">
+                <field name="current_approver_display" readonly="1"/>
+                <field name="approval_stage" readonly="1"/>
+            </field>
+            <field name="date_from" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="date_to" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="employee_ids" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <field name="reason" position="attributes">
+                <attribute name="readonly">state == 'validate' or (state == 'confirm' and not can_edit_staged_fields)</attribute>
+            </field>
+            <xpath expr="//page[field[@name='reason']]" position="after">
+                <page string="Approvals" groups="hr_attendance.group_hr_attendance_officer,hr_attendance.group_hr_attendance_manager,hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver">
+                    <field name="approbations_ids" nolabel="1">
+                        <list>
+                            <field name="approver"/>
+                            <field name="sequence"/>
+                            <field name="date"/>
+                            <field name="approval_stage"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_batches_tour_tree_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.tree.staged</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tour_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="current_approver_display" string="Current Approver" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_manual_attendance_batches_tour_search_staged" model="ir.ui.view">
+        <field name="name">hr.manual.attendance.batches.tour.search.staged</field>
+        <field name="model">hr.manual.attendance.batches.tour</field>
+        <field name="inherit_id" ref="hr_manual_attendance.hr_manual_attendance_batches_tour_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="to_approve" position="attributes">
+                <attribute name="domain">[('state', '=', 'confirm'), ('current_user_is_approver', '=', True)]</attribute>
+            </filter>
+            <filter name="my_tours" position="after">
+                <filter string="Pending My Approval" name="pending_my_approval"
+                        domain="[('state', '=', 'confirm'), ('current_user_is_approver', '=', True)]"/>
+            </filter>
+            <filter name="status" position="after">
+                <filter name="group_approval_stage" string="Approval Stage"
+                        context="{'group_by': 'approval_stage'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_weekend_punch_doc">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <style>
+                            .weekend-punch-meta td {
+                                font-size: 11px;
+                                padding: 2px 8px 2px 0 !important;
+                                border: none !important;
+                            }
+                            .weekend-punch-table td, .weekend-punch-table th {
+                                font-size: 9px;
+                                padding: 3px !important;
+                                border: 1px solid #444 !important;
+                                word-break: break-word;
+                                vertical-align: top;
+                            }
+                            .weekend-punch-table {
+                                border-collapse: collapse !important;
+                                table-layout: auto;
+                                width: 100%;
+                            }
+                            .weekend-punch-table thead {
+                                display: table-header-group;
+                            }
+                            .weekend-punch-table tr {
+                                page-break-inside: avoid;
+                            }
+                            .weekend-punch-table th {
+                                background-color: #d9e1f2;
+                                text-align: center;
+                            }
+                        </style>
+
+                        <h3 class="text-center" style="margin:0 0 10px 0;">Weekend Punch Report</h3>
+
+                        <table class="weekend-punch-meta" style="width:100%; margin-bottom:8px;">
+                            <tr>
+                                <td><strong>Date Download:</strong> <span t-esc="date_download"/></td>
+                                <td><strong>Start Date:</strong> <span t-esc="start_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>End Date:</strong> <span t-esc="end_date"/></td>
+                                <td><strong>Type:</strong> <span t-esc="report_type"/></td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-sm weekend-punch-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Date</th>
+                                    <th>Day</th>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Work Location</th>
+                                    <th>W/PH In Time</th>
+                                    <th>W/PH Out Time</th>
+                                    <th>Schedule Start</th>
+                                    <th>Schedule End</th>
+                                    <th>Status</th>
+                                    <th>Note</th>
+                                    <th>Company</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="rows">
+                                    <t t-set="sl_no" t-value="0"/>
+                                    <t t-foreach="rows" t-as="row">
+                                        <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        <tr>
+                                            <td class="text-center"><span t-esc="sl_no"/></td>
+                                            <td><span t-esc="row.get('date')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('day_of_week')"/></td>
+                                            <td><span t-esc="row.get('id')"/></td>
+                                            <td><span t-esc="row.get('name')"/></td>
+                                            <td><span t-esc="row.get('department')"/></td>
+                                            <td><span t-esc="row.get('designation')"/></td>
+                                            <td><span t-esc="row.get('work_location')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('in_time')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('out_time')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('schedule_start')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('schedule_end')"/></td>
+                                            <td><span t-esc="row.get('status')"/></td>
+                                            <td class="text-center"><span t-esc="row.get('note')"/></td>
+                                            <td><span t-esc="row.get('company')"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-if="not rows">
+                                    <tr>
+                                        <td colspan="15" class="text-center">No weekend punches.</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="paperformat_weekend_punch" model="report.paperformat">
+            <field name="name">Weekend Punch Report</field>
+            <field name="default" eval="False"/>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">8</field>
+            <field name="margin_bottom">8</field>
+            <field name="margin_left">6</field>
+            <field name="margin_right">6</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">0</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="action_weekend_punch_doc" model="ir.actions.report">
+            <field name="name">Weekend Punch Report</field>
+            <field name="model">weekend.punch.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_attendance_report.report_weekend_punch_doc</field>
+            <field name="report_file">hr_attendance_report.report_weekend_punch_doc</field>
+            <field name="paperformat_id" ref="paperformat_weekend_punch"/>
+        </record>
+    </data>
+</odoo>

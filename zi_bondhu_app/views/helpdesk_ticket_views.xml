@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Move product_id out of the main left column into the Product section below -->
+    <record id="view_helpdesk_ticket_form_friend_app_product_relocate" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.friend.app.product.relocate</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_product.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="replace" />
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_form_friend_app" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.friend.app</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="after">
+                <group name="friend_customer_location">
+                    <group string="Customer Details" name="friend_customer_details">
+                        <field name="contact_person_number" />
+                        <field name="customer_type" />
+                        <field name="default_service_lead_time" />
+                    </group>
+                    <group string="Location" name="friend_location">
+                        <field name="division_id" />
+                        <field name="district_id" />
+                        <field name="upazila_id" />
+                    </group>
+                </group>
+                <group string="Product" name="friend_product">
+                    <group>
+                        <field
+                            name="product_id"
+                            domain="[('ticket_active', '=', True)]"
+                        />
+                        <field name="is_product_broken" readonly="1" />
+                        <field name="is_without_barcode" readonly="1" />
+                    </group>
+                    <group>
+                        <field name="product_type" />
+                        <field name="model_name" />
+                        <field name="product_serial_number" />
+                    </group>
+                </group>
+                <group string="Technician Note" name="friend_technician_note">
+                    <field
+                        name="technician_note"
+                        nolabel="1"
+                        colspan="2"
+                        placeholder="Notes entered by the assigned technician from the ZI Bondhu..."
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_list_friend_app_order" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list.friend.app.order</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">create_date desc</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_appraisal_tree" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.tree</field>
+            <field name="model">hr.employee.appraisal</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Employee Appraisals">
+                    <field name="name" />
+                    <field name="title" />
+                    <field name="effective_date" />
+                    <field name="approval_date" />
+                    <field name="company_id" />
+                    <field name="state" widget="badge" decoration-success="state == 'approved'"
+                        decoration-info="state in ('confirmed', 'contract_generated')"
+                        decoration-warning="state == 'draft'" />
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_appraisal_form" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.form</field>
+            <field name="model">hr.employee.appraisal</field>
+            <field name="arch" type="xml">
+                <form string="Employee Appraisal">
+                    <header>
+                        <button name="action_reset_to_contract_generated"
+                            string="Reset to Contract Generation" type="object"
+                            invisible="state != 'confirmed'" />
+                        <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'contract_generated'"
+                            confirm="Are you sure you want to reset to draft? All generated contracts will be removed." />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_add_employees_wizard)d"
+                            string="Add Employees"
+                            type="action"
+                            class="oe_highlight"
+                            invisible="state != 'draft' or contract_line_ids" />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_add_employees_wizard)d"
+                            string="Add Employees"
+                            type="action"
+                            invisible="state != 'draft' or not contract_line_ids" />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_add_employees_wizard)d"
+                            string="Add Employees"
+                            type="action"
+                            invisible="state != 'contract_generated'" />
+                        <button name="action_generate_contracts"
+                            string="Generate Contracts"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="state != 'draft' or not contract_line_ids" />
+                        <button name="action_generate_contracts"
+                            string="Generate Contracts"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="state != 'contract_generated' or not contract_line_ids or all_lines_have_new_contract" />
+                        <button name="action_confirm" string="Confirm" type="object"
+                            class="oe_highlight"
+                            invisible="state != 'contract_generated' or not contract_line_ids or not all_lines_have_new_contract" />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_approve_wizard)d"
+                            string="Approve"
+                            type="action"
+                            class="oe_highlight"
+                            invisible="state != 'confirmed'" />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_print_send_wizard)d"
+                            string="Print &amp; Send"
+                            type="action"
+                            invisible="state != 'confirmed'" />
+                        <button
+                            name="%(hr_employee_appraisal.action_hr_employee_appraisal_print_send_wizard)d"
+                            string="Print &amp; Send"
+                            type="action"
+                            class="oe_highlight"
+                            invisible="state != 'approved'" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="draft,contract_generated,confirmed,approved" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_view_lines"
+                                icon="fa-list">
+                                <field name="line_count" widget="statinfo" string="Employees" />
+                                <div
+                                    style="border-left: 1px solid #ccc; height: 100%; margin: 0 8px;" />
+                                <field name="job_change_count" widget="statinfo"
+                                    string="Job Changes" />
+                                <div
+                                    style="border-left: 1px solid #ccc; height: 100%; margin: 0 8px;" />
+                                <field name="total_wage_diff" widget="statinfo" string="Δ Wage" />
+                            </button>
+                        </div>
+                        <group>
+                            <h1>
+                                <field name="name" readonly="1" colspan="2" />
+                            </h1>
+                            <field name="all_lines_have_new_contract" invisible="1" />
+                        </group>
+                        <group>
+                            <group>
+                                <field name="title" readonly="state != 'draft'" />
+                                <field name="default_value_percentage" readonly="state != 'draft'" />
+                                <field name="effective_date" readonly="1" />
+                            </group>
+                            <group>
+                                <field name="company_id"
+                                    domain="[('id', 'in', allowed_company_ids)]"
+                                    readonly="state != 'draft'" />
+                                <field name="approval_date" readonly="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Contract Lines">
+                                <field name="contract_line_ids" nolabel="1"
+                                    readonly="state in ('confirmed', 'approved')">
+                                    <list string="Contract Lines" editable="bottom">
+                                        <field name="employee_id" required="1"
+                                            domain="[('company_id', '=', parent.company_id)]"
+                                            widget="many2one" />
+                                        <field name="employee_identification_id" string="ID"
+                                            readonly="1" optional="hide" />
+                                        <field name="employee_department_id" string="Dept"
+                                            readonly="1" optional="show" widget="many2one" />
+                                        <field name="employee_job_id" string="Job" readonly="1"
+                                            widget="many2one" />
+                                        <field name="current_wage" string="Wage" readonly="1"
+                                            sum="current_wage" />
+                                        <field name="change_type" string="Type" required="1" />
+                                        <field name="adjustment_type" string="Method"
+                                            readonly="change_type in ('promotion', 'demotion')" />
+                                        <field name="value"
+                                            readonly="change_type in ('promotion', 'demotion')"
+                                            required="change_type in ('increment', 'both', 'decrement', 'decrement_demotion')" />
+                                        <field name="new_wage" string="New Wage" readonly="1"
+                                            sum="new_wage" />
+                                        <field name="new_job_id"
+                                            string="New Job"
+                                            readonly="change_type in ('increment', 'decrement')"
+                                            required="change_type in ('promotion', 'both', 'demotion', 'decrement_demotion')"
+                                            domain="['|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                                            widget="many2one" />
+                                        <field name="contract_id" required="1" optional="hide"
+                                            widget="many2one" />
+                                        <field name="new_contract_id" optional="hide" readonly="1"
+                                            widget="many2one" />
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" placeholder="Enter description..."
+                                    readonly="state != 'draft'" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_appraisal_search" model="ir.ui.view">
+            <field name="name">hr.employee.appraisal.search</field>
+            <field name="model">hr.employee.appraisal</field>
+            <field name="arch" type="xml">
+                <search string="Employee Appraisals">
+                    <field name="name" />
+                    <field name="title" />
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]" />
+                    <filter string="Contract Generated" name="contract_generated"
+                        domain="[('state', '=', 'contract_generated')]" />
+                    <filter string="Confirmed" name="confirmed"
+                        domain="[('state', '=', 'confirmed')]" />
+                    <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]" />
+                    <group expand="0" string="Group By">
+                        <filter string="Effective Date" name="group_effective_date"
+                            context="{'group_by': 'effective_date'}" />
+                        <filter string="Approval Date" name="group_approval_date"
+                            context="{'group_by': 'approval_date'}" />
+                        <filter string="Company" name="group_company_id"
+                            context="{'group_by': 'company_id'}" />
+                        <filter string="State" name="group_state" context="{'group_by': 'state'}" />
+                    </group>
+                    <searchpanel>
+                        <field name="state" string="Status" icon="fa-info-circle"
+                            enable_counters="1" />
+                        <field name="company_id" string="Company" icon="fa-building"
+                            enable_counters="1" />
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_employee_appraisal" model="ir.actions.act_window">
+            <field name="name">Employee Appraisals</field>
+            <field name="res_model">hr.employee.appraisal</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'default_state': 'draft'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new employee appraisal
+                </p>
+                <p>
+                    Employee appraisals allow you to increment/decrement employee wages and/or
+                    promote/demote employees.
+                    Once approved, old contracts will be expired and new contracts will be created.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

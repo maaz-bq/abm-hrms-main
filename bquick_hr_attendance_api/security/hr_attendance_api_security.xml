@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Attendance App User Group -->
+        <record id="group_hr_attendance_api_user" model="res.groups">
+            <field name="name">Attendance App User</field>
+            <field name="category_id" ref="base.module_category_human_resources_attendances"/>
+            <field name="comment">Allows users to create attendance records via mobile app</field>
+        </record>
+    </data>
+</odoo>

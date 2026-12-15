@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Migration Tools Menu -->
+        <menuitem id="menu_hr_employment_migration_root"
+                  name="Migration Tools"
+                  parent="hr.menu_config_employee"
+                  sequence="20"/>
+        
+        <!-- Bulk Operations Menu -->
+        <menuitem id="menu_hr_employment_bulk_operations"
+                  name="Bulk Operations"
+                  parent="menu_hr_employment_migration_root"
+                  sequence="10"/>
+        
+        <!-- Advanced Bulk Assignment Action -->
+        <record id="action_hr_employment_advanced_bulk_wizard" model="ir.actions.act_window">
+            <field name="name">Advanced Bulk Assignment</field>
+            <field name="res_model">hr.employment.stage.advanced.bulk.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_advanced_bulk_wizard"
+                  name="Advanced Bulk Assignment"
+                  parent="menu_hr_employment_bulk_operations"
+                  action="action_hr_employment_advanced_bulk_wizard"
+                  sequence="10"/>
+        
+        <!-- Department Assignment Action -->
+        <record id="action_hr_employment_department_assignment" model="ir.actions.act_window">
+            <field name="name">Department-Based Assignment</field>
+            <field name="res_model">hr.employment.department.assignment</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_department_assignment"
+                  name="Department-Based Assignment"
+                  parent="menu_hr_employment_bulk_operations"
+                  action="action_hr_employment_department_assignment"
+                  sequence="20"/>
+        
+        <!-- Status Assignment Action -->
+        <record id="action_hr_employment_status_assignment" model="ir.actions.act_window">
+            <field name="name">Status-Based Assignment</field>
+            <field name="res_model">hr.employment.status.assignment</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_status_assignment"
+                  name="Status-Based Assignment"
+                  parent="menu_hr_employment_bulk_operations"
+                  action="action_hr_employment_status_assignment"
+                  sequence="30"/>
+        
+        <!-- Data Management Menu -->
+        <menuitem id="menu_hr_employment_data_management"
+                  name="Data Management"
+                  parent="menu_hr_employment_migration_root"
+                  sequence="20"/>
+        
+        <!-- Data Import Action -->
+        <record id="action_hr_employment_data_import" model="ir.actions.act_window">
+            <field name="name">Data Import</field>
+            <field name="res_model">hr.employment.stage.data.import</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_data_import"
+                  name="Data Import"
+                  parent="menu_hr_employment_data_management"
+                  action="action_hr_employment_data_import"
+                  sequence="10"/>
+        
+        <!-- Data Audit Action -->
+        <record id="action_hr_employment_data_audit" model="ir.actions.act_window">
+            <field name="name">Data Audit</field>
+            <field name="res_model">hr.employment.data.audit</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_data_audit"
+                  name="Data Audit"
+                  parent="menu_hr_employment_data_management"
+                  action="action_hr_employment_data_audit"
+                  sequence="20"/>
+        
+        <!-- Migration Management Menu -->
+        <menuitem id="menu_hr_employment_migration_management"
+                  name="Migration Management"
+                  parent="menu_hr_employment_migration_root"
+                  sequence="30"/>
+        
+        <!-- Migration Dashboard Action -->
+        <record id="action_hr_employment_migration_dashboard" model="ir.actions.act_window">
+            <field name="name">Migration Dashboard</field>
+            <field name="res_model">hr.employment.migration.dashboard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_migration_dashboard"
+                  name="Migration Dashboard"
+                  parent="menu_hr_employment_migration_management"
+                  action="action_hr_employment_migration_dashboard"
+                  sequence="10"/>
+        
+        <!-- Error Manager Action -->
+        <record id="action_hr_employment_error_manager" model="ir.actions.act_window">
+            <field name="name">Error Management</field>
+            <field name="res_model">hr.employment.error.manager</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem id="menu_hr_employment_error_manager"
+                  name="Error Management"
+                  parent="menu_hr_employment_migration_management"
+                  action="action_hr_employment_error_manager"
+                  sequence="20"/>
+        
+    </data>
+</odoo>

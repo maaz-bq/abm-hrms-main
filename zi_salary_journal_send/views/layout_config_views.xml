@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zi_salary_journal_layout_config_list" model="ir.ui.view">
+        <field name="name">zi.salary.journal.layout.config.list</field>
+        <field name="model">zi.salary.journal.layout.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="layout"/>
+                <field name="rule_code"/>
+                <field name="journal_code"/>
+                <field name="line_mode"/>
+                <field name="debit_account_code"/>
+                <field name="credit_account_code"/>
+                <field name="stamp_account_code"/>
+                <field name="stamp_separate"/>
+                <field name="one_cash_voucher" optional="hide"/>
+                <field name="drop_fraction"/>
+                <field name="post_reverse"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_layout_config_form" model="ir.ui.view">
+        <field name="name">zi.salary.journal.layout.config.form</field>
+        <field name="model">zi.salary.journal.layout.config</field>
+        <field name="arch" type="xml">
+            <form string="Layout configuration">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="layout"/>
+                            <field name="sequence"/>
+                            <field name="rule_code"/>
+                            <field name="journal_code"/>
+                            <field name="line_mode"/>
+                            <field name="drop_fraction" invisible="layout == 'accrual'"/>
+                            <field name="post_reverse"
+                                     invisible="layout not in ('pf_employee', 'pf_company')"/>
+                        </group>
+                        <group>
+                            <div colspan="2" class="text-muted" invisible="layout != 'accrual'">
+                                Expense accounts and sites come from Account mapping.
+                            </div>
+                            <field name="debit_account_code"
+                                   invisible="layout == 'accrual'"
+                                   required="layout != 'accrual'"/>
+                            <field name="credit_account_code"
+                                   invisible="layout == 'accrual'"/>
+                            <field name="stamp_account_code"
+                                     invisible="layout != 'cnet'"/>
+                            <field name="stamp_rule_code"
+                                     invisible="layout != 'cnet'"/>
+                            <field name="cash_by_employee"
+                                     invisible="layout != 'cnet'"/>
+                            <field name="one_cash_voucher"
+                                     invisible="layout != 'cnet'"/>
+                            <field name="stamp_separate"
+                                     invisible="layout != 'cnet'"/>
+                            <field name="stamp_journal_code"
+                                     invisible="layout != 'cnet' or not stamp_separate"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <delete model="ir.actions.server" id="action_zi_salary_journal_layout_config"/>
+
+    <record id="action_zi_salary_journal_layout_config" model="ir.actions.act_window">
+        <field name="name">Layout configuration</field>
+        <field name="res_model">zi.salary.journal.layout.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure accrual, TDS, PF, loan, advance, bank net, and cash net layouts.
+            </p>
+            <p>
+                Accrual expense accounts stay under Account mapping. Add an Accrual
+                row only to choose one voucher for all structures and sites.
+                On Cash net, turn on One cash voucher to merge all cash boxes
+                into one CPV (stamp can stay on its own voucher).
+                Settings admins seed defaults from
+                <em>Settings → Technical → Load salary journal defaults</em>.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_zi_salary_journal_layout_config"
+              name="Layout configuration"
+              parent="menu_zi_salary_journal_root"
+              action="action_zi_salary_journal_layout_config"
+              sequence="12"
+              groups="hr_payroll_community.group_hr_payroll_community_manager"/>
+</odoo>

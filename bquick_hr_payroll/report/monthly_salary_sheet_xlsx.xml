@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="action_report_monthly_salary_sheet_xlsx" model="ir.actions.report">
+            <field name="name">Monthly Salary Sheet Excel</field>
+            <field name="model">payslip.report.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">bquick_hr_payroll.monthly_salary_sheet_xlsx</field>
+        </record>
+    </data>
+</odoo> 

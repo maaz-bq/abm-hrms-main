@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Status Assignment Wizard Form View -->
+        <record id="view_hr_employment_status_assignment_form" model="ir.ui.view">
+            <field name="name">hr.employment.status.assignment.form</field>
+            <field name="model">hr.employment.status.assignment</field>
+            <field name="arch" type="xml">
+                <form string="Status-Based Stage Assignment">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Status Assignment:</strong> Assign employment stages based on employee status, employment type, or custom criteria.
+                        </div>
+                        
+                        <group>
+                            <group string="Status Criteria">
+                                <field name="status_criteria"/>
+                            </group>
+                            <group string="Assignment Options">
+                                <field name="effective_date_type"/>
+                                <field name="custom_effective_date" 
+                                       invisible="effective_date_type != 'custom'"/>
+                                <field name="update_existing"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Active/Inactive Mapping" name="active_inactive"
+                                  invisible="status_criteria != 'active_inactive'">
+                                <group>
+                                    <group string="Active Employees">
+                                        <field name="active_stage_id" 
+                                               domain="[('active', '=', True)]"
+                                               options="{'no_create': True}"/>
+                                    </group>
+                                    <group string="Inactive Employees">
+                                        <field name="inactive_stage_id" 
+                                               domain="[('active', '=', True)]"
+                                               options="{'no_create': True}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Employment Type Mapping" name="employment_type"
+                                  invisible="status_criteria != 'employment_type'">
+                                <field name="employment_type_mapping_ids">
+                                    <list editable="bottom">
+                                        <field name="employment_type"/>
+                                        <field name="stage_id" 
+                                               domain="[('active', '=', True)]"
+                                               options="{'no_create': True}"/>
+                                        <field name="reason"/>
+                                        <field name="employee_count" readonly="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                            
+                            <page string="Notice Period Mapping" name="notice_period"
+                                  invisible="status_criteria != 'notice_period'">
+                                <group>
+                                    <group string="Notice Period Configuration">
+                                        <field name="notice_period_stage_id" 
+                                               domain="[('active', '=', True)]"
+                                               options="{'no_create': True}"/>
+                                        <field name="notice_period_days"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Custom Criteria" name="custom"
+                                  invisible="status_criteria != 'custom'">
+                                <group>
+                                    <group string="Custom Configuration">
+                                        <field name="custom_domain" widget="text"/>
+                                        <field name="custom_stage_id" 
+                                               domain="[('active', '=', True)]"
+                                               options="{'no_create': True}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Assignment Results" name="assignment_results">
+                                <group>
+                                    <group string="Statistics">
+                                        <field name="success_count" readonly="1"/>
+                                        <field name="error_count" readonly="1"/>
+                                        <field name="warning_count" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="assignment_results" readonly="1" nolabel="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_preview_assignments" 
+                                type="object" 
+                                string="Preview Assignments" 
+                                class="btn-info"/>
+                        <button name="action_confirm_assignments" 
+                                type="object" 
+                                string="Confirm Assignments" 
+                                class="btn-primary"/>
+                        <button name="action_cancel" 
+                                type="object" 
+                                string="Cancel" 
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Employment Type Mapping Tree View -->
+        <record id="view_hr_employment_type_mapping_tree" model="ir.ui.view">
+            <field name="name">hr.employment.type.mapping.tree</field>
+            <field name="model">hr.employment.type.mapping</field>
+            <field name="arch" type="xml">
+                <list string="Employment Type Mappings">
+                    <field name="employment_type"/>
+                    <field name="stage_id"/>
+                    <field name="reason"/>
+                    <field name="employee_count"/>
+                </list>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

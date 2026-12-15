@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_friend_external_crm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.friend.external.crm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='helpdesk_mgmt']" position="inside">
+                <block title="External CRM outbound" name="friend_external_crm_block">
+                    <setting
+                        string="Push updates to external CRM"
+                        help="Async HTTP notifications to the external CRM when ZI Bondhu data changes."
+                    >
+                        <field name="friend_external_crm_outbound_enabled" />
+                    </setting>
+                    <setting
+                        string="External CRM connection"
+                        invisible="not friend_external_crm_outbound_enabled"
+                    >
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label
+                                    for="friend_external_crm_base_url"
+                                    class="col-lg-3 o_light_label"
+                                    string="Base URL"
+                                />
+                                <field
+                                    name="friend_external_crm_base_url"
+                                    placeholder="https://crm.example.com"
+                                />
+                            </div>
+                            <div class="row mt16">
+                                <label
+                                    for="friend_external_crm_authorization"
+                                    class="col-lg-3 o_light_label"
+                                    string="Authorization"
+                                />
+                                <field
+                                    name="friend_external_crm_authorization"
+                                    password="True"
+                                    placeholder="Leave empty to keep current value"
+                                />
+                            </div>
+                            <div
+                                class="text-muted mt8"
+                                invisible="not friend_external_crm_authorization_set"
+                            >
+                                Authorization is already set. Enter a new value only
+                                to replace it.
+                            </div>
+                            <field
+                                name="friend_external_crm_authorization_set"
+                                invisible="1"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        string="Outbound options"
+                        invisible="not friend_external_crm_outbound_enabled"
+                    >
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="friend_external_crm_sync_send" />
+                                <label
+                                    for="friend_external_crm_sync_send"
+                                    string="Send immediately (skip queue)"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

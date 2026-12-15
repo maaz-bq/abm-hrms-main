@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_joining_exit_wizard" model="ir.ui.view">
+        <field name="name">employee.joining.exit.wizard</field>
+        <field name="model">employee.joining.exit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Employee Joining/Exit Report Wizard">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="company_ids" widget="many2many_tags" options="{'no_open': true, 'no_create': 1, 'no_create_edit': 1}"/>
+                            <field name="department_ids" widget="many2many_tags" options="{'no_quick_create': true, 'no_create_edit': true, 'no_open': true}"/>
+                            <field name="work_location_ids" widget="many2many_tags" options="{'no_quick_create': true, 'no_create_edit': true, 'no_open': true}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button icon="fa-file-excel-o" string="Generate Joining Report (XLSX)"
+                            name="generate_joining_report" type="object"
+                            class="oe_highlight"/>
+                    <button icon="fa-file-excel-o" string="Generate Exit Report (XLSX)"
+                            name="generate_exit_report" type="object"
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_employee_joining_exit_wizard" model="ir.actions.act_window">
+        <field name="name">Employee Joining &amp; Exit Report</field>
+        <field name="res_model">employee.joining.exit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_employee_joining_exit_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_employee_joining_exit_report"
+              name="Employee Joining &amp; Exit Report"
+              parent="hr.hr_menu_hr_reports"
+              action="action_employee_joining_exit_wizard"
+              sequence="15"
+              groups="hr.group_hr_user"/>
+</odoo>

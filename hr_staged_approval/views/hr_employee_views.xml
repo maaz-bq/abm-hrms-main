@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supervisors get hr.group_hr_user via Time Off Officer. Limit full profile
+         chrome (smart buttons + notebook pages) to own employee; staged
+         approvers / HR managers keep full access on everyone. -->
+    <record id="view_employee_form_staged_profile_restrict" model="ir.ui.view">
+        <field name="name">hr.employee.form.staged.profile.restrict</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <field name="show_full_profile_details" invisible="1"/>
+            </sheet>
+            <div name="button_box" position="attributes">
+                <attribute name="invisible">not show_full_profile_details</attribute>
+            </div>
+            <!-- Hide every notebook tab (Work Info, Private, Settings, Resume, Holidays Approvers, …). -->
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="invisible">not show_full_profile_details</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employees → Reporting / Departments / Configuration: staged + HR Manager.
+         Also enforced in ir.ui.menu blacklist for supervisors who still hold hr.group_hr_user. -->
+    <record id="hr.hr_menu_hr_reports" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('hr.group_hr_manager'),
+            ref('hr_staged_approval.group_hr_approver'),
+            ref('hr_staged_approval.group_audit_approver'),
+            ref('hr_staged_approval.group_head_hr_approver'),
+        ])]"/>
+    </record>
+
+    <record id="hr.menu_hr_reporting_timesheet" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('hr.group_hr_manager'),
+            ref('hr_staged_approval.group_hr_approver'),
+            ref('hr_staged_approval.group_audit_approver'),
+            ref('hr_staged_approval.group_head_hr_approver'),
+        ])]"/>
+    </record>
+
+    <record id="hr.menu_human_resources_configuration" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('hr.group_hr_manager'),
+            ref('hr_staged_approval.group_hr_approver'),
+            ref('hr_staged_approval.group_audit_approver'),
+            ref('hr_staged_approval.group_head_hr_approver'),
+        ])]"/>
+    </record>
+
+    <record id="hr.menu_hr_department_kanban" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [
+            ref('hr.group_hr_manager'),
+            ref('hr_staged_approval.group_hr_approver'),
+            ref('hr_staged_approval.group_audit_approver'),
+            ref('hr_staged_approval.group_head_hr_approver'),
+        ])]"/>
+    </record>
+</odoo>

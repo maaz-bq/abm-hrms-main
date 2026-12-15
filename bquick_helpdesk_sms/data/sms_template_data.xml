@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="sms_template_assigned_technician" model="sms.template">
+        <field name="name">Assigned Technician</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket"/>
+        <field name="body">Ticket: {{ object.number }}
+Assigned Technician: {{ object.user_id.name or 'N/A' }}
+Assigned Technician Contact: {{ object.user_id.partner_id.mobile or object.user_id.partner_id.phone or 'N/A' }}</field>
+    </record>
+
+    <record id="sms_template_payment" model="sms.template">
+        <field name="name">Payment</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket"/>
+        <field name="body">Dear Customer,
+Your service invoice has been generated successfully by ZI Bondhu.
+Ticket No: {{ object.sms_payment_ticket_number }}
+Invoice No: {{ object.sms_payment_invoice_number }}
+Total Payable Amount: {{ object.sms_payment_amount or 0.0 }}
+Payment Link: {{ object.sms_payment_link }}
+
+Thank you for choosing ZI Bondhu.
+Hotline: 09644800800</field>
+    </record>
+
+</odoo>

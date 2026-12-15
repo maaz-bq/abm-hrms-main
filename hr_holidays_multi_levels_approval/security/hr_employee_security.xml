@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The previous standalone global rule was AND-combined with the OU rule and
+         blocked regular users from reading their own employee / requests. -->
+    <delete model="ir.rule" id="hr_employee_rule_holidays_approval_chain_read"/>
+
+    <!-- Extend the OU employee rule with approval-chain OR conditions (single rule). -->
+    <record id="hr_operating_unit.ir_rule_hr_allowed_operating_units" model="ir.rule">
+        <field name="domain_force">['|', '|', '|', '|',
+            ('user_id', '=', user.id),
+            ('default_operating_unit_id', '=', False),
+            ('default_operating_unit_id', 'in', user.operating_unit_ids.ids),
+            ('holidays_approvers.approver.user_id', '=', user.id),
+            ('holidays_approver_for_ids.employee.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_employee_leave_report_wizard" model="ir.ui.view">
+        <field name="name">employee.leave.report.wizard.form</field>
+        <field name="model">employee.leave.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Leave Report">
+                <group>
+                    <group colspan="2">
+                        <group>
+                            <field name="report_type" widget="radio" />
+                            <field name="is_include_details" />
+                        </group>
+                        <group>
+                            <field name="employee_id" invisible="report_type == 'department'" />
+                            <field name="department_id" invisible="report_type == 'employee'" />
+                            <field name="leave_year_id" />
+                        </group>
+                    </group>
+                </group>
+                <footer>
+                    <div style="text-align: right;">
+                        <button name="action_print_report" type="object" string="Print" class="oe_highlight" />
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_leave_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Employee Leave Report</field>
+        <field name="res_model">employee.leave.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

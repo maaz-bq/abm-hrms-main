@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sms_recipient,access.sms_recipient,model_sms_recipient,account.group_account_user,1,1,1,1
+access_technician_location,access.technician_location,model_technician_location,account.group_account_user,1,1,1,1
+access_technician_service_order_location,access.technician.service.order.location,model_technician_service_order_location,,1,1,1,1
+access_technician_location_all,access.technician.location.all,model_technician_location,,1,1,1,1
+access_technician_service_order_location_all,access.technician.service.order.location.all,model_technician_service_order_location,,1,1,1,1
+access_partner_movement,access.partner.movement,model_partner_movement,base.group_erp_manager,1,1,1,1
+access_partner_movement_employee_administration,access.partner.movement.employee.administration,model_partner_movement,hr.group_hr_manager,1,0,0,0
+bquick_partner_movement.access_gdl_zone,access_gdl_zone,bquick_partner_movement.model_gdl_zone,base.group_user,1,1,1,1
+bquick_partner_movement.access_gdl_zone_line,access_gdl_zone_line,bquick_partner_movement.model_gdl_zone_line,base.group_user,1,1,1,1
+bquick_partner_movement.access_technician_zone_line,access_technician_zone_line,bquick_partner_movement.model_technician_zone_line,base.group_user,1,1,1,1
+bquick_partner_movement.access_technician_change_password_wizard,access_technician_change_password_wizard,bquick_partner_movement.model_technician_change_password_wizard,base.group_user,1,1,1,1

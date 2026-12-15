@@ -1,0 +1,144 @@
+.btn-primary-custom {
+    color: #FFF;
+    background-color: #017e84;
+    border-color: #017e84;
+    box-shadow: 0;
+    width: 280%; /* Add the width property here */
+}
+
+/* Enhanced styles for payroll reports - ONLY for table-report-xs class */
+.table-report-xs {
+    th, td {
+        font-size: 14px !important;
+        padding: 8px 6px !important;
+        line-height: 1.4 !important;
+    }
+    
+    th {
+        font-weight: bold !important;
+        background-color: #f8f9fa !important;
+    }
+    
+    /* Compact attendance columns - ONLY within table-report-xs */
+    th[style*="width: 45px"], 
+    th[style*="width: 40px"],
+    th[style*="width: 25px"], 
+    th[style*="width: 20px"] {
+        padding: 4px 2px !important;
+        font-size: 11px !important;
+        text-align: center !important;
+        min-width: auto !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    
+    /* Specific attendance columns within table-report-xs only */
+    td:nth-child(3), 
+    td:nth-child(4), 
+    td:nth-child(5), 
+    td:nth-child(6), 
+    td:nth-child(7) {
+        padding: 4px 2px !important;
+        font-size: 12px !important;
+        text-align: center !important;
+        min-width: auto !important;
+    }
+    
+    /* Ensure compact columns don't break layout */
+    .table-responsive {
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Print-specific styles - ONLY for table-report-xs */
+@media print {
+    .table-report-xs {
+        th, td {
+            font-size: 16px !important;
+            padding: 10px 8px !important;
+            line-height: 1.5 !important;
+        }
+        
+        /* Compact attendance columns in print - ONLY within table-report-xs */
+        th[style*="width: 45px"], 
+        th[style*="width: 40px"],
+        th[style*="width: 25px"], 
+        th[style*="width: 20px"] {
+            padding: 6px 4px !important;
+            font-size: 12px !important;
+        }
+        
+        td:nth-child(3), 
+        td:nth-child(4), 
+        td:nth-child(5), 
+        td:nth-child(6), 
+        td:nth-child(7) {
+            padding: 6px 4px !important;
+            font-size: 14px !important;
+        }
+        
+        /* Ensure headers are visible on each page */
+        thead {
+            display: table-header-group !important;
+        }
+        
+        /* Prevent page breaks within rows */
+        tr {
+            page-break-inside: avoid !important;
+        }
+    }
+    
+    /* Increase font sizes for better print readability - ONLY for payroll reports */
+    .enhanced_monthly_salary_sheet h3, 
+    .enhanced_monthly_salary_sheet h4, 
+    .enhanced_monthly_salary_sheet h5 {
+        font-size: 18px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    .enhanced_monthly_salary_sheet h3 {
+        font-size: 22px !important;
+    }
+    
+    /* Ensure proper spacing in print - ONLY for payroll reports */
+    .enhanced_monthly_salary_sheet .page {
+        margin: 15px !important;
+    }
+    
+    /* Footer signature styling - Essential for the custom footer */
+    .footer {
+        margin-top: 30px !important;
+        padding-top: 20px !important;
+        border-top: 1px solid #dee2e6 !important;
+    }
+    
+    .footer table {
+        width: 100% !important;
+        border: none !important;
+        border-collapse: collapse !important;
+    }
+    
+    .footer td {
+        border: none !important;
+        text-align: center !important;
+        vertical-align: top !important;
+        white-space: nowrap !important;
+        padding: 0 8px !important;
+    }
+    
+    .footer .signature-line {
+        border-top: 2px solid #000 !important;
+        width: 120px !important;
+        margin: 0 auto !important;
+        padding-top: 4px !important;
+    }
+    
+    /* Ensure signature titles don't wrap */
+    .footer strong {
+        white-space: nowrap !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+    }
+}

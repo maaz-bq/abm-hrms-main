@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_employee_exit_xlsx" model="ir.actions.report">
+            <field name="name">Employee Exit XLSX</field>
+            <field name="model">employee.joining.exit.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_employee_joining_exit_report.employee_exit_xlsx</field>
+        </record>
+    </data>
+</odoo>

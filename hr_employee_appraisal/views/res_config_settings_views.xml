@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_employee_appraisal_res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.hr.employee.appraisal</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//app[@name='hr']" position="inside">
+                    <block title="Appraisal" name="appraisal_setting_container">
+                        <setting string="Default Value for Appraisal" 
+                                 help="Default percentage value for new appraisal lines." 
+                                 company_dependent="1">
+                            <p>
+                                <strong>Default Value (%):
+                                    <field name="appraisal_default_value_percentage" 
+                                           class="oe_inline" 
+                                           style="width: 5ch;" 
+                                           nolabel="1"/>
+                                </strong>
+                            </p>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_view_res_company_employee_appraisal" model="ir.ui.view">
+            <field name="name">res.company.form.inherit.employee.appraisal</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page/group/group/field[@name='vat']" position="after">
+                    <field name="appraisal_default_value_percentage"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

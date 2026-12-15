@@ -1,0 +1,22 @@
+HR Employment Stages Icon
+==========================
+
+Since I cannot create binary image files directly, here are your options:
+
+1. **Use the SVG file** (icon.svg) - Odoo supports SVG icons
+2. **Convert SVG to PNG** using online tools or image editors
+3. **Create a custom PNG** based on the specification in icon_spec.txt
+
+Quick PNG Creation Steps:
+1. Open the SVG file in a browser or image editor
+2. Export/save as PNG with 128x128 dimensions
+3. Save as "icon.png" in this directory
+
+The SVG icon includes:
+- Blue circular background
+- 4 colored stage circles (Probation, Permanent, Notice, Terminated)
+- Connection arrows showing progression
+- Employee silhouette in center
+- "HR Stages" text at bottom
+
+This creates a professional, meaningful icon that clearly represents the module's purpose. 

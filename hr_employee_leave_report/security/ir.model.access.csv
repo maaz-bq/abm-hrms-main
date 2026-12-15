@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+hr_employee_leave_report.access_employee_leave_report_wizard,access_employee_leave_report_wizard,hr_employee_leave_report.model_employee_leave_report_wizard,base.group_user,1,1,1,1
+hr_employee_leave_report.access_management_leave_report_wizard,access_management_leave_report_wizard,hr_employee_leave_report.model_management_leave_report_wizard,base.group_user,1,1,1,1

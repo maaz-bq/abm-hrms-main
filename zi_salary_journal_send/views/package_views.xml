@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zi_salary_journal_package_list" model="ir.ui.view">
+        <field name="name">zi.salary.journal.package.list</field>
+        <field name="model">zi.salary.journal.package</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="display_name"/>
+                <field name="layout"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="payslip_run_id"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="entry_count"/>
+                <field name="amount_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_package_form" model="ir.ui.view">
+        <field name="name">zi.salary.journal.package.form</field>
+        <field name="model">zi.salary.journal.package</field>
+        <field name="arch" type="xml">
+            <form string="Salary journal package" create="0">
+                <header>
+                    <button name="action_rebuild" type="object"
+                            string="Rebuild"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager"
+                            invisible="state not in ('draft', 'approved')"/>
+                    <button name="action_submit" type="object"
+                            string="Submit for Finance"
+                            class="btn-primary"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object"
+                            string="Approve"
+                            class="btn-primary"
+                            groups="zi_salary_journal_send.group_zi_salary_journal_finance"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Reset to Draft"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager"
+                            invisible="state not in ('submitted', 'approved')"/>
+                    <button name="action_send" type="object"
+                            string="Send to Company ERP"
+                            class="btn-primary"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager"
+                            invisible="state != 'approved'"/>
+                    <button name="action_send_failed" type="object"
+                            string="Send failed again"
+                            class="btn-primary"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager"
+                            invisible="state != 'partial_sent'"/>
+                    <button name="action_download_failed_xlsx" type="object"
+                            string="Download failed rows"
+                            groups="hr_payroll_community.group_hr_payroll_community_manager,zi_salary_journal_send.group_zi_salary_journal_finance"
+                            invisible="failed_count == 0"/>
+                    <field name="failed_count" invisible="1"/>
+                    <field name="state" widget="statusbar"
+                            statusbar_visible="draft,submitted,approved,sent"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="layout" readonly="1"/>
+                            <field name="payslip_run_id" readonly="1"/>
+                            <field name="batch_label" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="period_start" readonly="1"/>
+                            <field name="period_end" readonly="1"/>
+                            <field name="entry_count"/>
+                            <field name="amount_total"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Journal entries" name="entries">
+                            <field name="entry_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="journal_code"/>
+                                    <field name="structure_id"/>
+                                    <field name="location_code"/>
+                                    <field name="narration"/>
+                                    <field name="is_reverse"/>
+                                    <field name="amount_total"/>
+                                    <field name="send_outcome"/>
+                                    <field name="erp_move_name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Others" name="others">
+                            <group>
+                                <group>
+                                    <field name="submitted_uid" readonly="1"/>
+                                    <field name="submitted_date" readonly="1"/>
+                                    <field name="approved_uid" readonly="1"/>
+                                    <field name="approved_date" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="sent_uid" readonly="1"/>
+                                    <field name="sent_date" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_entry_form" model="ir.ui.view">
+        <field name="name">zi.salary.journal.entry.form</field>
+        <field name="model">zi.salary.journal.entry</field>
+        <field name="arch" type="xml">
+            <form string="Salary journal entry" create="0" delete="0" edit="0">
+                <sheet>
+                    <group>
+                        <group string="Journal">
+                            <field name="date"/>
+                            <field name="journal_code"/>
+                            <field name="narration"/>
+                            <field name="amount_total"/>
+                        </group>
+                        <group string="Slice">
+                            <field name="rule_code"/>
+                            <field name="structure_id"/>
+                            <field name="location_code"/>
+                            <field name="debit_account_code"/>
+                            <field name="credit_account_code"/>
+                            <field name="set_expense_location"/>
+                            <field name="expense_location_code"/>
+                            <field name="send_outcome"/>
+                            <field name="erp_move_name"/>
+                            <field name="send_message"/>
+                        </group>
+                    </group>
+                    <separator string="Journal items"/>
+                    <field name="line_ids">
+                        <list create="0" edit="0" delete="0" limit="5000"
+                              default_order="sequence, id">
+                            <field name="sequence" column_invisible="1"/>
+                            <field name="employee_sequence" column_invisible="1"/>
+                            <field name="account_code"/>
+                            <field name="partner_name"/>
+                            <field name="id_card_no"/>
+                            <field name="name"/>
+                            <field name="location_code"/>
+                            <field name="cash_account_code" optional="hide"/>
+                            <field name="debit" sum="Debit"/>
+                            <field name="credit" sum="Credit"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zi_salary_journal_package_search" model="ir.ui.view">
+        <field name="name">zi.salary.journal.package.search</field>
+        <field name="model">zi.salary.journal.package</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="batch_label"/>
+                <field name="payslip_run_id"/>
+                <field name="company_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="partial_sent" string="Partial Sent" domain="[('state', '=', 'partial_sent')]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <group>
+                    <filter name="group_state" string="State"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company"
+                            context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zi_salary_journal_package" model="ir.actions.act_window">
+        <field name="name">Journal packages</field>
+        <field name="res_model">zi.salary.journal.package</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Prepare journal packages from a confirmed payslip batch
+                (individual payslips are not supported).
+                (Accrual, TDS, PF, loan, advance, bank/cash net).
+            </p>
+            <p>
+                Entries use the locked WBL layouts. Payroll rebuilds and submits;
+                Finance approves; Payroll sends once per package.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_zi_salary_journal_package"
+              name="Journal packages"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              action="action_zi_salary_journal_package"
+              sequence="55"
+              groups="hr_payroll_community.group_hr_payroll_community_manager,zi_salary_journal_send.group_zi_salary_journal_finance"/>
+</odoo>

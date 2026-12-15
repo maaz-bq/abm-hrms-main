@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_festival_type_user,hr.festival.type.user,model_hr_festival_type,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_hr_festival_type_manager,hr.festival.type.manager,model_hr_festival_type,hr.group_hr_manager,1,1,1,1
+access_hr_festival_bonus_rule_user,hr.festival.bonus.rule.user,model_hr_festival_bonus_rule,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_hr_festival_bonus_rule_manager,hr.festival.bonus.rule.manager,model_hr_festival_bonus_rule,hr.group_hr_manager,1,1,1,1

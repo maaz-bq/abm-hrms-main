@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<template id="hr_attendance_daily">
+		<t t-call="web.internal_layout">
+			<t t-call="web.html_container">
+				<!-- Centralized CSS for report -->
+				<style>
+					table.report-table {
+					border-collapse: collapse;
+					width: 100%;
+					margin-bottom: 2em;
+					page-break-inside: auto;
+					}
+					table.report-table th,
+					table.report-table td {
+					border: 1px solid black !important;
+					padding: 4px;
+					page-break-inside: avoid;
+					}
+					table.report-table th {
+					background-color: #f2f2f2;
+					font-weight: bold;
+					text-align: center;
+					}
+					table.report-table thead {
+					display: table-header-group;
+					}
+					table.report-table tbody {
+					display: table-row-group;
+					}
+					.text-center { text-align: center; }
+					.text-left { text-align: left; }
+					.text-end { text-align: right; }
+					.align-middle { vertical-align: middle; }
+				</style>
+
+				<div class="page">
+					<h3 class="text-center" style="margin-bottom:20px">
+						Attendance Details Report
+					</h3>
+
+					<!-- Legend under header -->
+					<p class="text-center" style="margin-bottom:20px; text-decoration: overline;">
+						<strong>
+							Present="P", Absent="A", Overtime="OT", Weekend="W", Long Tour="LT",
+							Late ="L"
+						</strong>
+					</p>
+
+					<div class="row">
+						<div class="col-6 text-left">
+							<ul class="list-inline mb-5">
+								<li>
+									<label>Title : </label>
+									<span t-esc="doc_name" />
+								</li>
+								<li>
+									<label>State : </label>
+									<span t-esc="state" style="text-transform: capitalize;" />
+								</li>
+							</ul>
+						</div>
+						<div class="col-6 text-end">
+							<ul class="list-inline mb-5">
+								<li>
+									<label>Period From : </label>
+									<span t-esc="period_from" />
+								</li>
+								<li>
+									<label>Period To : </label>
+									<span t-esc="period_to" />
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="row">
+						<table class="report-table table table-condensed table-striped" style="page-break-inside: auto; border-collapse: collapse;">
+							<thead style="display: table-header-group;">
+								<tr style="page-break-inside: avoid; page-break-after: avoid;">
+									<th rowspan="2" class="align-middle">Sl. No.</th>
+									<th rowspan="2" class="align-middle">Employee ID</th>
+									<th rowspan="2" class="align-middle text-left">Employee Name</th>
+									<th rowspan="2" class="align-middle text-left">Work Location</th>
+									<th rowspan="2" class="align-middle">Designation</th>
+									<t t-foreach="len(day_list)" t-as="l">
+										<th class="align-middle">
+											<span t-esc="day_list[l]" />
+										</th>
+									</t>
+									<th rowspan="2" class="align-middle">Working Days</th>
+									<th rowspan="2" class="align-middle">Present Days</th>
+									<th rowspan="2" class="align-middle">Paid Leave</th>
+									<th rowspan="2" class="align-middle">Unpaid Leave</th>
+									<th rowspan="2" class="align-middle">Absent Days</th>
+									<th rowspan="2" class="align-middle">Late Days</th>
+								</tr>
+								<tr style="page-break-inside: avoid; page-break-after: avoid;">
+									<t t-foreach="week_days" t-as="wd">
+										<th class="text-center align-middle">
+											<span t-esc="wd" />
+										</th>
+									</t>
+								</tr>
+							</thead>
+							<tbody style="display: table-row-group;">
+								<t t-foreach="docs" t-as="k">
+									<t t-if="k['val']">
+										<tr class="table-secondary" style="page-break-inside: avoid;">
+											<td t-att-colspan="4 + len(day_list) + 6">
+												<strong t-esc="k['name']" />
+											</td>
+										</tr>
+										<t t-foreach="k['val']" t-as="o">
+											<tr style="page-break-inside: avoid;">
+												<td class="text-center align-middle">
+													<span t-esc="o['sn']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['emp_identification_id']" /></td>
+												<td class="text-left align-middle">
+													<span t-esc="o['emp_name']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['work_location']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['designation']" />
+												</td>
+												<t t-foreach="o['full_date_keys']" t-as="date_key">
+													<td class="text-center align-middle">
+														<t t-esc="o['day_status_map_full'].get(date_key, '-')" />
+													</td>
+												</t>
+												<td class="text-center align-middle">
+													<span t-esc="o['working_days']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['present_days']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['leave_days']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['unpaid_holidays']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['absent_days_count']" />
+												</td>
+												<td class="text-center align-middle">
+													<span t-esc="o['late_days_count']" />
+												</td>
+											</tr>
+										</t>
+									</t>
+								</t>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</t>
+		</t>
+	</template>
+
+	<record id="paperformat_daily_attendance_legal_landscape" model="report.paperformat">
+		<field name="name">Daily Attendance Landscape Report</field>
+		<field name="default" eval="True" />
+		<field name="format">Legal</field>
+		<field name="orientation">Landscape</field>
+		<field name="margin_top">30</field>
+		<field name="margin_bottom">20</field>
+		<field name="margin_left">2</field>
+		<field name="margin_right">2</field>
+		<field name="header_line" eval="False" />
+		<field name="header_spacing">25</field>
+		<field name="dpi">100</field>
+	</record>
+
+	<record id="action_report_daily_attendance_statistic" model="ir.actions.report">
+		<field name="name">Attendance Details</field>
+		<field name="model">hr.attendance.summary</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">hr_attendance_and_ot_summary_reports.hr_attendance_daily</field>
+		<field name="report_file">hr_attendance_and_ot_summary_reports.hr_attendance_daily</field>
+		<field name="paperformat_id" ref="paperformat_daily_attendance_legal_landscape" />
+		<field name="binding_model_id"
+			ref="hr_attendance_and_ot_summary.model_hr_attendance_summary" />
+		<field name="binding_type">report</field>
+	</record>
+</odoo>

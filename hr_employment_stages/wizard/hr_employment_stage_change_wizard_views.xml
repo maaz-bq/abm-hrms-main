@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Stage Change Wizard Form View -->
+        <record id="view_hr_employment_stage_change_wizard_form" model="ir.ui.view">
+            <field name="name">hr.employment.stage.change.wizard.form</field>
+            <field name="model">hr.employment.stage.change.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Change Employment Stage">
+                    <sheet>
+                        <group>
+                            <group string="Employee Information">
+                                <field name="employee_id" readonly="1"/>
+                                <field name="company_id" readonly="1"/>
+                                <field name="current_stage_id" readonly="1"/>
+                            </group>
+                            <group string="New Stage">
+                                <field name="new_stage_id" domain="[('id', '!=', current_stage_id)]"/>
+                                <field name="effective_date"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <field name="change_reason" nolabel="1" placeholder="Enter the reason for this stage change..." colspan="2"/>
+                        </group>
+
+                    </sheet>
+                    <footer>
+                        <button name="action_submit_stage_change" 
+                                type="object" 
+                                string="Submit for Approval" 
+                                class="btn-primary"/>
+                        <button name="action_apply_stage_change" 
+                                type="object" 
+                                string="Apply Immediately" 
+                                class="btn-success"/>
+                        <button name="action_cancel" 
+                                type="object" 
+                                string="Cancel" 
+                                class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</odoo> 

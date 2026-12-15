@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="module_category_friend_crm" model="ir.module.category">
+        <field name="name">Friend CRM Integration</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_friend_crm_integration" model="res.groups">
+        <field name="name">Call Center Integration</field>
+        <field name="category_id" ref="module_category_friend_crm" />
+        <field name="implied_ids" eval="[(4, ref('base.group_portal'))]" />
+        <field name="comment">
+            Portal users in this group may call friend.crm.integration JSON-RPC
+            methods to create, read, and update helpdesk tickets from a call center.
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: all helpdesk tickets</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="helpdesk_ticket_stage_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read helpdesk stages</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket_stage" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="helpdesk_ticket_category_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read helpdesk categories</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket_category" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="res_partner_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: partners for ticket creation</field>
+        <field name="model_id" ref="base.model_res_partner" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="division_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read divisions</field>
+        <field name="model_id" ref="abm_hrms.model_division" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="district_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read districts</field>
+        <field name="model_id" ref="abm_hrms.model_district" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="district_thana_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read upazilas</field>
+        <field name="model_id" ref="abm_hrms.model_district_thana" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+    </record>
+
+    <record id="res_users_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: read approved Friend technicians</field>
+        <field name="model_id" ref="base.model_res_users" />
+        <field
+            name="domain_force"
+        >[('active', '=', True), ('is_approved', '=', True), '|', ('is_technician', '=', True), ('is_plumber', '=', True)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="friend_service_order_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: manage service orders</field>
+        <field name="model_id" ref="zi_bondhu_service_order.model_friend_service_order" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="friend_service_order_line_friend_crm_rule" model="ir.rule">
+        <field name="name">CRM Integration: manage service order lines</field>
+        <field name="model_id" ref="zi_bondhu_service_order.model_friend_service_order_line" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('zi_bondhu_crm_integration.group_friend_crm_integration'))]"
+        />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+</odoo>

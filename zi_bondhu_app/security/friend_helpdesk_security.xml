@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="0">
+    <record id="group_friend_helpdesk_technician" model="res.groups">
+        <field name="name">Friend Helpdesk Technician</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+        <field name="comment">
+            ZI Bondhu technicians and plumbers who can accept and update
+            assigned helpdesk tickets from the mobile app.
+        </field>
+    </record>
+
+    <record id="access_helpdesk_ticket_friend_technician" model="ir.model.access">
+        <field name="name">helpdesk.ticket friend technician</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="group_id" ref="group_friend_helpdesk_technician" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_write" eval="1" />
+        <field name="perm_create" eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+    <record id="access_helpdesk_ticket_stage_friend_technician" model="ir.model.access">
+        <field name="name">helpdesk.ticket.stage friend technician</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket_stage" />
+        <field name="group_id" ref="group_friend_helpdesk_technician" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_create" eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+    <record id="helpdesk_ticket_rule_friend_technician" model="ir.rule">
+        <field name="name">Friend Technician: accept and update assigned tickets</field>
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field
+            name="domain_force"
+        >['|', ('user_id', '=', False), ('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_friend_helpdesk_technician'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+</odoo>

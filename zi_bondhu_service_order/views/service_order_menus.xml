@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_friend_service_order_root"
+        name="Service Orders"
+        parent="helpdesk_mgmt.helpdesk_ticket_main_menu"
+        action="action_friend_service_order"
+        sequence="30"
+        groups="zi_bondhu_service_order.group_friend_service_order_user"
+    />
+</odoo>

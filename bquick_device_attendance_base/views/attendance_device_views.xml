@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+		<!-- Form view -->
+		<record id="view_device_record_form" model="ir.ui.view">
+			<field name="name">attendance.device.form</field>
+			<field name="model">attendance.device</field>
+			<field name="arch" type="xml">
+				<form string="Attendance Device">
+					<header>
+						<button name="action_confirm" type="object" string="Confirm" class="oe_highlight"
+							invisible="state != 'draft'"
+							groups="hr_attendance.group_hr_attendance_manager" />
+						<button name="action_cancel" type="object" string="Cancel"
+							invisible="state =='cancelled'"
+							groups="hr_attendance.group_hr_attendance_manager" />
+						<button name="action_reset_to_draft" type="object" string="Set to Draft"
+							invisible="state != 'cancelled'"
+							groups="hr_attendance.group_hr_attendance_manager" />
+						<button name="action_check_connection" type="object"
+							string="Check connection" groups="hr_attendance.group_hr_attendance_officer" />
+						<button name="action_device_information" type="object"
+							string="Get Device Info"
+							help="This will connect the device and retrieve its information (e.g. firmware version, serial number, etc.) then store in the database."
+							groups="hr_attendance.group_hr_attendance_officer" />
+						<button name="action_attendance_download" type="object"
+							string="Download Attendance" class="oe_highlight"
+							help="This will download all attendance data and store in the Odoo database (i.e. in the User Attendance, not Odoo's HR Attendance)"
+							groups="hr_attendance.group_hr_attendance_officer" />
+						<button name="action_user_download" type="object"
+							string="Download Users"
+							confirm="Odoo will connect and download all users from your device (without mapping those with existing Employees in Odoo). Do you want to proceed?"
+							help="Download device users"
+							groups="base.group_erp_manager,base.group_system"/>
+						<button name="action_employee_map" type="object" string="Map Employee"
+							confirm="Odoo will connect and download all users from your device and try to map those with you employees. Do you want to proceed?"
+							help="Map Odoo Employee and Device Users"
+							groups="base.group_erp_manager,base.group_system" />
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled" groups="base.group_erp_manager,base.group_system"/>
+					</header>
+					<sheet>
+						<div class="oe_button_box" name="button_box">
+							<button name="action_view_users" type="object"
+								class="oe_stat_button"
+								help="List of device users that have been downloaded for this device in Odoo"
+								icon="fa-users">
+								<field name="device_users_count" widget="statinfo"
+									string="Users" />
+							</button>
+							<button name="action_view_mapped_employees" type="object"
+								class="oe_stat_button" icon="fa-user-secret"
+								help="List of employees that have been mapped with this device's users">
+								<field name="mapped_employees_count" widget="statinfo"
+									string="Employees" />
+							</button>
+							<button name="action_view_finger_template" type="object"
+								class="oe_stat_button" icon="fa-address-card"
+								help="Show fingerprint templates of this employee">
+								<field name="total_finger_template_records"
+									widget="statinfo" />
+							</button>
+							<button name="action_view_attendance_data" type="object"
+								class="oe_stat_button" icon="fa-calendar-check-o"
+								help="List of attendance records retrieved from the device">
+								<field name="total_att_records" widget="statinfo" />
+							</button>
+						</div>
+						<group>
+							<group>
+								<field name="name" readonly="state != 'draft'"/>
+								<field name="ip" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="port" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="protocol" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="password" password="True" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="device_brand" widget="selection" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="user_id" readonly="state != 'draft'"/>
+								<field name="location_id" readonly="state != 'draft'"/>
+								<field name="last_attendance_download" />
+							</group>
+							<group>
+								<field name="mac_address" />
+								<field name="device_name" />
+								<field name="serialnumber" />
+								<field name="platform" groups="base.group_no_one" />
+								<field name="firmware_version" />
+								<field name="fingerprint_algorithm"
+									groups="base.group_no_one" />
+								<field name="unaccent_user_name" readonly="state != 'draft'"
+									groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="is_allow_mobile_app" readonly="state != 'draft'" groups="hr_attendance.group_hr_attendance_officer" />
+								<field name="attendance_mode" readonly="state != 'draft'"/>
+
+							</group>
+						</group>
+						<div>
+							<label for="description" />
+							<div>
+								<field name="description" readonly="state != 'draft'"/>
+							</div>
+						</div>
+						<notebook>
+							<page name="attendance_status_code"
+								string="Attendance Status Codes">
+								<group>
+									<field name="ignore_unknown_code" readonly="state != 'draft'"/>
+								</group>
+								<field name="attendance_device_state_line_ids" readonly="state != 'draft'">
+									<list name="attendance_device_state_line_ids"
+										editable="bottom">
+										<field name="attendance_state_id" />
+										<field name="code" />
+										<field name="activity_id" />
+										<field name="type" />
+									</list>
+								</field>
+							</page>
+							<page name="unmapped_device_users"
+								string="Unmapped Device Users" invisible="umapped_device_user_ids == []">
+								<field name="umapped_device_user_ids">
+									<list name="umapped_device_user_ids" nolable="1"
+										editable="bottom">
+										<field name="id" readonly="1" />
+										<field name="name" />
+										<field name="user_id" readonly="id > 0"/>
+										<field name="employee_id" />
+										<field name="password" groups="base.group_no_one"
+											password="True" />
+										<field name="group_id" groups="base.group_no_one" />
+										<field name="privilege" groups="base.group_no_one" />
+										<field name="uid" groups="base.group_no_one" />
+										<field name="del_user" groups="base.group_no_one" />
+									</list>
+								</field>
+							</page>
+							<page name="unmapped_employees" string="Unmapped Employees"
+								  invisible="unmapped_employee_ids == []">
+								<field name="unmapped_employee_ids">
+									<list name="unmapped_employee_ids">
+										<field name="name" />
+										<field name="department_id" />
+										<field name="job_id" />
+										<field name="parent_id" />
+									</list>
+								</field>
+							</page>
+							<page name="tech_settings" string="Technical Settings">
+								<group>
+									<group>
+										<field name="timeout" readonly="state != 'draft'"
+											groups="hr_attendance.group_hr_attendance_officer" />
+										<field name="tz"
+											groups="hr_attendance.group_hr_attendance_officer" />
+										<field name="unique_uid" groups="base.group_no_one" readonly="state != 'draft'"/>
+										<field name="omit_ping" groups="base.group_no_one" readonly="state != 'draft'"/>
+									</group>
+									<group>
+										<field name="map_before_dl" readonly="state != 'draft'"
+											groups="hr_attendance.group_hr_attendance_officer" />
+										<field name="create_employee_during_mapping" readonly="state != 'draft'"
+											groups="hr_attendance.group_hr_attendance_officer" />
+										<field name="download_error_notification" readonly="state != 'draft'"
+											groups="hr_attendance.group_hr_attendance_officer" />
+										<field name="debug_message" readonly="state != 'draft'" groups="hr_attendance.group_hr_attendance_officer" />
+									</group>
+								</group>
+							</page>
+						</notebook>
+					</sheet>
+					<chatter open_attachments="True" reload_on_attachment="True"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="view_device_tree" model="ir.ui.view">
+			<field name="name">attendance.device.tree</field>
+			<field name="model">attendance.device</field>
+			<field name="arch" type="xml">
+				<list string="Attendance Devices"
+					decoration-bf="message_needaction==True"
+					decoration-muted="state=='cancelled'">
+					<field name="message_needaction" invisible="1" />
+					<field name="name" />
+					<field name="mac_address" />
+					<field name="device_name" />
+					<field name="ip" />
+					<field name="port" />
+					<field name="last_attendance_download" />
+					<field name="location_id" />
+					<field name="tz" />
+					<field name="device_users_count" />
+					<field name="mapped_employees_count" />
+					<field name="total_att_records" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+
+		<record id="view_attendance_device_filter" model="ir.ui.view">
+			<field name="name">attendance.device.filter</field>
+			<field name="model">attendance.device</field>
+			<field name="arch" type="xml">
+				<search string="Search Attendance Devices">
+					<field name="name"
+						filter_domain="['|', ('name','ilike',self), ('device_name','=like',self+'%')]"
+						string="Device" />
+					<field name="mac_address" />
+					<separator />
+					<filter name="inactive" string="Inactive"
+						domain="[('active','=',False)]" />
+					<separator />
+					<filter name="draft" string="Draft"
+						domain="[('state','=','draft')]" />
+					<filter name="confirmed" string="Confirmed"
+						domain="[('state','=','confirmed')]" />
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window"
+			id="attendance_device_list_action">
+			<field name="name">Devices Informations</field>
+			<field name="res_model">attendance.device</field>
+			<field name="view_mode">list,form</field>
+			<field name="view_id" ref="view_device_tree" />
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Create the first attendance device
+				</p>
+			</field>
+		</record>
+
+
+		<menuitem id="attendace_device_menu"
+			name="Attendance Devices"
+			parent="hr_attendance.menu_hr_attendance_root" sequence="29"
+			groups="hr_attendance.group_hr_attendance_manager" />
+
+		<menuitem id="default_attendace_device_manager_menu"
+			name="Devices Manager" parent="attendace_device_menu"
+			action="attendance_device_list_action" sequence="1"
+			groups="hr_attendance.group_hr_attendance_manager" />
+
+	</data>
+</odoo>

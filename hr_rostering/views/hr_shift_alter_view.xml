@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+		<!-- list View -->
+		<record id="hr_shift_alter_list" model="ir.ui.view">
+			<field name="name">hr_shift_alter_list</field>
+			<field name="model">hr.shift.alter</field>
+			<field name="arch" type="xml">
+				<list string="Alter Rostering">
+					<field name="employee_id" />					
+					<field name="alter_date" />
+					<field name="duty_start" />
+					<field name="duty_end" />
+					<field name="is_included_ot" />
+					<field name="ot_start" />
+					<field name="ot_end" />
+					<field name="grace_time" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+		
+		<!-- Form View -->
+		<record id="hr_shift_alter_form" model="ir.ui.view">
+			<field name="name">hr_shift_alter_form</field>
+			<field name="model">hr.shift.alter</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Alter Rostering" delete ="0" create = "0">
+				 	<header>
+	                    <button string="Confirm" name="action_confirm" invisible="state == 'draft'" type="object" class="oe_highlight"/>
+                    	<field name="current_user_is_approver" invisible="True" />
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="not current_user_is_approver or state != 'confirmed'"/>
+                        <button string="Validate" name="action_validate" invisible="state != 'confirmed'" class="oe_highlight" type="object" groups="hr_attendance.group_hr_attendance_officer"/>
+                     	<button string="Refuse" name="action_refuse" type="object" invisible="not current_user_is_approver or state != 'confirmed'"/>
+                    	<button string="Reset to Draft" name="action_draft" type="object" invisible="state != 'confirmed'" groups="hr_attendance.group_hr_attendance_officer"/>
+						<button string="Reset to Draft" name="action_draft" type="object" invisible="state != 'approved'"/>
+                    	<field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+                	</header>	
+					<sheet>
+						<group>
+							<group>
+								<field name="employee_id" readonly="my_menu_check or state != 'draft'" options='{"no_open": True,"no_create": 1, "no_create_edit":1}'/>
+								<field name="department_id" invisible="1"/>
+								<field name="alter_date" readonly="state == 'approved' or state == 'confirmed'"/>
+								<field name="duty_start" readonly="state == 'approved' or state == 'confirmed'"/>
+								<field name="duty_end" readonly="state == 'approved' or state == 'confirmed'"/>
+								<field name="my_menu_check" invisible="1"/>
+							</group>
+							<group>
+								<field name="is_included_ot" readonly="state == 'approved' or state == 'confirmed'"/>
+								<field name="ot_start" readonly="state == 'approved' or state == 'confirmed'" invisible="not is_included_ot" required="is_included_ot"/>
+								<field name="ot_end" readonly="state == 'approved' or state == 'confirmed'" invisible="not is_included_ot" required="is_included_ot"/>
+								<field name="grace_time" readonly="state == 'approved' or state == 'confirmed'"/>
+                                <field name="pending_approver" groups="hr.group_hr_user"/>
+							</group>
+						</group>
+                        <notebook>
+							<page string="Approbations" groups="hr.group_hr_user">
+								<field name="approbations" groups="hr.group_hr_user">
+									<list>
+										<field name="approver" />
+										<field name="date" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+	                </sheet>
+					<chatter/>
+				</form>
+			</field>
+		</record>
+
+		<!--Search View-->
+		<record id="view_hr_shift_alter_filter" model="ir.ui.view">
+            <field name="name">hr.shift.alter.filter</field>
+            <field name="model">hr.shift.alter</field>
+            <field name="arch" type="xml">
+                <search string="Search Alter Rostering">
+					<field name="employee_id"/>
+                    <filter name="my_approval" string="My Approval" domain="[('pending_approver.user_id','=',uid)]"/>
+                	<separator/>
+                    <filter name="to_approval" string="To Approval" domain="[('state','=','confirmed')]"/>
+				</search>
+            </field>
+        </record>
+
+		<!--action views-->
+		<record id="hr_shift_alter_action" model="ir.actions.act_window">
+			<field name="name">Alter Rostering</field>
+			<field name="res_model">hr.shift.alter</field>
+			<field name="view_mode">list,form</field>
+			<!--<field name="context" eval="{'search_default_my_approval': 1}"/>-->
+			<field name="context">{
+                'search_default_to_approval': 1,
+                'search_default_my_approval': 1 ,
+            }</field>
+            <field name="search_view_id" ref="view_hr_shift_alter_filter"/>
+		</record>
+
+		<record id="hr_my_shift_alter" model="ir.actions.act_window">
+			<field name="name">My Shift Alter</field>
+			<field name="res_model">hr.shift.alter</field>
+			<field name="domain">[('employee_id.user_id', '=', uid)]</field>
+			<field name="context">{'default_my_menu_check': True}</field>
+			<field name="view_mode">list,form</field>
+		</record>
+
+		<!-- Menu Item -->
+		<menuitem id="menu_hr_alter" name="Alter Rostering" parent="main_menu_hr_shifting"
+					 sequence="16"
+					 groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+		<menuitem id="menu_hr_my_alter" name="My Alter Rostering" parent="menu_hr_alter"
+					 sequence="5" action="hr_my_shift_alter"
+					 groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+		<menuitem id="menu_hr_sh_alter" name="Alter Rostering" parent="menu_hr_alter"
+					 sequence="10" action="hr_shift_alter_action"
+					 groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+</odoo>

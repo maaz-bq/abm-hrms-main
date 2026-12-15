@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+
+		<template id="report_jobcard_doc">
+			<t t-call="web.html_container">
+				<t t-call="web.internal_layout">
+					<div class="page">
+                        <style>
+                            .table tbody tr td {
+                                font-size: 15px; /* Adjust font size as needed */
+                                padding-top: 1px; /* Adjust top padding as needed */
+                                padding-bottom: 1px; /* Adjust bottom padding as needed */
+                            }
+                        </style>
+<!--                        <div class="oe_structure"/>-->
+                        <h3 class="text-center" style="margin-bottom:20px">Employee Job Card Report</h3>
+                        <t t-foreach="employee_data" t-as="obj">
+						    <div class="row">
+                                <div class="col-12 text-end">
+                                    <t t-if="start_date">
+                                        <strong>Date : </strong>
+                                        <span t-esc="start_date"/>
+                                    </t>
+                                    <t t-if="end_date">
+                                        <strong>To </strong>
+                                        <span t-esc="end_date"/>
+                                    </t>
+                                </div>
+						    </div>
+							<div class="row" style="border: 1px solid black; display: flex;">
+                                <div class="col-2">
+                                    <div style="margin-left:5%;margin-bottom:4%;margin-top:4%;">
+                                        Employee ID
+                                    </div>
+                                    <div style="margin-left:5%;margin-bottom:6%;">
+                                        Name
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div>
+                                        : <span t-esc="obj['personal_info']['employee_identification']"></span>
+                                    </div>
+                                    <div>
+                                        : <span t-esc="obj['personal_info']['name']"></span>
+                                    </div>
+                                </div>
+                                <div class="col-2 text-center">
+                                    <div style="margin-bottom:4%;margin-top:6%;">
+                                        Date of Joining
+                                    </div>
+                                    <div style="margin-bottom:6%;margin-right:14%;">
+                                        Department
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <div>
+                                        : <span t-esc="obj['personal_info']['joining_date']"></span>
+                                    </div>
+                                    <div>
+                                        : <span t-esc="obj['personal_info']['department']"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+							<br/>
+                            <p style="margin-bottom:1%;text-decoration:underline;"><b>Attendance Summary</b></p>
+
+							<div class="row">
+                                <div class="col-2">
+                                    Present
+                                </div>
+                                <div class="col-2">
+                                   :   <span t-esc="obj['attendance_summary']['present']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total Holiday
+                                </div>
+                                <div class="col-2">
+                                    :    <span t-esc="obj['attendance_summary']['holiday']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total Early In
+                                </div>
+                                <div class="col-2">
+                                    :    <span t-esc="'{:.2f}'.format(obj['attendance_summary']['total_early_in'])"></span> Mins
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    Absent
+                                </div>
+                                <div class="col-2">
+                                    :  <span t-esc="obj['attendance_summary']['absent']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total Day Off
+                                </div>
+                                <div class="col-2">
+                                    :    <span t-esc="obj['attendance_summary']['day_off']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total In Late
+                                </div>
+                                <div class="col-2">
+                                    :     <span t-esc="'{:.2f}'.format(obj['attendance_summary']['total_late_in'])"></span> Mins
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    Leave
+                                </div>
+                                <div class="col-2">
+                                    :    <span t-esc="obj['attendance_summary']['leave']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total Payable Day
+                                </div>
+                                <div class="col-2">
+                                    :   <span t-esc="obj['attendance_summary']['payable_day']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Total Early Out
+                                </div>
+                                <div class="col-2">
+                                    :   <span t-esc="'{:.2f}'.format(obj['attendance_summary']['total_early_out'])"></span> Mins
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    Late Attend
+                                </div>
+                                <div class="col-2">
+                                    :  <span t-esc="obj['attendance_summary']['late']"></span> Days
+                                </div>
+                                <div class="col-2">
+                                    Present Percentage
+                                </div>
+                                <div class="col-2">
+                                    :  <span t-esc="obj['attendance_summary']['present_percentage']"></span> %
+                                </div>
+                                <div class="col-2">
+                                    Total Over Time
+                                </div>
+                                <div class="col-2">
+                                    :   <span t-esc="'{:.2f}'.format(obj['attendance_summary']['total_overtime'])"></span> Mins
+                                </div>
+                            </div>
+                            <br/>
+
+                            <p style="margin-bottom:1%;"><b>Attendance Details</b></p>
+                            <table class="table table-bordered" style="width:100%;">
+                                <thead style="display: table-row-group">
+                                    <tr class="odo-bg-gray">
+                                        <th class="text-center" style="min-width:120px">
+                                            <span>Date</span>
+                                        </th>
+                                        <th class="text-center" style="max-width:70px">
+                                            <span>In Time</span>
+                                        </th>
+                                        <th class="text-center" style="max-width:70px">
+                                            <span>Out Time</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Late-In</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Early-Out</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Status</span>
+                                        </th>
+                                        <th class="text-center">
+                                            <span>Note</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="obj['attendance_details']" t-as="emp">
+										<tr>
+                                        <td class="text-center">
+                                            <span t-esc="emp['date']"></span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="emp['in_time']"></span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="emp['out_time']"></span>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="emp.get('late_in', 0) > 0">
+                                                <span><t t-esc="'{:.2f}'.format(emp.get('late_in', 0))"></t>M</span>
+                                            </t>
+                                            <t t-if="emp.get('late_in', 0) == 0">
+                                                <span>-</span>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="emp.get('early_out', 0) > 0">
+                                                <span><t t-esc="'{:.2f}'.format(emp.get('early_out', 0))"></t>M</span>
+                                            </t>
+                                            <t t-if="emp.get('early_out', 0) == 0">
+                                                <span>-</span>
+                                            </t>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="emp['state']"></span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-esc="emp['note']"></span>
+                                        </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <br/>
+                            <p style="page-break-before:always;" />
+                        </t>
+                    </div>
+				</t>
+			</t>
+		</template>
+
+        <record id="paperformat_backend_jobcard" model="report.paperformat">
+            <field name="name">Custom Job Card Reports</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">15</field>
+            <field name="margin_bottom">7</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">10</field>
+            <field name="dpi">90</field>
+        </record>
+
+		<record id="action_job_card_doc" model="ir.actions.report">
+			<field name="name">Job Card Report</field>
+			<field name="model">hr.attendance</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">hr_attendance_report.report_jobcard_doc</field>
+			<field name="report_file">hr_attendance_report.report_jobcard_doc</field>
+            <field name="paperformat_id" ref="paperformat_backend_jobcard"/>
+			<field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+			<field name="binding_type">report</field>
+		</record>
+
+	</data>
+</odoo>

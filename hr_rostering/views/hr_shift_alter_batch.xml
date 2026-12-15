@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+        <!--list view-->
+        <record id="hr_shift_alter_batch_list" model="ir.ui.view">
+			<field name="name">hr_shift_alter_batch_list</field>
+			<field name="model">hr.shift.alter.batch</field>
+			<field name="arch" type="xml">
+				<list string="Alter Rostering Batch">
+                    <field name="name"/>
+					<field name="alter_date" />
+					<field name="duty_start" />
+					<field name="duty_end" />
+					<field name="is_included_ot" />
+					<field name="ot_start"/>
+					<field name="ot_end"/>
+					<field name="grace_time" />
+					<field name="state" />
+				</list>
+			</field>
+		</record>
+        <!--form view-->
+        <record id="hr_shift_alter_batch_form" model="ir.ui.view">
+			<field name="name">hr_shift_alter_batch_form</field>
+			<field name="model">hr.shift.alter.batch</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Alter Rostering Batch" delete ="0" create = "0">
+				 	<header>
+	                    <button string="Confirm" name="action_confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+						<button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="state != 'confirmed'"/>
+                     	<button string="Reject" name="action_reject" type="object" invisible="state != 'confirmed'"/>
+                    	<field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+                	</header>
+					<sheet>
+						<group>
+							<group>
+                                <field name="name" invisible="1"/>
+								<field name="description"/>
+								<field name="alter_date" readonly="state in ('approved', 'confirmed', 'refuse')"/>
+								<field name="duty_start" readonly="state in ('approved', 'confirmed', 'refuse')"/>
+								<field name="duty_end" readonly="state in ('approved', 'confirmed', 'refuse')"/>
+							</group>
+							<group>
+								<field name="is_included_ot" readonly="state in ('approved', 'confirmed', 'refuse')"/>
+								<field name="ot_start" readonly="state in ('approved', 'confirmed', 'refuse')" invisible="not is_included_ot" required="is_included_ot"/>
+								<field name="ot_end" readonly="state in ('approved', 'confirmed', 'refuse')" invisible="not is_included_ot" required="is_included_ot"/>
+								<field name="grace_time" readonly="state in ('approved', 'confirmed', 'refuse')"/>
+							</group>
+						</group>
+                        <notebook>
+							<page string="Employees" groups="hr.group_hr_user">
+								<field name="shift_emp_ids" groups="hr.group_hr_user" readonly="state in ('approved', 'confirmed', 'refuse')">
+									<list>
+										<field name="name" />
+									</list>
+								</field>
+							</page>
+						</notebook>
+	                </sheet>
+					<chatter/>
+				</form>
+			</field>
+		</record>
+        <!--search view-->
+        <record id="view_hr_shift_alter_batch_filter" model="ir.ui.view">
+            <field name="name">hr.shift.alter.batch.filter</field>
+            <field name="model">hr.shift.alter.batch</field>
+            <field name="arch" type="xml">
+                <search string="Search Alter Rostering Batch">
+					<field name="shift_emp_ids"/>
+                    <filter name="to_approval" string="To Approval" domain="[('state','=','confirmed')]"/>
+				</search>
+            </field>
+        </record>
+        <record id="hr_shift_alter_batch_action" model="ir.actions.act_window">
+            <field name="name">Alter Rostering Batch</field>
+            <field name="res_model">hr.shift.alter.batch</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="view_hr_shift_alter_batch_filter"/>
+        </record>
+
+		<record id="seq_hr_shift_alter_batch" model="ir.sequence">
+            <field name="name">Alter Batch Sequences</field>
+            <field name="code">hr.shift.alter.batch</field>
+			<field name="active">TRUE</field>
+            <field name="prefix">ARB</field>
+            <field name="padding">6</field>
+			<field name="number_increment">1</field>
+        </record>
+
+
+        <menuitem id="menu_hr_alter_shift_batch" name="Alter Rostering Batch" action="hr_shift_alter_batch_action" parent="menu_hr_alter"
+					 sequence="15"
+					 groups="hr_staged_approval.group_hr_approver,hr_staged_approval.group_audit_approver,hr_staged_approval.group_head_hr_approver,hr_attendance.group_hr_attendance_manager"/>
+</odoo>
